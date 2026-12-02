@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a1715" />
+  <title>CodeGrowth · C 语言失落大陆</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script>document.documentElement.dataset.embed = new URLSearchParams(location.search).get("embed") === "1" ? "true" : "false";</script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CodeGrowth 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 52 52" role="img">
+            <path d="M26 3 48 15v22L26 49 4 37V15Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M16 21.5 26 15l10 6.5v12L26 40l-10-6.5Z" fill="rgba(123,190,151,.14)" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M21 23.5 26 20l5 3.5v7L26 34l-5-3.5Z" fill="currentColor" opacity=".85"/>
+            <path d="M26 8v7M26 40v7M9 31l7-4M43 31l-7-4" stroke="currentColor" stroke-width="1" opacity=".45"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>CODEGROWTH</strong>
+          <small>能力成长探索系统</small>
+        </span>
+      </a>
+
+      <div class="world-heading">
+        <span class="world-kicker">WORLD MAP · CHAPTER 01</span>
+        <h1>C 语言 · 失落大陆</h1>
+      </div>
+
+      <div class="header-actions">
+        <button class="round-button help-button" type="button" data-action="help" aria-label="查看操作说明">?</button>
+        <span class="demo-badge"><i></i> 演示数据</span>
+        <div class="profile">
+          <div class="profile-copy">
+            <strong>林间旅人</strong>
+            <span><b id="headerLevel">Lv. 07</b> · <span id="headerXp">420</span> XP</span>
+          </div>
+          <div class="avatar" aria-hidden="true">
+            <svg viewBox="0 0 42 42">
+              <path d="M8 33c2-8 7-13 13-13s11 5 13 13" fill="rgba(232,194,121,.16)" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="21" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M14 13c2-7 12-9 14 0-5-1-10-1-14 0Z" fill="currentColor" opacity=".72"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="map-section" aria-label="C 语言失落大陆探索地图">
+        <div class="map-topline">
+          <div class="location-chip">
+            <span class="location-icon">⌖</span>
+            <span>北境 · 遗忘海岸</span>
+            <small>迷雾纪元 · 第 12 日</small>
+          </div>
+          <div class="map-progress-inline">
+            <span>世界探索</span>
+            <div class="mini-progress"><i id="miniProgressBar"></i></div>
+            <b id="miniProgressText">0%</b>
+          </div>
+        </div>
+
+        <div id="mapViewport" class="map-viewport">
+          <div id="mapCanvas" class="map-canvas">
+            <svg id="worldMap" viewBox="0 0 1200 820" role="img" aria-label="包含七个区域与十八个知识地点的 C 语言手绘探索地图"></svg>
+          </div>
+          <div class="map-vignette" aria-hidden="true"></div>
+          <div class="map-grain" aria-hidden="true"></div>
+        </div>
+
+        <aside class="explore-stats" aria-label="个人探索统计">
+          <header class="panel-heading">
+            <div>
+              <span class="eyebrow">EXPLORER FILE</span>
+              <h2>探索档案</h2>
+            </div>
+            <button class="text-button" id="resetDemo" type="button" title="恢复到初始演示进度">重置</button>
+          </header>
+          <div class="progress-block">
+            <div class="progress-orbit" id="progressOrbit">
+              <div class="orbit-core">
+                <strong id="progressPercent">0%</strong>
+                <span>世界点亮</span>
+              </div>
+            </div>
+            <div class="progress-meta">
+              <span class="rank-label">见习制图师</span>
+              <strong><b id="masteredCount">0</b> / 18 <small>地点掌握</small></strong>
+              <div class="streak"><span>✦</span> 今日已探索 <b id="todayCount">0</b> 次</div>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span class="stat-icon mastered">✓</span>
+              <div><strong id="statMastered">0</strong><small>已掌握</small></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon exploring">◎</span>
+              <div><strong id="statExploring">0</strong><small>正在探索</small></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon available">◇</span>
+              <div><strong id="statAvailable">0</strong><small>待解锁</small></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon unknown">?</span>
+              <div><strong id="statUnknown">0</strong><small>迷雾未知</small></div>
+            </div>
+          </div>
+          <div class="demo-callout">
+            <span>DEMO</span>
+            <p>进度与能力状态均为演示数据，用于展示交互闭环，不代表真实测评结果。</p>
+          </div>
+        </aside>
+
+        <div class="map-legend" aria-label="地图图例">
+          <div class="legend-title">图例 <span>MAP KEY</span></div>
+          <div class="legend-item"><i class="legend-dot mastered"></i><span>已掌握</span></div>
+          <div class="legend-item"><i class="legend-dot exploring"></i><span>正在探索</span></div>
+          <div class="legend-item"><i class="legend-dot available"></i><span>待解锁</span></div>
+          <div class="legend-item"><i class="legend-dot unknown"></i><span>未知</span></div>
+        </div>
+
+        <div class="map-controls" aria-label="地图缩放控制">
+          <button id="zoomIn" type="button" aria-label="放大地图">+</button>
+          <span id="zoomLabel">100%</span>
+          <button id="zoomOut" type="button" aria-label="缩小地图">−</button>
+          <button id="resetView" class="reset-view" type="button" aria-label="重置地图视图">⌂</button>
+        </div>
+
+        <div class="compass-rose" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width=".7" opacity=".5"/>
+            <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="2 4" opacity=".35"/>
+            <path d="M50 8 56 44 50 50 44 44Z" fill="currentColor"/>
+            <path d="M50 92 56 56 50 50 44 56Z" fill="currentColor" opacity=".38"/>
+            <path d="M8 50 44 44 50 50 44 56Z" fill="currentColor" opacity=".38"/>
+            <path d="M92 50 56 44 50 50 56 56Z" fill="currentColor" opacity=".38"/>
+            <text x="50" y="6" text-anchor="middle">N</text>
+            <text x="50" y="99" text-anchor="middle">S</text>
+            <text x="4" y="53" text-anchor="middle">W</text>
+            <text x="96" y="53" text-anchor="middle">E</text>
+          </svg>
+        </div>
+
+        <div class="map-hint">拖拽移动地图 · 滚轮缩放 · 点击地点查看知识详情</div>
+      </section>
+
+      <aside class="inspector" aria-label="地点详情面板">
+        <div class="inspector-scroll" id="inspectorContent"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="challengeModal" hidden>
+    <section class="challenge-modal" role="dialog" aria-modal="true" aria-labelledby="challengeTitle">
+      <button class="modal-close" id="closeChallenge" type="button" aria-label="关闭挑战">×</button>
+      <div class="challenge-ribbon"><span>DEMO CHALLENGE</span><b id="challengeXp">+0 XP</b></div>
+      <span class="challenge-region" id="challengeRegion"></span>
+      <h2 id="challengeTitle"></h2>
+      <p class="challenge-prompt" id="challengePrompt"></p>
+      <pre class="code-window"><code id="challengeCode"></code></pre>
+      <div class="choice-list" id="choiceList" role="radiogroup" aria-label="答案选项"></div>
+      <div class="challenge-feedback" id="challengeFeedback" hidden></div>
+      <footer class="challenge-footer">
+        <p><strong>演示模式</strong>：答案只用于驱动前端状态演示，不会上传代码或形成真实能力结论。</p>
+        <div class="challenge-actions">
+          <button class="button ghost" id="simulateComplete" type="button">跳过判定，模拟完成</button>
+          <button class="button primary" id="submitAnswer" type="button">提交答案</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-emblem">✦</span>
+    <div><strong id="toastTitle"></strong><p id="toastText"></p></div>
+  </div>
+
+  <div class="help-popover" id="helpPopover" hidden>
+    <strong>如何探索</strong>
+    <p>点击地图地点查看知识详情；进入挑战并完成演示任务后，地点会点亮，并可能揭开相邻区域的迷雾。</p>
+    <button type="button" id="closeHelp">知道了</button>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
+

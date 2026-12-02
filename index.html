@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="CodeGrowth 编程能力评测与个性化学习前端原型" />
+  <title>CodeGrowth · C 语言能力实验室</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./light-theme.css?v=2" />
+  <link rel="stylesheet" href="./theory.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <a class="brand" href="#home" aria-label="CodeGrowth 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" role="img">
+            <path d="M6 10.5 18 4l12 6.5v15L18 32 6 25.5z" />
+            <path d="M6 10.5 18 17l12-6.5M18 17v15" />
+            <path d="m12 13 12 6.5v7" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>CodeGrowth</strong>
+          <small>C 语言能力实验室</small>
+        </span>
+      </a>
+
+      <div class="sidebar-rule" aria-hidden="true"></div>
+      <p class="nav-label">学习回路</p>
+      <nav class="nav-list">
+        <a class="nav-link" data-route="home" href="#home">
+          <span class="nav-icon" data-icon="home"></span><span>学习与画像</span>
+        </a>
+        <a class="nav-link" data-route="learning" href="#learning">
+          <span class="nav-icon" data-icon="book"></span><span>C 语言学习</span>
+        </a>
+
+        <a class="nav-link" data-route="route" href="#route">
+          <span class="nav-icon" data-icon="route"></span><span>学习路线</span>
+        </a>
+        <a class="nav-link" data-route="assessment" href="#assessment">
+          <span class="nav-icon" data-icon="scan"></span><span>能力评测</span>
+        </a>
+
+      </nav>
+
+      <p class="nav-label nav-label-spaced">Agent</p>
+      <nav class="nav-list">
+        <a class="nav-link" data-route="tutor" href="#tutor">
+          <span class="nav-icon" data-icon="message"></span><span>AI 编程导师</span>
+        </a>
+        <a class="nav-link" data-route="agent" href="#agent">
+          <span class="nav-icon" data-icon="agent"></span><span>Agent 工作中心</span>
+          <span class="nav-count" id="agentPendingCount">2</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="monitor-note">
+        <div class="monitor-head"><span data-icon="pulse"></span><span>Continuous 监测</span></div>
+        <p>最近事件：指针证据缺口</p>
+        <button class="text-action" data-open-agent-log="evt-03">查看决策依据</button>
+      </div>
+      <button class="profile-chip" type="button" id="profileChip" aria-label="查看个人状态">
+        <span class="avatar">林</span>
+        <span class="profile-copy"><strong>林屿</strong><small>计算机科学 · 大一</small></span>
+        <span data-icon="more"></span>
+      </button>
+    </aside>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="mobileMenu" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="route-context">
+            <span class="route-title" id="routeTitle">成长首页</span>
+            <span class="demo-badge">演示数据</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="topbar-action" type="button" id="assistRecordButton">
+            <span data-icon="shield"></span><span class="desktop-only">AI 辅助记录</span>
+          </button>
+          <button class="icon-button notification-button" type="button" id="notificationButton" aria-label="打开站内通知">
+            <span data-icon="bell"></span><span class="notification-count">3</span>
+          </button>
+          <button class="compact-avatar" type="button" id="compactProfile" aria-label="林屿的个人菜单">林</button>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <div id="app" aria-live="polite">
+          <section class="boot-screen">
+            <span class="boot-index">CG / 01</span>
+            <h1>CodeGrowth</h1>
+            <p>正在载入 C 语言能力实验室。</p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="notification-drawer" id="notificationDrawer" aria-label="站内通知" aria-hidden="true">
+    <div class="drawer-head">
+      <div><h2>今天需要你知道的事</h2></div>
+      <button class="icon-button" type="button" data-close-notifications aria-label="关闭通知"><span data-icon="close"></span></button>
+    </div>
+    <div class="drawer-note">Agent 今日主动对话已用 1 / 1 次。其余事件合并展示。</div>
+    <div class="notification-list">
+      <button class="notification-item is-unread" type="button" data-notification-route="profile">
+        <span class="notification-symbol" data-icon="radar"></span>
+        <span><strong>边界与测试证据已更新</strong><small>新增 3 条证据，画像置信度提升至 78%。</small><time>09:42</time></span>
+      </button>
+      <button class="notification-item is-unread" type="button" data-notification-route="agent">
+        <span class="notification-symbol" data-icon="agent"></span>
+        <span><strong>路线调整等待确认</strong><small>Agent 建议把“边界与测试”前置到下周任务。</small><time>08:15</time></span>
+      </button>
+      <button class="notification-item" type="button" data-notification-route="learning">
+        <span class="notification-symbol" data-icon="clock"></span>
+        <span><strong>复测窗口已开启</strong><small>“指针与 const”将在 3 天后到期。</small><time>昨天</time></span>
+      </button>
+    </div>
+    <button class="secondary-button full-width" type="button" data-notification-route="agent">打开 Agent 工作中心</button>
+  </aside>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript-note">CodeGrowth 原型需要 JavaScript 才能展示交互页面。请启用 JavaScript 后重新打开。</div>
+  </noscript>
+  <script src="./data/theory.js?v=1"></script>
+  <script src="./theory-center.js?v=1"></script>
+  <script src="./data/bank.js?v=20261201-15"></script>
+  <script src="./app.js?v=20261202-1"></script>
+</body>
+</html>
+
+
+
+
+
+
