@@ -927,3 +927,27 @@ pre, code, .mono, .runner-code, .code-editor, .question-code, .editor-area { fon
 .agent-tool-chain{display:grid;margin-top:4px}.agent-tool-chain>div{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #315275}.agent-tool-chain>div:first-child{border-top:0}.agent-tool-chain>div>span{display:grid;place-items:center;width:22px;height:22px;color:#78ecc9;background:#16483e;border-radius:50%}.agent-tool-chain svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8}.agent-tool-chain strong{display:block;color:#fff;font-size:9px}.agent-tool-chain small{display:block;margin-top:2px;color:#95aecb;font-size:8px}.agent-tool-chain b{color:#78ecc9;font-size:8px}
 .agent-permission-panel .permission-line{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 0;border-top:1px solid #315275}.agent-permission-panel .permission-line:first-of-type{border-top:0}.agent-permission-panel .permission-line strong{display:block;color:#fff;font-size:9px}.agent-permission-panel .permission-line span{display:block;margin-top:2px;color:#92abc9;font-size:8px}
 @media(max-width:1050px){.agent-work-grid{grid-template-columns:1fr}.agent-flow{grid-template-columns:repeat(5,minmax(90px,1fr));overflow-x:auto}.agent-status-metrics{display:none}}@media(max-width:600px){.agent-status-bar{align-items:flex-start;flex-direction:column}.agent-flow-panel{padding:14px}.agent-task-item{grid-template-columns:25px minmax(0,1fr)}.agent-task-state,.agent-task-item .button{grid-column:2}.agent-compare{grid-template-columns:1fr}.agent-compare>span{display:none}}
+
+
+/* Onboarding choice and zero-evidence analysis */
+.onboarding-actions { flex-wrap: wrap; }
+.onboarding-choice-note { max-width: 650px; margin-top: 12px; color: var(--text-soft); font-size: 11px; line-height: 1.7; }
+.onboarding-choice-note::before { content: "可选"; display: inline-flex; align-items: center; margin-right: 8px; padding: 2px 7px; color: var(--accent-deep); background: var(--lime-soft); border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--font-mono); font-size: 9px; }
+.analysis-zero-note { margin-top: 12px; padding: 12px 14px; display: grid; gap: 4px; color: var(--text-soft); background: var(--paper); border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); }
+.analysis-zero-note strong { color: var(--ink-deep); font-size: 11px; }
+.analysis-zero-note span { font-size: 10px; line-height: 1.6; }
+@media (max-width: 720px) { .onboarding-actions { align-items: flex-start; flex-direction: column; } }
+
+.runner-requirements, .runner-examples { margin-top: 12px; padding: 12px 14px; color: var(--text-soft); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 11px; line-height: 1.65; }
+.runner-requirements strong, .runner-examples strong { display: block; margin-bottom: 6px; color: var(--ink-deep); }
+.runner-requirements ul { margin: 0; padding-left: 18px; }
+.runner-requirements li + li { margin-top: 4px; }
+.runner-examples > div { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px 8px; align-items: start; }
+.runner-examples > div + div { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+.runner-examples pre { margin: 0; padding: 8px 10px; overflow: auto; color: var(--ink-deep); background: var(--surface); border: 1px solid var(--line-soft); border-radius: 8px; font: 11px/1.55 var(--font-mono); white-space: pre-wrap; }
+
+.practice-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.practice-chapter-filter { display: flex; align-items: center; gap: 8px; color: var(--text-faint); font-size: 10px; }
+.practice-chapter-filter select { min-width: 210px; max-width: 330px; height: 34px; padding: 0 34px 0 11px; color: var(--ink-deep); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; font: 11px var(--font-body); outline: none; }
+.practice-chapter-filter select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--lime-soft); }
+@media (max-width: 720px) { .practice-controls { align-items: flex-start; flex-direction: column; } .practice-chapter-filter { width: 100%; align-items: flex-start; flex-direction: column; } .practice-chapter-filter select { width: 100%; max-width: none; } }

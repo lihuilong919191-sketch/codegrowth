@@ -65,6 +65,8 @@
   const DEFAULT_API_MODEL = "gpt-4.1-mini";
   const ASSESSMENT_PROGRESS_KEY = "cg-assessment-progress";
   const ASSESSMENT_HISTORY_KEY = "cg-assessment-history";
+  const ASSESSMENT_MODE_KEY = "cg-assessment-mode";
+  const LEARNING_EVIDENCE_KEY = "cg-learning-evidence";
   function loadApiConfig() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(API_CONFIG_KEY) || "null");
@@ -134,30 +136,151 @@
   let apiConfig = { serverProxy: true, baseUrl: "/api/model", model: "deepseek-flash", reasoningEffort: "low", sandboxUrl: "/api/sandbox/run" };
   const desktopBridge = window.CodeGrowthDesktop || null;
   const dimensions = [
-    { key: "concept", label: "概念理解", value: 66 },
-    { key: "tracing", label: "代码追踪", value: 54 },
-    { key: "repair", label: "诊断改错", value: 49 },
-    { key: "implementation", label: "编码实现", value: 61 },
-    { key: "robustness", label: "边界与测试", value: 43 },
-    { key: "algorithm", label: "算法与复杂度", value: 39 }
+    { key: "concept", label: "概念理解", value: 0 },
+    { key: "tracing", label: "代码追踪", value: 0 },
+    { key: "repair", label: "诊断改错", value: 0 },
+    { key: "implementation", label: "编码实现", value: 0 },
+    { key: "robustness", label: "边界与测试", value: 0 },
+    { key: "algorithm", label: "算法与复杂度", value: 0 }
   ];
 
   const baseDimensionValues = dimensions.map((dimension) => dimension.value);
-  try {
-    const savedProfile = JSON.parse(localStorage.getItem("cg-generated-profile") || "null");
-    if (savedProfile && Array.isArray(savedProfile.values) && savedProfile.values.length === dimensions.length) {
-      dimensions.forEach((dimension, index) => {
-        const value = Number(savedProfile.values[index]);
-        if (Number.isFinite(value)) dimension.value = Math.max(0, Math.min(100, Math.round(value)));
-      });
-    }
-  } catch {}
   const aiSkills = [
-    { label: "问题拆解", value: 74 },
-    { label: "提示表达", value: 69 },
-    { label: "结果验证", value: 58 },
-    { label: "代码主导权", value: 77 }
+    { label: "问题拆解", value: 0 },
+    { label: "提示表达", value: 0 },
+    { label: "结果验证", value: 0 },
+    { label: "代码主导权", value: 0 }
   ];
+
+  function loadLearningEvidence() {
+    try {
+      const stored = JSON.parse(localStorage.getItem(LEARNING_EVIDENCE_KEY) || "[]");
+      return Array.isArray(stored)
+        ? stored.filter((record) => record && typeof record === "object" && record.completedAt).slice(-100)
+        : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveLearningEvidence(records) {
+    try { localStorage.setItem(LEARNING_EVIDENCE_KEY, JSON.stringify(records.slice(-100))); } catch {}
+  }
+
+  function evidenceScore(record) {
+    const level = Number(String(record?.level || "L1").replace(/\D/g, "")) || 1;
+    if (record?.correct === true) return Math.min(100, 62 + level * 6);
+    if (record?.correct === false) return Math.max(20, 34 + level * 2);
+    return Math.max(30, 48 + level * 3);
+  }
+
+  function applyEvidenceScores(records = loadLearningEvidence()) {
+    dimensions.forEach((dimension) => {
+      const matched = records
+        .filter((record) => Array.isArray(record.dimensions) && record.dimensions.includes(dimension.key))
+        .slice(-12);
+      dimension.value = matched.length
+        ? Math.round(matched.reduce((sum, record) => sum + evidenceScore(record), 0) / matched.length)
+        : 0;
+    });
+  }
+
+  function applySavedProfileValues(profile) {
+    if (!profile || !Array.isArray(profile.values) || profile.values.length !== dimensions.length) return false;
+    dimensions.forEach((dimension, index) => {
+      const value = Number(profile.values[index]);
+      dimension.value = Number.isFinite(value) ? Math.max(0, Math.min(100, Math.round(value))) : 0;
+    });
+    return true;
+  }
+
+  function resetEmptyAnalysis() {
+    dimensions.forEach((dimension) => { dimension.value = 0; });
+    aiSkills.forEach((skill) => { skill.value = 0; });
+  }
+
+  function buildEvidenceSummary(records) {
+    const graded = records.filter((record) => typeof record.correct === "boolean");
+    const correctCount = graded.filter((record) => record.correct).length;
+    const conceptResults = graded.filter((record) => Array.isArray(record.dimensions) && record.dimensions.includes("concept"));
+    const codingResults = graded.filter((record) => Array.isArray(record.dimensions) && record.dimensions.some((key) => ["repair", "implementation", "robustness", "algorithm"].includes(key)));
+    const conceptRate = conceptResults.length ? Math.round(conceptResults.filter((record) => record.correct).length / conceptResults.length * 100) : 0;
+    const codingRate = codingResults.length ? Math.round(codingResults.filter((record) => record.correct).length / codingResults.length * 100) : 0;
+    const weakPoints = dimensions.filter((dimension) => dimension.value > 0).sort((a, b) => a.value - b.value).slice(0, 3).map((dimension) => dimension.label);
+    return {
+      score: correctCount,
+      total: graded.length || records.length,
+      gradedCount: graded.length,
+      conceptRate,
+      codingRate,
+      evidenceCount: records.length,
+      profileTraits: ["真实作答已记录", "分析已启用", "继续补充证据"],
+      advice: {
+        title: graded.length ? "真实作答分析已启用" : "真实练习已记录，等待可判分证据",
+        summary: graded.length
+          ? `你已完成 ${records.length} 道真实题目，其中 ${graded.length} 道获得可判分结果。当前分析只基于这些作答，继续练习后会继续更新。`
+          : `你已完成 ${records.length} 道真实题目并记录了作答。当前题目没有自动判分，因此图表只显示活动证据，不伪造正确率。`,
+        weakPoints: weakPoints.length ? weakPoints : ["继续练习后更新"],
+        nextStep: "优先完成同知识点的一道新题，再回到学习首页查看更新。"
+      }
+    };
+  }
+
+  function buildEvidenceLearningQueue(records) {
+    const latest = records[records.length - 1];
+    if (!latest) return [];
+    const sourceItem = getItem(latest.itemId);
+    const dimensionKeys = Array.isArray(latest.dimensions) ? latest.dimensions : [];
+    const matching = BANK.items
+      .filter((item) => item.id !== latest.itemId && Array.isArray(item.dimensions) && item.dimensions.some((key) => dimensionKeys.includes(key)))
+      .sort((a, b) => String(a.difficulty).localeCompare(String(b.difficulty)));
+    const nextItem = matching[0] || BANK.items.find((item) => item.id !== latest.itemId) || sourceItem;
+    const secondItem = matching[1] || nextItem;
+    const reviewItem = sourceItem || nextItem;
+    if (!nextItem) return [];
+    return [
+      { title: "继续完成同知识点练习", detail: `基于 ${latest.title || latest.itemId} 的真实作答继续积累证据。`, status: "进行中", action: "practice", itemId: nextItem.id },
+      { title: "复盘本题的边界与错误", detail: "回看刚完成的题目，说明一个边界条件和一个可能出错的位置。", status: "待开始", action: "review", itemId: reviewItem.id },
+      { title: "积累更多证据后做阶段复测", detail: "完成更多真实题目后，再生成更稳定的能力判断。", status: "待安排", action: "retest", itemId: secondItem.id }
+    ];
+  }
+
+  function buildEvidenceTrend(records, fallback = 0) {
+    const recent = records.slice(-7);
+    if (!recent.length) return Array(7).fill(fallback);
+    const values = recent.map((_, index) => {
+      const subset = recent.slice(0, index + 1);
+      return Math.round(subset.reduce((sum, record) => sum + evidenceScore(record), 0) / subset.length);
+    });
+    while (values.length < 7) values.unshift(values[0] || fallback);
+    return values;
+  }
+
+  function recordLearningEvidence({ itemId, title, source = "practice", dimensions: evidenceDimensions = [], correct = null, level = "L1" }) {
+    const validKeys = new Set(dimensions.map((dimension) => dimension.key));
+    const normalizedDimensions = [...new Set(evidenceDimensions.filter((key) => validKeys.has(key)))];
+    if (!normalizedDimensions.length) return loadLearningEvidence();
+    const records = loadLearningEvidence();
+    records.push({
+      id: `evidence-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      itemId: String(itemId || ""),
+      title: String(title || "真实练习"),
+      source,
+      dimensions: normalizedDimensions,
+      correct: typeof correct === "boolean" ? correct : null,
+      level,
+      completedAt: new Date().toISOString()
+    });
+    const trimmed = records.slice(-100);
+    saveLearningEvidence(trimmed);
+    applyEvidenceScores(trimmed);
+    return trimmed;
+  }
+
+  const initialSavedProfile = (() => {
+    try { return JSON.parse(localStorage.getItem("cg-generated-profile") || "null"); } catch { return null; }
+  })();
+  if (!applySavedProfileValues(initialSavedProfile)) applyEvidenceScores(loadLearningEvidence());
 
   const generatedKnowledgeQuestions = [
     {
@@ -431,7 +554,7 @@
     initialComplete: (() => { try { return localStorage.getItem('cg-initial-complete') === '1'; } catch { return false; } })(),
     routeComplete: (() => { try { return localStorage.getItem('cg-route-unlocked') === '1'; } catch { return false; } })(),
     selectedMap: "C03",
-    learningTab: "knowledge",
+    learningTab: location.hash.split("?")[0] === "#practice" ? "practice" : "knowledge",
     theoryProgress: THEORY_UI.loadProgress(),
     theoryQuery: "",
     theoryStageFilter: "all",
@@ -439,6 +562,7 @@
     theoryDetailId: null,
     theoryCollapsedStages: ["s2", "s3", "s4", "s5", "s6", "s7", "s8"],
     practiceFilter: "all",
+    practiceChapter: "all",
     trendRange: "30d",
     agentTab: "tasks",
     agentPaused: false,
@@ -573,6 +697,7 @@
 
   function routeFromHash() {
     const raw = (location.hash || "").replace("#", "").split("?")[0];
+    if (raw === "practice") return "learning";
     if (raw === "map") return "route";
     if (raw === "profile") return "home";
     if (ROUTES[raw]) return raw;
@@ -836,12 +961,14 @@
     const labels = dimensions.map((dimension, i) => {
       const [x, y] = point(i, 123);
       const anchor = Math.abs(x - cx) < 10 ? "middle" : x > cx ? "start" : "end";
-      return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="#ffffff" font-size="13" font-weight="700" font-family="var(--font-body)">${dimension.label}</text><text x="${x}" y="${y + 17}" text-anchor="${anchor}" fill="#d9ebff" font-size="11" font-weight="700" font-family="var(--font-mono)">${dimension.value}</text>`;
+      return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="#ffffff" font-size="13" font-weight="700" font-family="var(--font-body)">${dimension.label}</text><text x="${x}" y="${y + 17}" text-anchor="${anchor}" fill="#d9ebff" font-size="11" font-weight="700" font-family="var(--font-mono)">${values[i]}</text>`;
     }).join("");
-    const dots = values.map((value, i) => {
-      const [x, y] = point(i, value);
-      return `<circle cx="${x}" cy="${y}" r="3" fill="var(--lime)" stroke="var(--ink-deep)" stroke-width="1.5"><title>${dimensions[i].label}：${value}</title></circle>`;
-    }).join("");
+    const dots = values.every((value) => value === 0)
+      ? `<circle cx="${cx}" cy="${cy}" r="3" fill="var(--lime)" stroke="var(--ink-deep)" stroke-width="1.5"><title>暂无真实作答证据</title></circle>`
+      : values.map((value, i) => {
+        const [x, y] = point(i, value);
+        return `<circle cx="${x}" cy="${y}" r="3" fill="var(--lime)" stroke="var(--ink-deep)" stroke-width="1.5"><title>${dimensions[i].label}：${value}</title></circle>`;
+      }).join("");
     return `<svg viewBox="-75 -18 610 496" role="img" aria-label="六维编程能力雷达图" style="overflow:visible">
       ${grids}${axes}
       <polygon points="${poly(previousValues)}" fill="none" stroke="var(--line-strong)" stroke-width="1.2" stroke-dasharray="4 5"/>
@@ -926,6 +1053,27 @@
       button.innerHTML = `${icon("shield")} 测试连接并进入应用`;
     }
   }
+  function skipInitialAssessment() {
+    const evidenceRecords = loadLearningEvidence();
+    const savedProfile = (() => {
+      try { return JSON.parse(localStorage.getItem("cg-generated-profile") || "null"); } catch { return null; }
+    })();
+    state.initialComplete = true;
+    state.assessmentSkipped = true;
+    try {
+      localStorage.setItem("cg-initial-complete", "1");
+      localStorage.setItem(ASSESSMENT_MODE_KEY, "skipped");
+      if (!evidenceRecords.length && !savedProfile) {
+        localStorage.removeItem("cg-generated-profile");
+        resetEmptyAnalysis();
+      }
+    } catch {}
+    navigate("home");
+    showToast(evidenceRecords.length || savedProfile
+      ? "已进入自由学习；分析仅基于已有真实作答。"
+      : "已跳过初始测评；完成第一道真实题目后才会生成分析。");
+  }
+
   function renderStart() {
     return `
       <div class="page-content onboarding-start">
@@ -935,8 +1083,10 @@
           <p>通过代码上传、知识测试和浏览器现场编程建立真实能力坐标。完成初始画像与学习路线后，知识地图会作为路线的一部分打开。</p>
           <div class="onboarding-actions">
             <button class="button button-primary" data-action="begin-assessment">${icon("scan")} 开始初始测评</button>
-            <span class="muted mono">约 2 分钟 · 演示流程</span>
+            <button class="button button-secondary" data-action="skip-initial-assessment">${icon("arrow")} 跳过测评，先自由学习</button>
+            <span class="muted mono">约 2 分钟 · 自由选择</span>
           </div>
+          <p class="onboarding-choice-note">你可以先跳过测评。跳过不会生成雷达图或每日推荐；只有提交第一道真实题目后，系统才会根据实际作答启用分析。</p>
           <div class="journey-rail">
             <div class="journey-step is-active"><b>01</b><span>多源采集</span></div>
             <div class="journey-step"><b>02</b><span>能力画像</span></div>
@@ -959,16 +1109,22 @@
   function renderRoadmap() {
     return renderMap();
   }
-  function renderLearnerProfileCard(summary) {
-    const total = Number(summary?.total) || 10;
+  function renderLearnerProfileCard(summary, meta = {}) {
+    const hasAnalysis = Boolean(meta.analysisAvailable);
+    const evidenceCount = Number(meta.count) || 0;
+    const gradedCount = Number(summary?.gradedCount ?? summary?.total ?? 0) || 0;
     const score = Number(summary?.score) || 0;
-    const ratio = summary ? score / total : 0.5;
-    const happy = ratio >= 0.8;
-    const focused = ratio < 0.5;
-    const traits = Array.isArray(summary?.profileTraits) && summary.profileTraits.length ? summary.profileTraits.slice(0, 3) : (happy ? ["规则清晰", "执行稳定", "验证主动"] : ["正在建立基础", "需要更多证据", "适合小步练习"]);
-    const weakPoints = Array.isArray(summary?.advice?.weakPoints) && summary.advice.weakPoints.length ? summary.advice.weakPoints.slice(0, 3) : ["完成测评后生成"];
-    const level = !summary ? "待测评" : ratio >= 0.8 ? "稳健型学习者" : ratio >= 0.5 ? "成长型学习者" : "基础补强阶段";
-    const caption = summary?.advice?.summary || "完成 10 题能力测评后，AI 会结合真实作答生成你的学习画像。";
+    const ratio = hasAnalysis && gradedCount ? score / gradedCount : 0;
+    const happy = hasAnalysis && ratio >= 0.8;
+    const focused = hasAnalysis && ratio > 0 && ratio < 0.5;
+    const traits = Array.isArray(summary?.profileTraits) && summary.profileTraits.length
+      ? summary.profileTraits.slice(0, 3)
+      : (hasAnalysis ? ["真实作答已记录", "分析已启用", "继续补充证据"] : ["画像待生成", "推荐保持为空", "等待首条证据"]);
+    const weakPoints = Array.isArray(summary?.advice?.weakPoints) && summary.advice.weakPoints.length
+      ? summary.advice.weakPoints.slice(0, 3)
+      : (hasAnalysis ? ["继续练习后更新"] : ["完成题目后生成"]);
+    const level = !hasAnalysis ? "尚未建立学习画像" : ratio >= 0.8 ? "稳健型学习者" : ratio >= 0.5 ? "成长型学习者" : "基础补强阶段";
+    const caption = summary?.advice?.summary || (hasAnalysis ? "当前分析会随真实作答继续更新。" : "你已跳过初始测评。完成第一道真实题目后，这里才会显示分析。");
     return `
       <section class="panel learner-profile-panel" id="learner-profile-visual">
         <div class="learner-avatar-wrap">
@@ -986,7 +1142,7 @@
             ${focused ? '<path d="M136 104c7-4 14-4 21 0" fill="none" stroke="#8d4f58" stroke-width="3" stroke-linecap="round"/>' : happy ? '<path d="M134 99c6 9 15 12 24 5" fill="none" stroke="#8d4f58" stroke-width="3" stroke-linecap="round"/>' : '<path d="M136 101c8 3 15 3 22 0" fill="none" stroke="#8d4f58" stroke-width="3" stroke-linecap="round"/>'}
             <path d="M205 203h-14l-11-31h10l8 20h-7l7-20h10z" fill="#223650"/><path d="M87 203h14l10-31H101l-7 20h7l-7-20H84z" fill="#223650"/>
             <rect x="104" y="169" width="100" height="44" rx="8" fill="#203653"/><rect x="110" y="175" width="88" height="28" rx="3" fill="#12243d"/><path d="m121 183 8 6-8 6M139 195h17" fill="none" stroke="#7fe2ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="33" y="40" width="62" height="22" rx="11" fill="#fff" stroke="#c9dceb"/><text x="64" y="55" text-anchor="middle" fill="#315d87" font-size="9">${happy ? "状态不错" : focused ? "先补基础" : "继续探索"}</text>
+            <rect x="33" y="40" width="62" height="22" rx="11" fill="#fff" stroke="#c9dceb"/><text x="64" y="55" text-anchor="middle" fill="#315d87" font-size="9">${hasAnalysis ? (happy ? "状态不错" : focused ? "先补基础" : "继续探索") : "等待作答"}</text>
             <path d="M95 51c9 0 15 4 21 10" fill="none" stroke="#b9cfe2" stroke-width="2" stroke-dasharray="3 3"/>
           </svg>
         </div>
@@ -995,81 +1151,122 @@
           <h2>${level}</h2>
           <p>${escapeHtml(caption)}</p>
           <div class="learner-traits">${traits.map((trait) => `<span>${escapeHtml(trait)}</span>`).join("")}</div>
-          <div class="learner-profile-bottom"><div><span>当前薄弱点</span><strong>${weakPoints.map((point) => escapeHtml(point)).join(" · ")}</strong></div><div><span>本次证据</span><strong>${summary ? `${score} / ${total} 题` : "尚未测评"}</strong></div></div>
+          <div class="learner-profile-bottom"><div><span>当前薄弱点</span><strong>${weakPoints.map((point) => escapeHtml(point)).join(" · ")}</strong></div><div><span>真实证据</span><strong>${hasAnalysis ? (gradedCount ? `${score} / ${gradedCount} 题可判分` : `${evidenceCount} 条已记录`) : "0 条"}</strong></div></div>
         </div>
       </section>`;
   }
+
   function renderHome() {
-    const current = [49, 50, 52, 51, 54, 56, 58.4];
-    const previous = [46, 47, 48, 49, 50, 52, 53];
+    const assessmentSummary = (() => {
+      try { return JSON.parse(localStorage.getItem("cg-generated-profile") || "null"); } catch { return null; }
+    })();
+    const evidenceRecords = loadLearningEvidence();
+    if (assessmentSummary) applySavedProfileValues(assessmentSummary);
+    else applyEvidenceScores(evidenceRecords);
+    const hasAnalysis = Boolean(assessmentSummary) || evidenceRecords.length > 0;
+    if (!hasAnalysis) resetEmptyAnalysis();
+    const evidenceSummary = assessmentSummary || (hasAnalysis ? buildEvidenceSummary(evidenceRecords) : null);
     const profileValues = dimensions.map((dimension) => dimension.value);
-    const profilePrevious = profileValues.map((value) => Math.max(20, value - 7));
-    const rangeLabels = state.trendRange === "7d" ? ["26", "27", "28", "29", "30", "1", "今天"] : ["10/16", "10/21", "10/26", "10/31", "11/5", "11/10", "今天"];
-    const assessmentSummary = (() => { try { return JSON.parse(localStorage.getItem("cg-generated-profile") || "null"); } catch { return null; } })();
-    const learningQueue = Array.isArray(assessmentSummary?.learningQueue) ? assessmentSummary.learningQueue.slice(0, 3) : [];
+    const profilePrevious = Array(dimensions.length).fill(0);
+    const profileAverage = Math.round(profileValues.reduce((sum, value) => sum + value, 0) / dimensions.length);
+    const gradedEvidence = evidenceRecords.filter((record) => typeof record.correct === "boolean");
+    const correctEvidence = gradedEvidence.filter((record) => record.correct).length;
+    const savedQueue = Array.isArray(assessmentSummary?.learningQueue) ? assessmentSummary.learningQueue.slice(0, 3) : [];
+    const learningQueue = hasAnalysis ? (savedQueue.length ? savedQueue : buildEvidenceLearningQueue(evidenceRecords)) : [];
     const missedPoints = [...new Set((assessmentSummary?.mistakes || []).map((item) => item.point))];
-    const focusIsConcept = Number(assessmentSummary?.conceptRate ?? 0) <= Number(assessmentSummary?.codingRate ?? 0);
+    const focusIsConcept = Number(evidenceSummary?.conceptRate ?? 0) <= Number(evidenceSummary?.codingRate ?? 0);
     const nextFocus = missedPoints[0] || (focusIsConcept ? "概念规则" : "编程边界");
     const modelAdvice = assessmentSummary?.advice || null;
-    const agentTitle = modelAdvice?.title || (assessmentSummary
-      ? (missedPoints.length ? `先复习“${nextFocus}”，再重做同类题` : "本次测评全部正确，继续提高难度")
-      : "先完成 10 题测评，再生成针对性建议");
-    const agentCopy = modelAdvice?.summary
-      ? `${modelAdvice.summary}${modelAdvice.nextStep ? ` 下一步：${modelAdvice.nextStep}` : ""}`
-      : (assessmentSummary
-        ? `本次答对 ${assessmentSummary.score}/${assessmentSummary.total}；概念正确率 ${assessmentSummary.conceptRate}%，编程正确率 ${assessmentSummary.codingRate}%。${missedPoints.length ? `错题集中在：${missedPoints.slice(0, 3).join("、")}。下一步先复习“${nextFocus}”，再做一次同类题验证。` : "没有明显失分点，建议下一轮提高题目难度。"}`
-        : "完成概念题和编程题后会根据真实作答，直接给出薄弱知识点、正确率和下一步练习顺序。");
+    const agentTitle = !hasAnalysis
+      ? "先完成第一道真实题目，再生成分析"
+      : modelAdvice?.title || (assessmentSummary
+        ? (missedPoints.length ? `先复习“${nextFocus}”，再重做同类题` : "本次测评全部正确，继续提高难度")
+        : "真实作答分析已启用");
+    const agentCopy = !hasAnalysis
+      ? "你选择了自由学习。雷达图、每日推荐和综合分数都保持为 0；提交任意一道真实题目后，系统才会根据作答启用分析。"
+      : modelAdvice?.summary
+        ? `${modelAdvice.summary}${modelAdvice.nextStep ? ` 下一步：${modelAdvice.nextStep}` : ""}`
+        : assessmentSummary
+          ? `本次答对 ${assessmentSummary.score}/${assessmentSummary.total}；概念正确率 ${assessmentSummary.conceptRate}%，编程正确率 ${assessmentSummary.codingRate}%。${missedPoints.length ? `错题集中在：${missedPoints.slice(0, 3).join("、")}。下一步先复习“${nextFocus}”，再做一次同类题验证。` : "没有明显失分点，建议下一轮提高题目难度。"}`
+          : `你已完成 ${evidenceRecords.length} 道真实题目并提交作答。当前图表只使用这些真实证据，继续练习后会更新。`;
+    const scoreCell = assessmentSummary
+      ? `${assessmentSummary.score}/${assessmentSummary.total}`
+      : gradedEvidence.length
+        ? `${correctEvidence}/${gradedEvidence.length}`
+        : `${evidenceRecords.length} 题已记录`;
+    const conceptCell = Number(evidenceSummary?.conceptRate) ? `${evidenceSummary.conceptRate}%` : "0%";
+    const codingCell = Number(evidenceSummary?.codingRate) ? `${evidenceSummary.codingRate}%` : "0%";
+    const current = hasAnalysis
+      ? (evidenceRecords.length ? buildEvidenceTrend(evidenceRecords) : Array(7).fill(profileAverage))
+      : Array(7).fill(0);
+    const previous = Array(7).fill(0);
+    const rangeLabels = state.trendRange === "7d" ? ["26", "27", "28", "29", "30", "1", "今天"] : ["10/16", "10/21", "10/26", "10/31", "11/5", "11/10", "今天"];
+    const queueSubtitle = !hasAnalysis
+      ? "尚未完成真实题目，每日推荐保持为 0"
+      : savedQueue.length
+        ? "由模型根据最近一次测评和错题动态生成"
+        : "根据你已完成题目的真实作答生成";
+    const strongestDimension = [...dimensions].sort((a, b) => b.value - a.value)[0];
+    const trendNote = !hasAnalysis
+      ? `<div class="analysis-zero-note"><strong>趋势保持为 0</strong><span>没有真实作答证据，系统不会生成成长曲线。</span></div>`
+      : "";
     return `
       <div class="page-content">
-        ${pageHeading("2026 年 12 月 1 日 / 今天", "早上好，林屿。", "今天先修正一个边界判断，再把指针证据补完整。Agent 已按你的长期目标安排好顺序。", `<button class="button button-primary" data-action="open-lesson" data-lesson="CG-C03-03">${icon("play")} 开始学习 C 语言</button>`)}
+        ${pageHeading("学习首页 / 今天", "早上好，林屿。", hasAnalysis ? "继续用真实作答更新能力画像。Agent 会根据证据安排下一步。" : "你已选择先自由学习。完成第一道真实题目后，系统才会启用能力分析。", `<button class="button button-primary" data-route-jump="learning">${icon("play")} ${hasAnalysis ? "继续学习" : "去自由练习"}</button>`)}
         <section class="home-overview home-overview-two home-overview-radar" aria-label="能力概览">
           <article class="panel radar-panel home-radar-overview" id="home-profile-summary">
-            <div class="section-head"><div><h3>六维能力画像</h3><p>实线为当前能力，虚线为初始基线</p></div><div class="tag-row"><span class="tag tag-blue">综合 58.4</span><span class="tag tag-green">+7 平均提升</span></div></div>
+            <div class="section-head"><div><h3>六维能力画像</h3><p>只展示来自真实作答的证据</p></div><div class="tag-row"><span class="tag tag-blue">综合 ${hasAnalysis ? profileAverage : 0}</span><span class="tag tag-green">${hasAnalysis ? (assessmentSummary ? "测评已生成" : `${evidenceRecords.length} 条真实证据`) : "0 条证据"}</span></div></div>
             <div class="radar-wrap">${radarChart(profileValues, profilePrevious)}</div>
-            <div class="radar-key">${dimensions.map((dimension) => `<span>${dimension.label} <strong>${dimension.value}</strong></span>`).join("")}</div>
+            <div class="radar-key">${dimensions.map((dimension) => `<span>${dimension.label} <strong>${hasAnalysis ? dimension.value : 0}</strong></span>`).join("")}</div>
+            ${hasAnalysis ? "" : `<div class="analysis-zero-note"><strong>分析尚未启用</strong><span>完成任意一道真实题目并提交后，雷达图才会根据你的作答更新。</span></div>`}
           </article>
           <article class="agent-brief">
-            <div class="panel-label"><span>Agent 主动建议</span><span>${assessmentSummary ? "基于最近一次测评" : "等待测评"}</span></div>
+            <div class="panel-label"><span>Agent 主动建议</span><span>${hasAnalysis ? "基于真实作答" : "等待真实作答"}</span></div>
             <h2>${agentTitle}</h2>
             <p>${agentCopy}</p>
             <div class="agent-proof">
-              <div class="proof-cell"><strong>${assessmentSummary ? `${assessmentSummary.score}/${assessmentSummary.total}` : "--"}</strong><span>本次正确</span></div>
-              <div class="proof-cell"><strong>${assessmentSummary ? `${assessmentSummary.conceptRate}%` : "--"}</strong><span>概念正确率</span></div>
-              <div class="proof-cell"><strong>${assessmentSummary ? `${assessmentSummary.codingRate}%` : "--"}</strong><span>编程正确率</span></div>
+              <div class="proof-cell"><strong>${hasAnalysis ? scoreCell : "0"}</strong><span>${assessmentSummary ? "本次正确" : "已记录作答"}</span></div>
+              <div class="proof-cell"><strong>${hasAnalysis ? conceptCell : "0%"}</strong><span>概念正确率</span></div>
+              <div class="proof-cell"><strong>${hasAnalysis ? codingCell : "0%"}</strong><span>编程正确率</span></div>
             </div>
           </article>
         </section>
 
         <div class="home-lower">
           <section class="panel plan-panel">
-            <div class="section-head"><div><h2>今天的学习队列</h2><p>${learningQueue.length ? "由模型根据最近一次测评和错题动态生成" : "完成 10 题测评后生成个性化学习任务"}</p></div><button class="section-link" data-route-jump="learning">查看完整计划 ${icon("arrow")}</button></div>
+            <div class="section-head"><div><h2>今天的学习队列</h2><p>${queueSubtitle}</p></div><button class="section-link" data-route-jump="learning">查看所有练习 ${icon("arrow")}</button></div>
             <div class="plan-list">
-              ${learningQueue.length ? learningQueue.map((task, index) => {
-                const item = getItem(task.itemId);
-                const isRetest = task.action === "retest";
-                const buttonAction = isRetest ? "start-stage" : item ? "open-item" : "begin-assessment";
-                const buttonAttrs = item && !isRetest ? ` data-item="${item.id}"` : "";
-                const buttonLabel = isRetest ? "开始复测" : index === 0 ? "继续" : "开始";
-                return `<div class="plan-row ${index === 0 ? "is-current" : ""}"><span class="plan-index">${String(index + 1).padStart(2, "0")}</span><div class="plan-main"><strong>${escapeHtml(task.title)}</strong><small>${escapeHtml(task.detail)}</small></div><div class="plan-actions"><span class="plan-state">${escapeHtml(task.status)}</span><button class="button ${index === 0 ? "button-primary" : "button-ghost"} button-small" data-action="${buttonAction}"${buttonAttrs}>${buttonLabel}</button></div></div>`;
-              }).join("") : `<div class="plan-row is-current"><span class="plan-index">01</span><div class="plan-main"><strong>先完成 10 题能力测评</strong><small>模型会根据实际作答生成三项今天的学习任务</small></div><div class="plan-actions"><span class="plan-state">待生成</span><button class="button button-primary button-small" data-action="begin-assessment">去测评</button></div></div>`}
+              ${!hasAnalysis
+                ? `<div class="plan-row is-current"><span class="plan-index">00</span><div class="plan-main"><strong>每日推荐尚未生成</strong><small>完成任意一道真实题目后，系统才会显示学习分析和推荐。</small></div><div class="plan-actions"><span class="plan-state">0 项</span><button class="button button-primary button-small" data-route-jump="learning">去自由练习</button></div></div>`
+                : learningQueue.length
+                  ? learningQueue.map((task, index) => {
+                    const item = getItem(task.itemId);
+                    const isRetest = task.action === "retest";
+                    const buttonAction = isRetest ? "start-stage" : "open-item";
+                    const buttonAttrs = item && !isRetest ? ` data-item="${item.id}"` : "";
+                    const buttonLabel = isRetest ? "开始复测" : index === 0 ? "继续" : "开始";
+                    return `<div class="plan-row ${index === 0 ? "is-current" : ""}"><span class="plan-index">${String(index + 1).padStart(2, "0")}</span><div class="plan-main"><strong>${escapeHtml(task.title)}</strong><small>${escapeHtml(task.detail)}</small></div><div class="plan-actions"><span class="plan-state">${escapeHtml(task.status)}</span><button class="button ${index === 0 ? "button-primary" : "button-ghost"} button-small" data-action="${buttonAction}"${buttonAttrs}>${buttonLabel}</button></div></div>`;
+                  }).join("")
+                  : `<div class="empty-state">已记录真实作答，但还没有足够证据生成任务队列。</div>`}
             </div>
           </section>
           <aside class="panel dimension-panel">
             <div class="section-head"><div><h3>六维能力</h3><p>技术和 AI 协作分开统计</p></div><button class="section-link" data-action="scroll-home-profile">查看画像</button></div>
-            <div class="dimension-list">${dimensions.map((dimension) => `<div class="dimension-line"><span>${dimension.label}</span><div class="dimension-bar"><i class="${dimension.value < 50 ? "is-low" : ""}" style="width:${dimension.value}%"></i></div><strong>${dimension.value}</strong></div>`).join("")}</div>
-            <div class="ai-collar"><div class="ai-collar-head"><strong>AI 协作能力</strong><span>独立档案</span></div><div class="ai-collar-score"><strong>70</strong><span>/ 100 · 置信度 73%</span></div></div>
+            <div class="dimension-list">${dimensions.map((dimension) => `<div class="dimension-line"><span>${dimension.label}</span><div class="dimension-bar"><i class="${dimension.value < 50 ? "is-low" : ""}" style="width:${hasAnalysis ? dimension.value : 0}%"></i></div><strong>${hasAnalysis ? dimension.value : 0}</strong></div>`).join("")}</div>
+            <div class="ai-collar"><div class="ai-collar-head"><strong>AI 协作能力</strong><span>独立档案</span></div><div class="ai-collar-score"><strong>0</strong><span>${hasAnalysis ? "待补足协作证据" : "尚未建立"}</span></div></div>
           </aside>
         </div>
 
-        ${renderLearnerProfileCard(assessmentSummary)}
+        ${renderLearnerProfileCard(evidenceSummary, { count: evidenceRecords.length, analysisAvailable: hasAnalysis })}
 
         <section class="panel trend-panel">
-          <div class="trend-head"><div><h2 style="color:var(--ink-deep);font-family:var(--font-display);font-size:22px;font-weight:500">成长趋势</h2><p class="muted" style="margin-top:5px;font-size:11px">综合能力与历史基线对比</p></div><div class="segmented" aria-label="趋势范围"><button data-action="trend-range" data-range="7d" class="${state.trendRange === "7d" ? "is-active" : ""}">近 7 天</button><button data-action="trend-range" data-range="30d" class="${state.trendRange === "30d" ? "is-active" : ""}">近 30 天</button><button data-action="trend-range" data-range="90d" class="${state.trendRange === "90d" ? "is-active" : ""}">近 90 天</button></div></div>
+          <div class="trend-head"><div><h2 style="color:var(--ink-deep);font-family:var(--font-display);font-size:22px;font-weight:500">成长趋势</h2><p class="muted" style="margin-top:5px;font-size:11px">只使用真实作答生成，不预填演示曲线</p></div><div class="segmented" aria-label="趋势范围"><button data-action="trend-range" data-range="7d" class="${state.trendRange === "7d" ? "is-active" : ""}">近 7 天</button><button data-action="trend-range" data-range="30d" class="${state.trendRange === "30d" ? "is-active" : ""}">近 30 天</button><button data-action="trend-range" data-range="90d" class="${state.trendRange === "90d" ? "is-active" : ""}">近 90 天</button></div></div>
+          ${trendNote}
           <div class="trend-chart">${lineChart(current, previous, rangeLabels)}</div>
-          <div class="chart-legend"><span><i></i>当前能力</span><span><i></i>历史基线</span></div>
-          <div class="evidence-strip"><div class="evidence-mini"><strong>最明显增长</strong><span>诊断改错 +7，来自两次独立修复</span></div><div class="evidence-mini"><strong>仍待补证</strong><span>算法与复杂度只有 2 条有效证据</span></div><div class="evidence-mini"><strong>下一次更新</strong><span>完成今日复测后自动刷新画像</span></div></div>
+          <div class="chart-legend"><span><i></i>真实作答趋势</span><span><i></i>零基线</span></div>
+          <div class="evidence-strip">${hasAnalysis ? `<div class="evidence-mini"><strong>有效证据</strong><span>${assessmentSummary ? `${assessmentSummary.total || 10} 题测评` : `${evidenceRecords.length} 条真实作答`}</span></div><div class="evidence-mini"><strong>当前最高维度</strong><span>${strongestDimension?.label || "待更新"} · ${strongestDimension?.value || 0}</span></div><div class="evidence-mini"><strong>下一次更新</strong><span>完成下一道真实题目后自动刷新</span></div>` : `<div class="evidence-mini"><strong>有效证据</strong><span>0 条</span></div><div class="evidence-mini"><strong>每日推荐</strong><span>0 项</span></div><div class="evidence-mini"><strong>下一次更新</strong><span>完成第一道真实题目后</span></div>`}</div>
         </section>
-        <p class="muted" style="margin-top:16px;font-size:10px">页面内分数、证据与 Agent 行为均为演示数据，不代表真实评测结果。</p>
+        <p class="muted" style="margin-top:16px;font-size:10px">${hasAnalysis ? "页面中的能力分析仅基于当前已记录的真实作答。" : "当前没有真实作答证据，因此所有能力分数和每日推荐都保持为 0。"}</p>
       </div>`;
   }
 
@@ -1088,7 +1285,7 @@
     const sessionPanel = `<section class="session-panel"><div><strong>${state.initialComplete ? "主测评：10 题知识与现场编程 · L1 → L4" : "初始测评尚未完成"}</strong><p>概念题与编程题交替出现；代码上传是可选项，不影响开始本次测评。</p><div class="session-progress"><div class="progress-track"><div class="progress-fill accent" style="width:${mainProgress.percent}%"></div></div><span>${mainProgress.label}</span></div></div><button class="button button-secondary" data-action="start-stage">${icon("play")} ${assessmentAction}</button></section>`;
     return `
       <div class="page-content">
-        ${pageHeading(state.initialComplete ? "多源评测 / C11 首版" : "初始测评 / 首次进入", state.initialComplete ? "能力评测" : "建立你的初始能力坐标", state.initialComplete ? "分阶段、多来源地建立可信能力证据。正式画像自动更新，但每条判断都可以被你纠正。" : "完成 10 道概念与编程混合题即可生成能力画像；代码上传为可选补充。个性化学习路线会在后续步骤开放。", state.initialComplete ? `<button class="button button-primary" data-action="start-stage">${icon("play")} 继续阶段评测</button>` : "")}
+        ${pageHeading(state.initialComplete ? "多源评测 / C11 首版" : "初始测评 / 首次进入", state.initialComplete ? "能力评测" : "建立你的初始能力坐标", state.initialComplete ? "分阶段、多来源地建立可信能力证据。正式画像自动更新，但每条判断都可以被你纠正。" : "完成 10 道概念与编程混合题即可生成能力画像；代码上传为可选补充。也可以跳过测评，先自由练习。", `<button class="button button-secondary" data-action="skip-initial-assessment">${icon("arrow")} 跳过测评，先自由学习</button>${state.initialComplete ? `<button class="button button-primary" data-action="start-stage">${icon("play")} 继续阶段评测</button>` : ""}`)}
         ${stageStrip}
         <div class="assessment-grid">
           <div>
@@ -1158,8 +1355,14 @@
       ["mistakes", "错题"],
       ["retest", "复测"]
     ];
-    const practiceIds = ["CG-C01-02", "CG-C03-03", "CG-C04-04", "CG-C09-03", "CG-C12-04", "CG-C16-05", "CG-C20-05"];
-    const filtered = practiceIds.map(getItem).filter(Boolean).filter((item) => state.practiceFilter === "all" || item.difficulty === state.practiceFilter);
+    const orderedPracticeItems = [...BANK.items].sort((a, b) => Number(b.source === "chapter_bank") - Number(a.source === "chapter_bank"));
+    const filtered = orderedPracticeItems.filter((item) => {
+      if (state.practiceChapter !== "all" && item.chapter !== state.practiceChapter) return false;
+      if (state.practiceFilter === "all") return true;
+      if (state.practiceFilter === "chapter") return item.source === "chapter_bank";
+      return item.difficulty === state.practiceFilter;
+    });
+    const practiceChapters = BANK.chapters.filter((chapter) => chapter.id.startsWith("M"));
     if (state.learningTab === "knowledge") {
       const detailConcept = state.theoryDetailId ? THEORY_UI.getConcept(state.theoryDetailId) : null;
       if (detailConcept) {
@@ -1187,7 +1390,7 @@
     if (state.learningTab === "knowledge") {
       content = `<section class="panel learning-panel"><div class="section-head"><div><h2>本周学习路径</h2><p>Hybrid：标准概念库提供结构，AI 根据证据补个性化讲解</p></div><span class="tag tag-green">47%</span></div><div class="path-list">${learningPath.map((item, index) => `<div class="path-row"><span class="path-index">0${index + 1}</span><div class="path-main"><strong>${item.title}</strong><span>${item.meta}</span></div><div class="path-progress"><div class="progress-track"><div class="progress-fill ${index === 1 ? "accent" : ""}" style="width:${item.progress}%"></div></div><span>${item.progress}%</span></div></div>`).join("")}</div></section><section class="panel learning-panel"><div class="section-head"><div><h2>概念条目</h2><p>来自标准 C11 概念库，按难度与题目模块组织</p></div><button class="section-link" data-action="open-bank-summary">题库覆盖</button></div><div class="practice-list">${["CG-C02-01", "CG-C07-03", "CG-C13-02"].map((id) => getItem(id)).filter(Boolean).map((item) => `<div class="practice-row"><div class="practice-body"><strong>${escapeHtml(item.knowledge.slice(0, 2).join(" / "))}</strong><p>${escapeHtml(item.chapter_name)} / 预计 ${item.estimated_minutes} 分钟</p><div class="practice-meta"><span class="tag ${difficultyClass(item.difficulty)}">${item.difficulty}</span><span class="tag">标准概念库</span></div></div><div class="practice-actions"><button class="button button-ghost button-small" data-action="open-lesson" data-lesson="${item.id}">开始学习</button></div></div>`).join("")}</div></section>`;
     } else if (state.learningTab === "practice") {
-      content = `<section class="panel learning-panel"><div class="section-head"><div><h2>练习队列</h2><p>当前筛选与题库 v2.0 的真实题目元数据同步</p></div><span class="tag tag-blue">${filtered.length} 项</span></div><div class="practice-filter">${[["all", "全部"], ["L1", "L1"], ["L2", "L2"], ["L3", "L3"], ["L4", "L4"]].map(([value, label]) => `<button class="filter-chip ${state.practiceFilter === value ? "is-active" : ""}" data-action="practice-filter" data-filter="${value}">${label}</button>`).join("")}</div><div class="practice-list">${filtered.map((item) => `<div class="practice-row"><div class="practice-body"><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.chapter_name)} / ${formatType(item.type)}</p><div class="practice-meta"><span class="tag ${difficultyClass(item.difficulty)}">${item.difficulty} ${difficultyName(item.difficulty)}</span><span class="tag">${item.estimated_minutes} 分钟</span><span class="tag">${escapeHtml(item.knowledge[0])}</span></div></div><div class="practice-actions"><button class="button button-secondary button-small" data-action="open-item" data-item="${item.id}">${item.type === "coding" ? "进入现场" : "开始练习"}</button></div></div>`).join("")}</div></section>`;
+      content = `<section class="panel learning-panel"><div class="section-head"><div><h2>练习队列</h2><p>已合并 v2.0 题库与分章完整编程题库，共 ${BANK.items.length} 题</p></div><span class="tag tag-blue">${filtered.length} 项</span></div><div class="practice-controls"><div class="practice-filter">${[["all", "全部"], ["L1", "L1"], ["L2", "L2"], ["L3", "L3"], ["L4", "L4"], ["L5", "L5"], ["chapter", "分章题库"]].map(([value, label]) => `<button class="filter-chip ${state.practiceFilter === value ? "is-active" : ""}" data-action="practice-filter" data-filter="${value}">${label}</button>`).join("")}</div><label class="practice-chapter-filter"><span>章节目录</span><select id="practiceChapterFilter"><option value="all">全部分章</option>${practiceChapters.map((chapter) => `<option value="${chapter.id}" ${state.practiceChapter === chapter.id ? "selected" : ""}>${escapeHtml(chapter.name)}（${chapter.count}）</option>`).join("")}</select></label></div><div class="practice-list">${filtered.map((item) => `<div class="practice-row"><div class="practice-body"><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.chapter_name)} / ${formatType(item.type)}</p><div class="practice-meta"><span class="tag ${difficultyClass(item.difficulty)}">${item.difficulty === "练习" ? "分章练习" : `${item.difficulty} ${difficultyName(item.difficulty)}`}</span><span class="tag">${item.estimated_minutes} 分钟</span><span class="tag">${escapeHtml(item.knowledge[0] || "C 语言")}</span><span class="tag tag-blue">${item.source === "chapter_bank" ? "分章题库" : "v2.0 题库"}</span></div></div><div class="practice-actions"><button class="button button-secondary button-small" data-action="open-item" data-item="${item.id}">${item.type === "coding" ? "进入现场" : "开始练习"}</button></div></div>`).join("")}</div></section>`;
     } else if (state.learningTab === "mistakes") {
       content = `<section class="panel learning-panel"><div class="section-head"><div><h2>错题与本因</h2><p>不是只记录答案，而是保留错因、修复状态与复测证据</p></div><span class="tag tag-accent">3 条待处理</span></div><div class="mistake-list">${mistakes.map((mistake) => `<article class="mistake-card"><header><h3>${mistake.title}</h3><span class="tag ${mistake.status === "待复测" ? "tag-accent" : mistake.status === "已修复" ? "tag-green" : "tag-gold"}">${mistake.status}</span></header><p>${mistake.reason}</p><footer><span class="mono">${mistake.source}</span><div class="mistake-actions"><button class="button button-ghost button-small" data-action="analyze-wrong-from-learning" data-wrong-id="${mistake.id}">AI 分析</button><button class="button button-ghost button-small" data-action="start-stage">加入复测</button></div></footer></article>`).join("")}</div></section>`;
     } else {
@@ -1201,7 +1404,7 @@
           <div class="learning-main">${content}</div>
           <aside class="side-stack">
             <article class="path-card"><h2>本周学习回路</h2><p>知识输入、练习证据、错因修正与复测状态保持联动。</p><div class="path-ring"><div class="path-ring-inner"><strong>47%</strong><span>本周路径</span></div></div></article>
-            <article class="panel retest-card"><div class="section-head"><div><h3>题库覆盖</h3><p>修订版 v2.0</p></div></div><div class="retest-list"><div class="retest-item"><span class="tag tag-green">100</span><p><strong>有效计分题</strong>来自原 217 条记录重构</p></div><div class="retest-item"><span class="tag tag-blue">20</span><p><strong>知识模块</strong>从编译基础到跨章节综合</p></div><div class="retest-item"><span class="tag tag-gold">5</span><p><strong>难度等级</strong>L1 至 L5，按任务负荷校准</p></div></div><button class="button button-secondary full-width" style="margin-top:14px" data-action="open-bank-summary">查看题库说明</button></article>
+            <article class="panel retest-card"><div class="section-head"><div><h3>题库覆盖</h3><p>v2.0 + 分章完整题库</p></div></div><div class="retest-list"><div class="retest-item"><span class="tag tag-green">${BANK.meta.itemCount}</span><p><strong>可练习题目</strong>已全部接入题目练习</p></div><div class="retest-item"><span class="tag tag-blue">${BANK.meta.chapterCount}</span><p><strong>知识单元</strong>包含 20 个分章编程单元</p></div><div class="retest-item"><span class="tag tag-gold">${BANK.items.filter((item) => item.source === "chapter_bank").length}</span><p><strong>分章编程题</strong>按原题库完整导入</p></div></div><button class="button button-secondary full-width" style="margin-top:14px" data-action="open-bank-summary">查看题库说明</button></article>
           </aside>
         </div>
         <p class="muted" style="margin-top:16px;font-size:10px">练习与题目元数据来自修订后的题库；学习进度、错因和复测状态为演示数据。</p>
@@ -1371,7 +1574,7 @@ ${JSON.stringify(wrongAnswerRecords.map((record) => ({ id: record.id, title: rec
     }
     const review = BANK.demoReviews[item.id];
     const choice = item.type === "single_choice" ? splitChoiceStem(item.stem) : null;
-    activeRunner = { itemId: item.id, option: "" };
+    activeRunner = { itemId: item.id, option: "", submitted: false };
     let interaction = "";
     if (choice) {
       interaction = `<div class="choice-list">${choice.options.map((option) => `<button class="choice-option" data-action="select-choice" data-choice="${option.key}"><span class="choice-key">${option.key}</span><span>${escapeHtml(option.text)}</span></button>`).join("")}</div>`;
@@ -1383,7 +1586,13 @@ ${JSON.stringify(wrongAnswerRecords.map((record) => ({ id: record.id, title: rec
       const starter = item.code_block || "#include <stdio.h>\n\nint main(void) {\n    // 在这里完成实现\n    return 0;\n}";
       interaction = `<textarea class="runner-area" id="runnerAnswer" spellcheck="false" aria-label="代码编辑区">${escapeHtml(starter)}</textarea>`;
     }
-    const body = `<div class="tag-row"><span class="tag ${difficultyClass(item.difficulty)}">${item.difficulty} ${difficultyName(item.difficulty)}</span><span class="tag">${formatType(item.type)}</span><span class="tag">${item.estimated_minutes} 分钟</span><span class="tag tag-blue">${escapeHtml(item.chapter_name)}</span></div><p class="runner-question" style="margin-top:15px">${escapeHtml(choice ? choice.prompt : item.stem)}</p>${item.code_block && !["code_repair", "coding"].includes(item.type) ? `<pre class="runner-code">${escapeHtml(item.code_block)}</pre>` : ""}${["code_repair", "coding"].includes(item.type) ? `<div class="code-purpose">下方是待修复或待完成的 C11 代码。它可能能编译，但逻辑或边界仍有错误。</div>` : ""}${item.input_spec ? `<p class="muted" style="margin-top:10px;font-size:10px"><strong>输入：</strong>${escapeHtml(item.input_spec)}</p>` : ""}${item.output_spec ? `<p class="muted" style="margin-top:5px;font-size:10px"><strong>输出：</strong>${escapeHtml(item.output_spec)}</p>` : ""}${interaction}<div class="runner-actions"><span>${review ? "本题已配置演示判分与解析" : "本题来自完整题库，原型只记录作答，不伪装自动判分"}</span><div><button class="button button-secondary button-small" data-action="run-demo">${icon("play")} 演示运行</button><button class="button button-primary button-small" data-action="submit-runner">提交记录</button></div></div><div class="runner-feedback" id="runnerFeedback"></div>`;
+    const requirementBlock = Array.isArray(item.constraints) && item.constraints.length
+      ? `<div class="runner-requirements"><strong>硬性要求</strong><ul>${item.constraints.map((value) => `<li>${escapeHtml(value)}</li>`).join("")}</ul></div>`
+      : "";
+    const exampleBlock = Array.isArray(item.examples) && item.examples.length
+      ? `<div class="runner-examples"><strong>样例</strong>${item.examples.map((example) => `<div><span>输入</span><pre>${escapeHtml(example.input || "（无）")}</pre><span>输出</span><pre>${escapeHtml(example.output || "（见题目说明）")}</pre></div>`).join("")}</div>`
+      : "";
+    const body = `<div class="tag-row"><span class="tag ${difficultyClass(item.difficulty)}">${item.difficulty === "练习" ? "分章练习" : `${item.difficulty} ${difficultyName(item.difficulty)}`}</span><span class="tag">${formatType(item.type)}</span><span class="tag">${item.estimated_minutes} 分钟</span><span class="tag tag-blue">${escapeHtml(item.chapter_name)}</span>${item.source === "chapter_bank" ? `<span class="tag tag-gold">${escapeHtml(item.source_number || "分章题库")}</span>` : ""}</div><p class="runner-question" style="margin-top:15px">${escapeHtml(choice ? choice.prompt : item.stem)}</p>${item.code_block && !["code_repair", "coding"].includes(item.type) ? `<pre class="runner-code">${escapeHtml(item.code_block)}</pre>` : ""}${["code_repair", "coding"].includes(item.type) ? `<div class="code-purpose">${item.code_block ? "题目提供的代码已放入编辑区；请补全或修正后提交。" : "请在编辑区完成满足输入、输出和硬性要求的 C11 程序。"}</div>` : ""}${item.input_spec ? `<p class="muted" style="margin-top:10px;font-size:10px"><strong>输入：</strong>${escapeHtml(item.input_spec)}</p>` : ""}${item.output_spec ? `<p class="muted" style="margin-top:5px;font-size:10px"><strong>输出：</strong>${escapeHtml(item.output_spec)}</p>` : ""}${requirementBlock}${exampleBlock}${interaction}<div class="runner-actions"><span>${review ? "本题已配置演示判分与解析" : "本题来自完整题库，原型只记录作答，不伪装自动判分"}</span><div><button class="button button-secondary button-small" data-action="run-demo">${icon("play")} 演示运行</button><button class="button button-primary button-small" data-action="submit-runner">提交记录</button></div></div><div class="runner-feedback" id="runnerFeedback"></div>`;
     openModal({
       title: escapeHtml(item.title),
       subtitle: `${item.id} / ${escapeHtml(item.chapter_name)} / ${item.type === "coding" ? "允许完整 AI 辅助并记录程度" : "分阶段评测演示"}`,
@@ -1395,32 +1604,46 @@ ${JSON.stringify(wrongAnswerRecords.map((record) => ({ id: record.id, title: rec
 
   function submitRunner() {
     if (!activeRunner) return;
+    if (activeRunner.submitted) {
+      showToast("本题已经提交，学习分析已根据这次作答更新。");
+      return;
+    }
     const item = getItem(activeRunner.itemId);
     const review = BANK.demoReviews[item.id];
     const feedback = document.getElementById("runnerFeedback");
     let content = "";
+    let correct = null;
     if (!review) {
-      content = `<strong>作答已记录（演示）。</strong><br>这道题来自 v2.0 题库，但本次原型没有开放它的自动判分。真实系统中会将本次作答、辅助程度和测试结果写入证据队列。`;
+      content = `<strong>作答已记录。</strong><br>这道题来自 v2.0 题库，本次原型没有开放自动判分。你的真实作答已进入分析证据，但不会伪造正确率。`;
     } else if (item.type === "single_choice") {
       if (!activeRunner.option) {
         showToast("先选择一个选项，再提交。");
         return;
       }
-      const correct = activeRunner.option === String(review.content).trim();
+      correct = activeRunner.option === String(review.content).trim();
       content = `<strong>${correct ? "演示判定：正确" : "演示判定：需要再看一步"}。</strong><br>${escapeHtml(review.explanation)}`;
     } else if (item.type === "output_prediction") {
       const answer = (document.getElementById("runnerAnswer")?.value || "").replaceAll("\r", "").trimEnd();
       const expected = String(review.content).replaceAll("\r", "").trimEnd();
-      const correct = answer === expected;
+      correct = answer === expected;
       content = `<strong>${correct ? "演示判定：输出一致" : "演示判定：输出不一致"}。</strong><br>标准输出为 <span class="mono">${escapeHtml(expected.replaceAll("\n", " / "))}</span>。<br>${escapeHtml(review.explanation)}`;
     } else if (item.type === "code_repair" || item.type === "coding") {
-      content = `<strong>演示提交已记录。</strong><br>本原型不编译代码，也不会把这次运行当作真实通过。可参考本题的评分意图：${escapeHtml(review.explanation)}`;
+      content = `<strong>作答已提交并记录。</strong><br>本原型不编译代码，也不会把这次提交伪装成通过。可参考本题的评分意图：${escapeHtml(review.explanation)}`;
     } else {
-      content = `<strong>演示提交已记录。</strong><br>简答与设计题需要量规评分。本题演示解析：${escapeHtml(review.explanation)}`;
+      content = `<strong>作答已提交并记录。</strong><br>简答与设计题需要量规评分。本题演示解析：${escapeHtml(review.explanation)}`;
     }
+    activeRunner.submitted = true;
+    recordLearningEvidence({
+      itemId: item.id,
+      title: item.title,
+      source: "practice",
+      dimensions: item.dimensions || [],
+      correct,
+      level: item.difficulty
+    });
     feedback.innerHTML = content;
     feedback.classList.add("is-visible");
-    showToast("已写入演示证据队列，不计入正式画像。");
+    showToast("真实作答已记录；学习分析已根据本次提交更新。");
   }
 
   function buildKnowledgeQuizRound() {
@@ -1549,7 +1772,9 @@ dimensionScores 为 0-100 整数；learningQueue 必须正好 3 项；所有字�
       };
       quiz.completedAt = quiz.completedAt || new Date().toISOString();
       localStorage.setItem("cg-initial-complete", "1");
+      localStorage.setItem(ASSESSMENT_MODE_KEY, "assessed");
       localStorage.setItem("cg-generated-profile", JSON.stringify(generatedProfile));
+      state.assessmentSkipped = false;
       saveAssessmentAttempt(quiz, generatedProfile);
       state.initialComplete = true;
       clearAssessmentProgress();
@@ -1949,8 +2174,8 @@ dimensionScores 为 0-100 整数；learningQueue 必须正好 3 项；所有字�
       title: "题库来源与覆盖",
       subtitle: `${meta.sourceFile} / schema ${meta.schemaVersion}`,
       wide: true,
-      body: `<div class="agent-summary" style="margin-bottom:16px"><div class="agent-summary-card"><span>有效计分题</span><strong>${meta.itemCount}</strong><small>来自原 ${meta.sourceItems} 条记录</small></div><div class="agent-summary-card"><span>知识模块</span><strong>${meta.chapterCount}</strong><small>C01 至 C20</small></div><div class="agent-summary-card"><span>标准</span><strong style="font-size:20px">${meta.standard}</strong><small>${escapeHtml(meta.compilerReference.split("；")[0])}</small></div><div class="agent-summary-card"><span>演示判分</span><strong>${Object.keys(BANK.demoReviews).length}</strong><small>其余只记录作答</small></div></div><div class="history-grid"><div><div class="section-head"><div><h3>难度分布</h3><p>修订版按任务负荷校准</p></div></div><div class="dimension-list">${diffRows.map(([level, count]) => `<div class="dimension-line"><span>${level} ${difficultyName(level)}</span><div class="dimension-bar"><i style="width:${(count / meta.itemCount) * 100}%"></i></div><strong>${count}</strong></div>`).join("")}</div></div><div><div class="section-head"><div><h3>能力维度</h3><p>一题可覆盖多个维度</p></div></div><div class="dimension-list">${meta.dimensions.map((dimension) => `<div class="dimension-line"><span>${dimension.name}</span><div class="dimension-bar"><i style="width:${(meta.dimensionCounts[dimension.key] / meta.itemCount) * 100}%"></i></div><strong>${meta.dimensionCounts[dimension.key]}</strong></div>`).join("")}</div></div></div><p class="muted" style="margin-top:18px;font-size:10px">本原型使用了题库题目元数据并隐藏答案与测试；仅 6 道题包含明确标注的演示判分与解析。</p>`,
-      footer: `<p>最近题库修订版 v2.0。</p><div class="modal-foot-actions"><button class="button button-primary" data-action="close-modal">知道了</button></div>`
+      body: `<div class="agent-summary" style="margin-bottom:16px"><div class="agent-summary-card"><span>可练习题目</span><strong>${meta.itemCount}</strong><small>原题库 + 分章题库 ${meta.supplementalChapterBankCount || 0} 题</small></div><div class="agent-summary-card"><span>知识模块</span><strong>${meta.chapterCount}</strong><small>C01 至 C20 + M01 至 M20</small></div><div class="agent-summary-card"><span>标准</span><strong style="font-size:20px">${meta.standard}</strong><small>${escapeHtml(meta.compilerReference.split("；")[0])}</small></div><div class="agent-summary-card"><span>本地演示判分</span><strong>${Object.keys(BANK.demoReviews).length}</strong><small>其余题目记录真实作答</small></div></div><div class="history-grid"><div><div class="section-head"><div><h3>难度分布</h3><p>分章题按原题库要求标注为“练习”</p></div></div><div class="dimension-list">${diffRows.map(([level, count]) => `<div class="dimension-line"><span>${level === "练习" ? "分章练习" : `${level} ${difficultyName(level)}`}</span><div class="dimension-bar"><i style="width:${(count / meta.itemCount) * 100}%"></i></div><strong>${count}</strong></div>`).join("")}</div></div><div><div class="section-head"><div><h3>能力维度</h3><p>一题可覆盖多个维度</p></div></div><div class="dimension-list">${meta.dimensions.map((dimension) => `<div class="dimension-line"><span>${dimension.name}</span><div class="dimension-bar"><i style="width:${(meta.dimensionCounts[dimension.key] / meta.itemCount) * 100}%"></i></div><strong>${meta.dimensionCounts[dimension.key]}</strong></div>`).join("")}</div></div></div><p class="muted" style="margin-top:18px;font-size:10px">全部题目均已接入“题目练习”。仅 6 道题包含本地演示判分与解析；其余题目会记录真实作答，不伪装自动判分。</p>`,
+      footer: `<p>当前题库：v2.0 + 分章完整编程题库。</p><div class="modal-foot-actions"><button class="button button-primary" data-action="close-modal">知道了</button></div>`
     });
   }
 
@@ -2102,7 +2327,8 @@ dimensionScores 为 0-100 整数；learningQueue 必须正好 3 项；所有字�
       }
       case "start-today": case "open-item": openItem(actionEl.dataset.item || "CG-C03-03"); break;
       case "begin-assessment": navigate("assessment"); break;
-      case "finish-initial": state.initialComplete = true; try { localStorage.setItem("cg-initial-complete", "1"); } catch {} navigate("home"); showToast("能力画像已生成，并合并到学习首页。"); break;
+      case "skip-initial-assessment": skipInitialAssessment(); break;
+      case "finish-initial": state.initialComplete = true; try { localStorage.setItem("cg-initial-complete", "1"); localStorage.setItem(ASSESSMENT_MODE_KEY, "assessed"); } catch {} navigate("home"); showToast("能力画像已生成，并合并到学习首页。"); break;
       case "unlock-route": state.initialComplete = true; state.routeComplete = true; try { localStorage.setItem("cg-initial-complete", "1"); localStorage.setItem("cg-route-unlocked", "1"); } catch {} navigate("route"); showToast("学习路线已确认，知识地图已随路线启用。"); break;
       case "go-map": navigate("map"); break;
       case "start-stage": openCombinedAssessment(); break;
@@ -2147,6 +2373,14 @@ dimensionScores 为 0-100 整数；learningQueue 必须正好 3 项；所有字�
             quiz.modelVerdict = verdict;
             if (verdict.correct) quiz.score += 1;
             quiz.results.push({ title: question.title, type: question.type, level: question.level, point: question.point, correct: verdict.correct });
+            recordLearningEvidence({
+              itemId: question.id,
+              title: question.title,
+              source: "assessment",
+              dimensions: ["implementation", "robustness"],
+              correct: verdict.correct,
+              level: `L${question.level}`
+            });
             saveAssessmentProgress(quiz);
             renderGradientAssessmentModal();
           }).catch((error) => {
@@ -2165,6 +2399,14 @@ dimensionScores 为 0-100 整数；learningQueue 必须正好 3 项；所有字�
         activeGradientQuiz.modelVerdict = { correct, summary: question.explanation, issues: [], suggestions: [] };
         if (correct) activeGradientQuiz.score += 1;
         activeGradientQuiz.results.push({ title: question.title, type: question.type, level: question.level, point: question.point, correct });
+        recordLearningEvidence({
+          itemId: question.id,
+          title: question.title,
+          source: "assessment",
+          dimensions: ["concept", "tracing"],
+          correct,
+          level: `L${question.level}`
+        });
         saveAssessmentProgress();
         renderGradientAssessmentModal();
         break;
@@ -2200,6 +2442,14 @@ dimensionScores 为 0-100 整数；learningQueue 必须正好 3 项；所有字�
         const correct = activeKnowledgeQuiz.selectedIndex === question.correctIndex;
         activeKnowledgeQuiz.answered = true;
         activeKnowledgeQuiz.results.push({ point: question.point, correct, explanation: question.explanation });
+        recordLearningEvidence({
+          itemId: question.id || `knowledge-${Date.now()}`,
+          title: question.point,
+          source: "knowledge",
+          dimensions: ["concept"],
+          correct,
+          level: question.difficulty || "L1"
+        });
         if (correct) activeKnowledgeQuiz.score += 1;
         renderKnowledgeQuizModal();
         break;
@@ -2395,6 +2645,11 @@ dimensionScores 为 0-100 整数；learningQueue 必须正好 3 项；所有字�
       state.theoryStatusFilter = event.target.value;
       renderRoute();
     }
+    if (event.target.id === "practiceChapterFilter") {
+      state.practiceChapter = event.target.value;
+      if (event.target.value !== "all") state.practiceFilter = "chapter";
+      renderRoute();
+    }
   });
 
   document.addEventListener("click", (event) => {
@@ -2474,7 +2729,11 @@ dimensionScores 为 0-100 整数；learningQueue 必须正好 3 项；所有字�
     scrim.hidden = !open;
     scrim.classList.toggle("is-visible", open);
   });
-  window.addEventListener("hashchange", () => { renderRoute(); window.scrollTo(0, 0); });
+  window.addEventListener("hashchange", () => {
+    if (location.hash.split("?")[0] === "#practice") state.learningTab = "practice";
+    renderRoute();
+    window.scrollTo(0, 0);
+  });
 
   (async () => {
     await restorePersistedApiConfig();

@@ -1,35 +1,36 @@
-/* Generated from CodeGrowth_C语言能力测评题库_v2.0.json. Answers and tests are omitted except six clearly-labelled demo reviews. */
+/* Generated from CodeGrowth C-language assessment bank plus the complete chapter programming bank. */
 window.CODEGROWTH_BANK = {
   "meta": {
     "schemaVersion": "2.0",
     "title": "CodeGrowth C 语言初学者多源能力测评题库",
     "standard": "C11",
     "compilerReference": "x86_64-w64-mingw32-gcc 16.2.0；平台差异题均以题目约束或静态断言消除歧义",
-    "sourceFile": "CodeGrowth_C语言能力测评题库_v2.0.json",
-    "sourceItems": 217,
-    "itemCount": 100,
-    "chapterCount": 20,
+    "sourceFile": "CodeGrowth_C语言能力测评题库_v2.0.json；C语言分章节完整编程题库.md",
+    "sourceItems": 437,
+    "itemCount": 320,
+    "chapterCount": 40,
     "difficulty": {
       "L1": 11,
       "L2": 28,
       "L3": 32,
       "L4": 20,
-      "L5": 9
+      "L5": 9,
+      "练习": 220
     },
     "types": {
       "single_choice": 19,
       "output_prediction": 19,
       "code_repair": 20,
-      "coding": 39,
+      "coding": 259,
       "short_answer": 3
     },
     "dimensionCounts": {
-      "concept": 20,
-      "tracing": 19,
-      "repair": 21,
-      "implementation": 38,
-      "robustness": 57,
-      "algorithm": 9
+      "concept": 75,
+      "tracing": 63,
+      "repair": 32,
+      "robustness": 167,
+      "implementation": 236,
+      "algorithm": 42
     },
     "dimensions": [
       {
@@ -96,7 +97,8 @@ window.CODEGROWTH_BANK = {
       "output_prediction": "固定输出 100 分",
       "short_answer": "量规评分 100 分",
       "normalization": "比较前统一 CRLF/LF，忽略文件末尾多余空行；行内空格和大小写保持严格。"
-    }
+    },
+    "supplementalChapterBankCount": 220
   },
   "chapters": [
     {
@@ -449,6 +451,426 @@ window.CODEGROWTH_BANK = {
         "CG-C20-03",
         "CG-C20-04",
         "CG-C20-05"
+      ]
+    },
+    {
+      "id": "M01",
+      "name": "程序结构、编译与基础 I/O",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M01-01",
+        "CG-M01-02",
+        "CG-M01-03",
+        "CG-M01-04",
+        "CG-M01-05",
+        "CG-M01-06",
+        "CG-M01-07",
+        "CG-M01-08",
+        "CG-M01-09",
+        "CG-M01-10",
+        "CG-M01-11"
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "数据类型、变量与常量",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M02-01",
+        "CG-M02-02",
+        "CG-M02-03",
+        "CG-M02-04",
+        "CG-M02-05",
+        "CG-M02-06",
+        "CG-M02-07",
+        "CG-M02-08",
+        "CG-M02-09",
+        "CG-M02-10",
+        "CG-M02-11"
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "输入与输出",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M03-01",
+        "CG-M03-02",
+        "CG-M03-03",
+        "CG-M03-04",
+        "CG-M03-05",
+        "CG-M03-06",
+        "CG-M03-07",
+        "CG-M03-08",
+        "CG-M03-09",
+        "CG-M03-10",
+        "CG-M03-11"
+      ]
+    },
+    {
+      "id": "M04",
+      "name": "运算符与表达式",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M04-01",
+        "CG-M04-02",
+        "CG-M04-03",
+        "CG-M04-04",
+        "CG-M04-05",
+        "CG-M04-06",
+        "CG-M04-07",
+        "CG-M04-08",
+        "CG-M04-09",
+        "CG-M04-10",
+        "CG-M04-11"
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "分支结构",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M05-01",
+        "CG-M05-02",
+        "CG-M05-03",
+        "CG-M05-04",
+        "CG-M05-05",
+        "CG-M05-06",
+        "CG-M05-07",
+        "CG-M05-08",
+        "CG-M05-09",
+        "CG-M05-10",
+        "CG-M05-11"
+      ]
+    },
+    {
+      "id": "M06",
+      "name": "循环结构",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M06-01",
+        "CG-M06-02",
+        "CG-M06-03",
+        "CG-M06-04",
+        "CG-M06-05",
+        "CG-M06-06",
+        "CG-M06-07",
+        "CG-M06-08",
+        "CG-M06-09",
+        "CG-M06-10",
+        "CG-M06-11"
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "嵌套循环",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M07-01",
+        "CG-M07-02",
+        "CG-M07-03",
+        "CG-M07-04",
+        "CG-M07-05",
+        "CG-M07-06",
+        "CG-M07-07",
+        "CG-M07-08",
+        "CG-M07-09",
+        "CG-M07-10",
+        "CG-M07-11"
+      ]
+    },
+    {
+      "id": "M08",
+      "name": "函数与递归",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M08-01",
+        "CG-M08-02",
+        "CG-M08-03",
+        "CG-M08-04",
+        "CG-M08-05",
+        "CG-M08-06",
+        "CG-M08-07",
+        "CG-M08-08",
+        "CG-M08-09",
+        "CG-M08-10",
+        "CG-M08-11"
+      ]
+    },
+    {
+      "id": "M09",
+      "name": "数组（一维/二维）",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M09-01",
+        "CG-M09-02",
+        "CG-M09-03",
+        "CG-M09-04",
+        "CG-M09-05",
+        "CG-M09-06",
+        "CG-M09-07",
+        "CG-M09-08",
+        "CG-M09-09",
+        "CG-M09-10",
+        "CG-M09-11"
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "字符数组与字符串",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M10-01",
+        "CG-M10-02",
+        "CG-M10-03",
+        "CG-M10-04",
+        "CG-M10-05",
+        "CG-M10-06",
+        "CG-M10-07",
+        "CG-M10-08",
+        "CG-M10-09",
+        "CG-M10-10",
+        "CG-M10-11"
+      ]
+    },
+    {
+      "id": "M11",
+      "name": "指针",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M11-01",
+        "CG-M11-02",
+        "CG-M11-03",
+        "CG-M11-04",
+        "CG-M11-05",
+        "CG-M11-06",
+        "CG-M11-07",
+        "CG-M11-08",
+        "CG-M11-09",
+        "CG-M11-10",
+        "CG-M11-11"
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "位运算",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M12-01",
+        "CG-M12-02",
+        "CG-M12-03",
+        "CG-M12-04",
+        "CG-M12-05",
+        "CG-M12-06",
+        "CG-M12-07",
+        "CG-M12-08",
+        "CG-M12-09",
+        "CG-M12-10",
+        "CG-M12-11"
+      ]
+    },
+    {
+      "id": "M13",
+      "name": "结构体、共用体与枚举",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M13-01",
+        "CG-M13-02",
+        "CG-M13-03",
+        "CG-M13-04",
+        "CG-M13-05",
+        "CG-M13-06",
+        "CG-M13-07",
+        "CG-M13-08",
+        "CG-M13-09",
+        "CG-M13-10",
+        "CG-M13-11"
+      ]
+    },
+    {
+      "id": "M14",
+      "name": "动态内存与链表",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M14-01",
+        "CG-M14-02",
+        "CG-M14-03",
+        "CG-M14-04",
+        "CG-M14-05",
+        "CG-M14-06",
+        "CG-M14-07",
+        "CG-M14-08",
+        "CG-M14-09",
+        "CG-M14-10",
+        "CG-M14-11"
+      ]
+    },
+    {
+      "id": "M15",
+      "name": "文件操作",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M15-01",
+        "CG-M15-02",
+        "CG-M15-03",
+        "CG-M15-04",
+        "CG-M15-05",
+        "CG-M15-06",
+        "CG-M15-07",
+        "CG-M15-08",
+        "CG-M15-09",
+        "CG-M15-10",
+        "CG-M15-11"
+      ]
+    },
+    {
+      "id": "M16",
+      "name": "预处理指令与宏",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M16-01",
+        "CG-M16-02",
+        "CG-M16-03",
+        "CG-M16-04",
+        "CG-M16-05",
+        "CG-M16-06",
+        "CG-M16-07",
+        "CG-M16-08",
+        "CG-M16-09",
+        "CG-M16-10",
+        "CG-M16-11"
+      ]
+    },
+    {
+      "id": "M17",
+      "name": "算法：排序、查找与复杂度",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M17-01",
+        "CG-M17-02",
+        "CG-M17-03",
+        "CG-M17-04",
+        "CG-M17-05",
+        "CG-M17-06",
+        "CG-M17-07",
+        "CG-M17-08",
+        "CG-M17-09",
+        "CG-M17-10",
+        "CG-M17-11"
+      ]
+    },
+    {
+      "id": "M18",
+      "name": "调试、未定义行为与常见陷阱",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M18-01",
+        "CG-M18-02",
+        "CG-M18-03",
+        "CG-M18-04",
+        "CG-M18-05",
+        "CG-M18-06",
+        "CG-M18-07",
+        "CG-M18-08",
+        "CG-M18-09",
+        "CG-M18-10",
+        "CG-M18-11"
+      ]
+    },
+    {
+      "id": "M19",
+      "name": "综合项目：学生成绩管理系统",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M19-01",
+        "CG-M19-02",
+        "CG-M19-03",
+        "CG-M19-04",
+        "CG-M19-05",
+        "CG-M19-06",
+        "CG-M19-07",
+        "CG-M19-08",
+        "CG-M19-09",
+        "CG-M19-10",
+        "CG-M19-11"
+      ]
+    },
+    {
+      "id": "M20",
+      "name": "综合复习编程题",
+      "count": 11,
+      "difficulty": {
+        "练习": 11
+      },
+      "item_ids": [
+        "CG-M20-01",
+        "CG-M20-02",
+        "CG-M20-03",
+        "CG-M20-04",
+        "CG-M20-05",
+        "CG-M20-06",
+        "CG-M20-07",
+        "CG-M20-08",
+        "CG-M20-09",
+        "CG-M20-10",
+        "CG-M20-11"
       ]
     }
   ],
@@ -3656,6 +4078,8014 @@ window.CODEGROWTH_BANK = {
       ],
       "estimated_minutes": 50,
       "level_name": "高阶综合"
+    },
+    {
+      "id": "CG-M01-01",
+      "legacy_ids": [
+        "MD-1-01"
+      ],
+      "chapter": "M01",
+      "chapter_name": "程序结构、编译与基础 I/O",
+      "title": "编译并运行 Hello",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "main 与程序结构",
+        "预处理指令",
+        "编译链接运行",
+        "printf/scanf 基础",
+        "标准流与重定向",
+        "命令行参数"
+      ],
+      "prerequisites": [],
+      "stem": "编写程序，在屏幕上输出一行 Hello, C! 并换行。保存为 hello.c，用 gcc -std=c11 -Wall -Wextra hello.c -o hello 编译并运行，终端只出现这一行。",
+      "input_spec": "无",
+      "output_spec": "Hello, C!",
+      "constraints": [
+        "只用 printf；程序正常返回 0；编译无警告。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "1-01"
+    },
+    {
+      "id": "CG-M01-02",
+      "legacy_ids": [
+        "MD-1-02"
+      ],
+      "chapter": "M01",
+      "chapter_name": "程序结构、编译与基础 I/O",
+      "title": "读入名字并问候",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "main 与程序结构",
+        "预处理指令",
+        "编译链接运行",
+        "printf/scanf 基础",
+        "标准流与重定向",
+        "命令行参数"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个不含空格的名字（最长 31 个字符），输出 Hello, 名字!。",
+      "input_spec": "一行，如 Tom",
+      "output_spec": "Hello, Tom!",
+      "constraints": [
+        "用 fgets 读入；必须去掉行尾换行符；名字恰好 31 个字符时也不能越界。"
+      ],
+      "examples": [
+        {
+          "input": "Tom",
+          "output": "Hello, Tom!"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "1-02"
+    },
+    {
+      "id": "CG-M01-03",
+      "legacy_ids": [
+        "MD-1-03"
+      ],
+      "chapter": "M01",
+      "chapter_name": "程序结构、编译与基础 I/O",
+      "title": "用退出码汇报结果",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "main 与程序结构",
+        "预处理指令",
+        "编译链接运行",
+        "printf/scanf 基础",
+        "标准流与重定向",
+        "命令行参数"
+      ],
+      "prerequisites": [],
+      "stem": "程序不做任何输出，直接以退出码 3 结束。运行后用 echo $? 验证。",
+      "input_spec": "无",
+      "output_spec": "无",
+      "constraints": [
+        "return 3; 或 exit(3)；在 shell 中实测退出码为 3。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "1-03"
+    },
+    {
+      "id": "CG-M01-04",
+      "legacy_ids": [
+        "MD-1-04"
+      ],
+      "chapter": "M01",
+      "chapter_name": "程序结构、编译与基础 I/O",
+      "title": "转义字符与三行输出",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "main 与程序结构",
+        "预处理指令",
+        "编译链接运行",
+        "printf/scanf 基础",
+        "标准流与重定向",
+        "命令行参数"
+      ],
+      "prerequisites": [],
+      "stem": "用三条 printf 分别输出三行，每行内容由你安排，但必须分别演示 \\n、\\t、\\\\、\\\" 四个转义序列。",
+      "input_spec": "无",
+      "output_spec": "三行，其中一行含制表符对齐，一行含反斜杠与双引号",
+      "constraints": [
+        "不能使用 puts；输出中真正出现的字符与转义写法要能对应上。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "1-04"
+    },
+    {
+      "id": "CG-M01-05",
+      "legacy_ids": [
+        "MD-1-05"
+      ],
+      "chapter": "M01",
+      "chapter_name": "程序结构、编译与基础 I/O",
+      "title": "补全缺失主函数的程序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "main 与程序结构",
+        "预处理指令",
+        "编译链接运行",
+        "printf/scanf 基础",
+        "标准流与重定向",
+        "命令行参数"
+      ],
+      "prerequisites": [],
+      "stem": "下面的代码缺少外层函数，gcc 报 expected identifier or '(' before 'printf'。请补成可编译运行的完整程序，功能不变：若 x > 0 打印 positive，否则打印 non-positive。",
+      "input_spec": "无",
+      "output_spec": "positive",
+      "constraints": [
+        "保留变量 x；说明原报错为什么指向 printf 这一行。"
+      ],
+      "examples": [],
+      "code_block": "#include <stdio.h>\nint x = 5;\nprintf(\"%s\\n\", x > 0 ? \"positive\" : \"non-positive\");",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "1-05"
+    },
+    {
+      "id": "CG-M01-06",
+      "legacy_ids": [
+        "MD-1-06"
+      ],
+      "chapter": "M01",
+      "chapter_name": "程序结构、编译与基础 I/O",
+      "title": "命令行参数清单",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "main 与程序结构",
+        "预处理指令",
+        "编译链接运行",
+        "printf/scanf 基础",
+        "标准流与重定向",
+        "命令行参数"
+      ],
+      "prerequisites": [],
+      "stem": "写程序输出参数个数 argc，再逐行输出每个 argv[i] 及其长度。用 ./args alpha beta 运行。",
+      "input_spec": "命令行参数",
+      "output_spec": "第一行 argc=3，随后三行 argv[0]=./args (len=6) 之类",
+      "constraints": [
+        "用 argv 遍历；argc 为 1 时也要正常输出；不得假设参数个数。"
+      ],
+      "examples": [
+        {
+          "input": "./args alpha beta",
+          "output": "argc=3、三个参数各一行"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "1-06"
+    },
+    {
+      "id": "CG-M01-07",
+      "legacy_ids": [
+        "MD-1-07"
+      ],
+      "chapter": "M01",
+      "chapter_name": "程序结构、编译与基础 I/O",
+      "title": "三文件拆分与头文件",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "main 与程序结构",
+        "预处理指令",
+        "编译链接运行",
+        "printf/scanf 基础",
+        "标准流与重定向",
+        "命令行参数"
+      ],
+      "prerequisites": [],
+      "stem": "把「两数相加」拆成三个文件：util.h 声明 int add(int, int);，util.c 实现，main.c 调用并输出 add(3, 5)。用一条命令编译链接。",
+      "input_spec": "无",
+      "output_spec": "8",
+      "constraints": [
+        "util.h 必须写头文件卫士；编译命令为 gcc -std=c11 -Wall -Wextra main.c util.c -o app；解释为什么不写卫士会在重复包含时出错。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "1-07"
+    },
+    {
+      "id": "CG-M01-08",
+      "legacy_ids": [
+        "MD-1-08"
+      ],
+      "chapter": "M01",
+      "chapter_name": "程序结构、编译与基础 I/O",
+      "title": "printf 的返回值",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "main 与程序结构",
+        "预处理指令",
+        "编译链接运行",
+        "printf/scanf 基础",
+        "标准流与重定向",
+        "命令行参数"
+      ],
+      "prerequisites": [],
+      "stem": "先输出 hello 加换行，再用 int n = printf(...) 接住返回值，把 n 单独输出一行；最后用 fprintf(stderr, ...) 输出一句提示。",
+      "input_spec": "无",
+      "output_spec": "第一行 hello，第二行 6，stderr 一行提示",
+      "constraints": [
+        "n 是实际写出的字符数（含换行）；用 2>/dev/null 重跑一次，确认提示消失而前两行仍在。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "1-08"
+    },
+    {
+      "id": "CG-M01-09",
+      "legacy_ids": [
+        "MD-1-09"
+      ],
+      "chapter": "M01",
+      "chapter_name": "程序结构、编译与基础 I/O",
+      "title": "标准输入重定向",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "main 与程序结构",
+        "预处理指令",
+        "编译链接运行",
+        "printf/scanf 基础",
+        "标准流与重定向",
+        "命令行参数"
+      ],
+      "prerequisites": [],
+      "stem": "从标准输入读若干个整数直到文件结束，输出整数个数与总和。用 ./sum < nums.txt 运行。",
+      "input_spec": "若干整数，空白分隔",
+      "output_spec": "两行，count=N、sum=S",
+      "constraints": [
+        "用 while (scanf(\"%d\", &x) == 1)；不得用数组；输入为空时输出 count=0、sum=0。"
+      ],
+      "examples": [
+        {
+          "input": "1 2 3",
+          "output": "count=3、sum=6"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "1-09"
+    },
+    {
+      "id": "CG-M01-10",
+      "legacy_ids": [
+        "MD-1-10"
+      ],
+      "chapter": "M01",
+      "chapter_name": "程序结构、编译与基础 I/O",
+      "title": "参数错误走 stderr",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "main 与程序结构",
+        "预处理指令",
+        "编译链接运行",
+        "printf/scanf 基础",
+        "标准流与重定向",
+        "命令行参数"
+      ],
+      "prerequisites": [],
+      "stem": "程序要求且只接受一个整数参数。参数个数不对时，向 stderr 打印 usage: <程序名> <number> 并返回 1；参数正确时把它平方后输出到 stdout 并返回 0。",
+      "input_spec": "命令行参数",
+      "output_spec": "正确时一行平方值；错误时 stderr 一行用法提示",
+      "constraints": [
+        "提示里必须带 argv[0]；用 echo $? 分别验证两种退出码。"
+      ],
+      "examples": [
+        {
+          "input": "./sq 7",
+          "output": "49；./sq → 退出码 1，提示行"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "1-10"
+    },
+    {
+      "id": "CG-M01-11",
+      "legacy_ids": [
+        "MD-1-11"
+      ],
+      "chapter": "M01",
+      "chapter_name": "程序结构、编译与基础 I/O",
+      "title": "修正三处语法错误",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "main 与程序结构",
+        "预处理指令",
+        "编译链接运行",
+        "printf/scanf 基础",
+        "标准流与重定向",
+        "命令行参数"
+      ],
+      "prerequisites": [],
+      "stem": "下面的程序有三处独立的语法错误，gcc 修完一处才会报下一处。请先修到能通过 -Wall -Wextra -Werror，再说明每处错误分别是什么。",
+      "input_spec": "无",
+      "output_spec": "3",
+      "constraints": [
+        "只改必要的地方；逐个写出三处错误（第一个 int a = 1 缺分号、printf 两个实参之间缺逗号、main 缺右花括号），并说明为什么编译器一次只报第一处。"
+      ],
+      "examples": [],
+      "code_block": "#include <stdio.h>\nint main(void)\n{\n    int a = 1\n    int b = 2;\n    printf(\"%d\\n\" a + b);",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "1-11"
+    },
+    {
+      "id": "CG-M02-01",
+      "legacy_ids": [
+        "MD-2-01"
+      ],
+      "chapter": "M02",
+      "chapter_name": "数据类型、变量与常量",
+      "title": "四种整型的值与字节数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "整型家族与取值范围",
+        "浮点类型",
+        "char 与 ASCII",
+        "sizeof",
+        "const 与 #define",
+        "整数提升与类型转换"
+      ],
+      "prerequisites": [],
+      "stem": "定义 short、int、long、long long 四个变量，值依次为 10、100、1000、10000，每行输出值和 sizeof。",
+      "input_spec": "无",
+      "output_spec": "short=10 size=2 这样四行（字节数按本机实际结果）",
+      "constraints": [
+        "sizeof 用 %zu；不得硬编码字节数；说明为什么不同平台可能不同。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "2-01"
+    },
+    {
+      "id": "CG-M02-02",
+      "legacy_ids": [
+        "MD-2-02"
+      ],
+      "chapter": "M02",
+      "chapter_name": "数据类型、变量与常量",
+      "title": "unsigned short 的回绕",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "整型家族与取值范围",
+        "浮点类型",
+        "char 与 ASCII",
+        "sizeof",
+        "const 与 #define",
+        "整数提升与类型转换"
+      ],
+      "prerequisites": [],
+      "stem": "用 unsigned short 保存 65535 并输出，再自增一次输出。",
+      "input_spec": "无",
+      "output_spec": "65535 与 0",
+      "constraints": [
+        "用 %u 打印；解释回绕是标准规定的模运算，不是「溢出错误」。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "2-02"
+    },
+    {
+      "id": "CG-M02-03",
+      "legacy_ids": [
+        "MD-2-03"
+      ],
+      "chapter": "M02",
+      "chapter_name": "数据类型、变量与常量",
+      "title": "有符号上界与无符号上界",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "整型家族与取值范围",
+        "浮点类型",
+        "char 与 ASCII",
+        "sizeof",
+        "const 与 #define",
+        "整数提升与类型转换"
+      ],
+      "prerequisites": [],
+      "stem": "把 INT_MAX 赋给 int 输出后加 1 再输出；把同一数值赋给 unsigned int 加 1 再输出。",
+      "input_spec": "无",
+      "output_spec": "2147483647、随后一行结果、2147483648",
+      "constraints": [
+        "包含 <limits.h>；明确说明有符号那一步是未定义行为，不能把某次运行结果当规律。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "2-03"
+    },
+    {
+      "id": "CG-M02-04",
+      "legacy_ids": [
+        "MD-2-04"
+      ],
+      "chapter": "M02",
+      "chapter_name": "数据类型、变量与常量",
+      "title": "超出 char 范围的赋值",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "整型家族与取值范围",
+        "浮点类型",
+        "char 与 ASCII",
+        "sizeof",
+        "const 与 #define",
+        "整数提升与类型转换"
+      ],
+      "prerequisites": [],
+      "stem": "声明 char c = 200;，分别用 %d、%u、(unsigned char)c 输出。",
+      "input_spec": "无",
+      "output_spec": "三个不同的数值",
+      "constraints": [
+        "解释 %u 读到的是整型提升后的值；说明 200 存进 char 属实现定义，不能写进可移植结论。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "2-04"
+    },
+    {
+      "id": "CG-M02-05",
+      "legacy_ids": [
+        "MD-2-05"
+      ],
+      "chapter": "M02",
+      "chapter_name": "数据类型、变量与常量",
+      "title": "三种浮点的精度",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "整型家族与取值范围",
+        "浮点类型",
+        "char 与 ASCII",
+        "sizeof",
+        "const 与 #define",
+        "整数提升与类型转换"
+      ],
+      "prerequisites": [],
+      "stem": "定义 float a = 3.14F;、double b = 1.78;、long double c = 3.15926535L;，输出三者的 sizeof，再用 %.10f、%.20Lf 观察末尾数字。",
+      "input_spec": "无",
+      "output_spec": "三行，每行含类型名、字节数、高精度值",
+      "constraints": [
+        "long double 用 %Lf；指出哪些末尾数字是二进制无法精确表示造成的。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "2-05"
+    },
+    {
+      "id": "CG-M02-06",
+      "legacy_ids": [
+        "MD-2-06"
+      ],
+      "chapter": "M02",
+      "chapter_name": "数据类型、变量与常量",
+      "title": "sizeof 的各种写法",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "整型家族与取值范围",
+        "浮点类型",
+        "char 与 ASCII",
+        "sizeof",
+        "const 与 #define",
+        "整数提升与类型转换"
+      ],
+      "prerequisites": [],
+      "stem": "输出 sizeof(3.14)、sizeof(3.14f)、sizeof('a')、sizeof(\"abc\")、sizeof(int) 五个值。",
+      "input_spec": "无",
+      "output_spec": "五个值",
+      "constraints": [
+        "说明 'a' 在 C 中是 int 类型、\"abc\" 含结尾 '\\0'；不要用 strlen 混淆。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "2-06"
+    },
+    {
+      "id": "CG-M02-07",
+      "legacy_ids": [
+        "MD-2-07"
+      ],
+      "chapter": "M02",
+      "chapter_name": "数据类型、变量与常量",
+      "title": "const 与 #define 的区别",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "整型家族与取值范围",
+        "浮点类型",
+        "char 与 ASCII",
+        "sizeof",
+        "const 与 #define",
+        "整数提升与类型转换"
+      ],
+      "prerequisites": [],
+      "stem": "用 #define PI 3.14159 与 const double PI2 = 3.14159; 各定义一份，输出两者值与 sizeof，再对 PI2 尝试赋值（注释掉）。",
+      "input_spec": "无",
+      "output_spec": "两行",
+      "constraints": [
+        "说明 #define 是文本替换、没有类型、不占存储；const 有类型、受作用域约束；赋值那行编译器报什么错。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "2-07"
+    },
+    {
+      "id": "CG-M02-08",
+      "legacy_ids": [
+        "MD-2-08"
+      ],
+      "chapter": "M02",
+      "chapter_name": "数据类型、变量与常量",
+      "title": "两个 short 相加",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "整型家族与取值范围",
+        "浮点类型",
+        "char 与 ASCII",
+        "sizeof",
+        "const 与 #define",
+        "整数提升与类型转换"
+      ],
+      "prerequisites": [],
+      "stem": "两个 short 相加，结果先直接输出，再强制转回 short 后输出值与 sizeof。",
+      "input_spec": "无",
+      "output_spec": "30 与 30 2",
+      "constraints": [
+        "说明运算前发生了整型提升；sizeof(a + b) 是 4 而不是 2，并解释原因。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "2-08"
+    },
+    {
+      "id": "CG-M02-09",
+      "legacy_ids": [
+        "MD-2-09"
+      ],
+      "chapter": "M02",
+      "chapter_name": "数据类型、变量与常量",
+      "title": "整数除法与真实平均值",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "整型家族与取值范围",
+        "浮点类型",
+        "char 与 ASCII",
+        "sizeof",
+        "const 与 #define",
+        "整数提升与类型转换"
+      ],
+      "prerequisites": [],
+      "stem": "读入两个整数，输出它们的真实平均值，保留两位小数。",
+      "input_spec": "1 2",
+      "output_spec": "1.50",
+      "constraints": [
+        "必须做显式转换；再写一行注释说明 sum / 2 会得到什么。"
+      ],
+      "examples": [
+        {
+          "input": "3 4",
+          "output": "3.50"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "2-09"
+    },
+    {
+      "id": "CG-M02-10",
+      "legacy_ids": [
+        "MD-2-10"
+      ],
+      "chapter": "M02",
+      "chapter_name": "数据类型、变量与常量",
+      "title": "字符常量参与运算",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "整型家族与取值范围",
+        "浮点类型",
+        "char 与 ASCII",
+        "sizeof",
+        "const 与 #define",
+        "整数提升与类型转换"
+      ],
+      "prerequisites": [],
+      "stem": "输出 'a'、'A'、'0' 的整数值，以及 'a' - 'A'、'9' - '0' 的差。",
+      "input_spec": "无",
+      "output_spec": "五行数值",
+      "constraints": [
+        "解释大小写换算与数字字符转数值的原理；不得直接写 97、65 之类的硬编码。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "2-10"
+    },
+    {
+      "id": "CG-M02-11",
+      "legacy_ids": [
+        "MD-2-11"
+      ],
+      "chapter": "M02",
+      "chapter_name": "数据类型、变量与常量",
+      "title": "进制字面量互转",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "整型家族与取值范围",
+        "浮点类型",
+        "char 与 ASCII",
+        "sizeof",
+        "const 与 #define",
+        "整数提升与类型转换"
+      ],
+      "prerequisites": [],
+      "stem": "定义 0x1F、037、0b1010、1e3 四个常量，各输出十进制、八进制、十六进制三种形式。",
+      "input_spec": "无",
+      "output_spec": "四行，每行三个值",
+      "constraints": [
+        "用 %d、%o、%x；说明 0b 前缀是 GCC 扩展还是 C11 标准，并给出可移植写法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "2-11"
+    },
+    {
+      "id": "CG-M03-01",
+      "legacy_ids": [
+        "MD-3-01"
+      ],
+      "chapter": "M03",
+      "chapter_name": "输入与输出",
+      "title": "两数求和并检查输入",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "scanf 返回值与格式匹配",
+        "fgets 读整行",
+        "printf 宽度/精度/对齐",
+        "EOF 与控制台结束输入",
+        "输入校验",
+        "sscanf 解析。"
+      ],
+      "prerequisites": [],
+      "stem": "读入两个整数输出和；scanf 返回值不等于 2 时，向 stderr 报 invalid input 并返回 1。",
+      "input_spec": "3 4",
+      "output_spec": "7",
+      "constraints": [
+        "必须检查返回值，不能假设读入成功。"
+      ],
+      "examples": [
+        {
+          "input": "3 x",
+          "output": "退出码 1，stderr 一行 invalid input"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "3-01"
+    },
+    {
+      "id": "CG-M03-02",
+      "legacy_ids": [
+        "MD-3-02"
+      ],
+      "chapter": "M03",
+      "chapter_name": "输入与输出",
+      "title": "三列对齐表",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "scanf 返回值与格式匹配",
+        "fgets 读整行",
+        "printf 宽度/精度/对齐",
+        "EOF 与控制台结束输入",
+        "输入校验",
+        "sscanf 解析。"
+      ],
+      "prerequisites": [],
+      "stem": "输出一个 3 行 3 列的表：第一列学号左对齐宽 6，第二列姓名左对齐宽 8，第三列分数右对齐宽 5、保留 1 位小数。",
+      "input_spec": "无（数据写死在程序里）",
+      "output_spec": "表头加三行数据，列边缘对齐",
+      "constraints": [
+        "用 %-6s、%-8s、%5.1f；说明宽度不够时会发生什么。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "3-02"
+    },
+    {
+      "id": "CG-M03-03",
+      "legacy_ids": [
+        "MD-3-03"
+      ],
+      "chapter": "M03",
+      "chapter_name": "输入与输出",
+      "title": "逗号分隔读三个数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "scanf 返回值与格式匹配",
+        "fgets 读整行",
+        "printf 宽度/精度/对齐",
+        "EOF 与控制台结束输入",
+        "输入校验",
+        "sscanf 解析。"
+      ],
+      "prerequisites": [],
+      "stem": "用 scanf(\"%d,%d,%d\", ...) 读入三个整数（输入必须带逗号，如 2,3,4），输出三数之和与乘积。",
+      "input_spec": "2,3,4",
+      "output_spec": "sum=9 prod=24",
+      "constraints": [
+        "检查返回值是否为 3；解释格式串里的逗号是「必须匹配的字面字符」。"
+      ],
+      "examples": [
+        {
+          "input": "2 3 4（空格）",
+          "output": "应识别为失败，输出 bad format"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "3-03"
+    },
+    {
+      "id": "CG-M03-04",
+      "legacy_ids": [
+        "MD-3-04"
+      ],
+      "chapter": "M03",
+      "chapter_name": "输入与输出",
+      "title": "读整行并原样输出",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "scanf 返回值与格式匹配",
+        "fgets 读整行",
+        "printf 宽度/精度/对齐",
+        "EOF 与控制台结束输入",
+        "输入校验",
+        "sscanf 解析。"
+      ],
+      "prerequisites": [],
+      "stem": "读入一行可含空格的文本（最多 99 字符），去掉行尾换行后原样输出，并在下一行输出字符数。",
+      "input_spec": "hello world",
+      "output_spec": "hello world 与 11",
+      "constraints": [
+        "用 fgets；不得用 scanf(\"%s\")；输入恰好占满缓冲区时也要处理。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "3-04"
+    },
+    {
+      "id": "CG-M03-05",
+      "legacy_ids": [
+        "MD-3-05"
+      ],
+      "chapter": "M03",
+      "chapter_name": "输入与输出",
+      "title": "读到 EOF 统计",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "scanf 返回值与格式匹配",
+        "fgets 读整行",
+        "printf 宽度/精度/对齐",
+        "EOF 与控制台结束输入",
+        "输入校验",
+        "sscanf 解析。"
+      ],
+      "prerequisites": [],
+      "stem": "循环读整数直到文件结束，输出个数、总和与平均值（两位小数）。",
+      "input_spec": "1 2 3 4",
+      "output_spec": "count=4 sum=10 avg=2.50",
+      "constraints": [
+        "Windows 控制台用 Ctrl+Z 回车结束；个数为 0 时输出 no data 且不做除法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "3-05"
+    },
+    {
+      "id": "CG-M03-06",
+      "legacy_ids": [
+        "MD-3-06"
+      ],
+      "chapter": "M03",
+      "chapter_name": "输入与输出",
+      "title": "范围校验与重读",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "scanf 返回值与格式匹配",
+        "fgets 读整行",
+        "printf 宽度/精度/对齐",
+        "EOF 与控制台结束输入",
+        "输入校验",
+        "sscanf 解析。"
+      ],
+      "prerequisites": [],
+      "stem": "用 do-while 反复读入数字，直到落在 1–10；读到合法值后输出 你选的是 N，非法时提示 请输入 1-10。",
+      "input_spec": "99 0 7",
+      "output_spec": "两行提示加一行 你选的是 7",
+      "constraints": [
+        "必须处理 scanf 返回 0（输入了字母）的情况，否则会死循环；给出清空输入缓冲的写法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "3-06"
+    },
+    {
+      "id": "CG-M03-07",
+      "legacy_ids": [
+        "MD-3-07"
+      ],
+      "chapter": "M03",
+      "chapter_name": "输入与输出",
+      "title": "三种浮点格式对比",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "scanf 返回值与格式匹配",
+        "fgets 读整行",
+        "printf 宽度/精度/对齐",
+        "EOF 与控制台结束输入",
+        "输入校验",
+        "sscanf 解析。"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个浮点数，分别用 %f、%e、%g 输出，再用 %8.3f 输出一次。",
+      "input_spec": "1234.5678",
+      "output_spec": "四行",
+      "constraints": [
+        "说明三种格式各自的默认精度与适用场景；%8.3f 的宽度不足时会发生什么。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "3-07"
+    },
+    {
+      "id": "CG-M03-08",
+      "legacy_ids": [
+        "MD-3-08"
+      ],
+      "chapter": "M03",
+      "chapter_name": "输入与输出",
+      "title": "十六进制与八进制读写",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "scanf 返回值与格式匹配",
+        "fgets 读整行",
+        "printf 宽度/精度/对齐",
+        "EOF 与控制台结束输入",
+        "输入校验",
+        "sscanf 解析。"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个十六进制整数（如 1A），用十进制、八进制、带前缀十六进制各输出一次。",
+      "input_spec": "1A（用 %x 读）",
+      "output_spec": "26、32、0x1a",
+      "constraints": [
+        "读入用 %x；输出用 %d、%o、%#x；说明 %#x 的前缀是小写。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "3-08"
+    },
+    {
+      "id": "CG-M03-09",
+      "legacy_ids": [
+        "MD-3-09"
+      ],
+      "chapter": "M03",
+      "chapter_name": "输入与输出",
+      "title": "清掉换行残留",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "scanf 返回值与格式匹配",
+        "fgets 读整行",
+        "printf 宽度/精度/对齐",
+        "EOF 与控制台结束输入",
+        "输入校验",
+        "sscanf 解析。"
+      ],
+      "prerequisites": [],
+      "stem": "先读一个整数，再读一个字符，输出该字符的 ASCII 码。输入 5 A。",
+      "input_spec": "5 A",
+      "output_spec": "65",
+      "constraints": [
+        "说明为什么直接 scanf(\"%c\") 会读到换行；给出两种修法（前导空格 \" %c\" 或 getchar() 吃掉换行）。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "3-09"
+    },
+    {
+      "id": "CG-M03-10",
+      "legacy_ids": [
+        "MD-3-10"
+      ],
+      "chapter": "M03",
+      "chapter_name": "输入与输出",
+      "title": "sscanf 解析一行记录",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "scanf 返回值与格式匹配",
+        "fgets 读整行",
+        "printf 宽度/精度/对齐",
+        "EOF 与控制台结束输入",
+        "输入校验",
+        "sscanf 解析。"
+      ],
+      "prerequisites": [],
+      "stem": "读入一行 姓名,年龄（如 Tom,19），用 sscanf 拆成字符串与整数，年龄加 1 后输出 Tom 20。",
+      "input_spec": "Tom,19",
+      "output_spec": "Tom 20",
+      "constraints": [
+        "检查 sscanf 返回 2；姓名缓冲区不小于 32 字节；格式不匹配时输出 bad record。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "3-10"
+    },
+    {
+      "id": "CG-M03-11",
+      "legacy_ids": [
+        "MD-3-11"
+      ],
+      "chapter": "M03",
+      "chapter_name": "输入与输出",
+      "title": "动态宽度与补零",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "scanf 返回值与格式匹配",
+        "fgets 读整行",
+        "printf 宽度/精度/对齐",
+        "EOF 与控制台结束输入",
+        "输入校验",
+        "sscanf 解析。"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个整数 w 和一个整数 n，先按宽度 w 右对齐输出 n，再按宽度 w 左侧补零输出。",
+      "input_spec": "6 42",
+      "output_spec": "42 与 000042",
+      "constraints": [
+        "用 %*d 与 %0*d；宽度小于数字位数时按实际位数输出。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "3-11"
+    },
+    {
+      "id": "CG-M04-01",
+      "legacy_ids": [
+        "MD-4-01"
+      ],
+      "chapter": "M04",
+      "chapter_name": "运算符与表达式",
+      "title": "五则运算",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "tracing"
+      ],
+      "knowledge": [
+        "算术与取余",
+        "优先级与结合性",
+        "自增自减副作用",
+        "短路求值",
+        "三目与逗号运算符",
+        "复合赋值"
+      ],
+      "prerequisites": [],
+      "stem": "读入两个整数 a、b（b 不为 0），各输出一行 a+b、a-b、a*b、a/b、a%b。",
+      "input_spec": "7 2",
+      "output_spec": "五行，分别为 9、5、14、3、1",
+      "constraints": [
+        "说明整数除法向零截断；-7 / 2 与 -7 % 2 的结果也要在注释里写出并验证。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "4-01"
+    },
+    {
+      "id": "CG-M04-02",
+      "legacy_ids": [
+        "MD-4-02"
+      ],
+      "chapter": "M04",
+      "chapter_name": "运算符与表达式",
+      "title": "先手算再验证",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "tracing"
+      ],
+      "knowledge": [
+        "算术与取余",
+        "优先级与结合性",
+        "自增自减副作用",
+        "短路求值",
+        "三目与逗号运算符",
+        "复合赋值"
+      ],
+      "prerequisites": [],
+      "stem": "输出下面六个表达式的值，先在注释里写手算结果，再运行核对：\n2 + 3 * 4、(2 + 3) * 4、10 / 3 * 3、10 % 3 + 2、1 << 2 + 1、5 & 3 | 4。",
+      "input_spec": "无",
+      "output_spec": "六行",
+      "constraints": [
+        "最后两个必须解释优先级（移位低于加法、位与高于位或）。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "4-02"
+    },
+    {
+      "id": "CG-M04-03",
+      "legacy_ids": [
+        "MD-4-03"
+      ],
+      "chapter": "M04",
+      "chapter_name": "运算符与表达式",
+      "title": "自增自减的顺序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "tracing"
+      ],
+      "knowledge": [
+        "算术与取余",
+        "优先级与结合性",
+        "自增自减副作用",
+        "短路求值",
+        "三目与逗号运算符",
+        "复合赋值"
+      ],
+      "prerequisites": [],
+      "stem": "执行 int i = 5; 后输出 i++、i、++i、i--、--i 每一步的值，每步一行。",
+      "input_spec": "无",
+      "output_spec": "六行数值",
+      "constraints": [
+        "说明前置与后置的区别；不得写 i = i++ + ++i 这类同一表达式内多次修改同一变量的代码，并解释为什么它是未定义行为。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "4-03"
+    },
+    {
+      "id": "CG-M04-04",
+      "legacy_ids": [
+        "MD-4-04"
+      ],
+      "chapter": "M04",
+      "chapter_name": "运算符与表达式",
+      "title": "短路求值",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "tracing"
+      ],
+      "knowledge": [
+        "算术与取余",
+        "优先级与结合性",
+        "自增自减副作用",
+        "短路求值",
+        "三目与逗号运算符",
+        "复合赋值"
+      ],
+      "prerequisites": [],
+      "stem": "读入两个整数 a、b，若 b != 0 输出 a / b，否则输出 cannot divide。要求用 && 的短路特性一行完成判断。",
+      "input_spec": "10 2",
+      "output_spec": "5",
+      "constraints": [
+        "写出 b != 0 && printf(...) 的写法；说明若把 && 换成 & 会发生什么。"
+      ],
+      "examples": [
+        {
+          "input": "10 0",
+          "output": "cannot divide"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "4-04"
+    },
+    {
+      "id": "CG-M04-05",
+      "legacy_ids": [
+        "MD-4-05"
+      ],
+      "chapter": "M04",
+      "chapter_name": "运算符与表达式",
+      "title": "三目运算符求最值",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "tracing"
+      ],
+      "knowledge": [
+        "算术与取余",
+        "优先级与结合性",
+        "自增自减副作用",
+        "短路求值",
+        "三目与逗号运算符",
+        "复合赋值"
+      ],
+      "prerequisites": [],
+      "stem": "读入三个整数，用嵌套三目运算符输出最大值与最小值，各一行。",
+      "input_spec": "3 9 5",
+      "output_spec": "max=9、min=3",
+      "constraints": [
+        "只能用一个表达式求每个结果；说明嵌套三目的结合方向与可读性问题。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "4-05"
+    },
+    {
+      "id": "CG-M04-06",
+      "legacy_ids": [
+        "MD-4-06"
+      ],
+      "chapter": "M04",
+      "chapter_name": "运算符与表达式",
+      "title": "逗号运算符",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "tracing"
+      ],
+      "knowledge": [
+        "算术与取余",
+        "优先级与结合性",
+        "自增自减副作用",
+        "短路求值",
+        "三目与逗号运算符",
+        "复合赋值"
+      ],
+      "prerequisites": [],
+      "stem": "用逗号运算符完成 i = 5, i++, i++ 后输出 i；再写 int a; printf(\"%d\\n\", (a = 2, a + 3)); 并输出结果。",
+      "input_spec": "无",
+      "output_spec": "7 与 5",
+      "constraints": [
+        "解释逗号表达式的值是最后一个子表达式的值；说明它与函数参数分隔符的区别。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "4-06"
+    },
+    {
+      "id": "CG-M04-07",
+      "legacy_ids": [
+        "MD-4-07"
+      ],
+      "chapter": "M04",
+      "chapter_name": "运算符与表达式",
+      "title": "位运算不是逻辑运算",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "tracing"
+      ],
+      "knowledge": [
+        "算术与取余",
+        "优先级与结合性",
+        "自增自减副作用",
+        "短路求值",
+        "三目与逗号运算符",
+        "复合赋值"
+      ],
+      "prerequisites": [],
+      "stem": "对 x = 6, y = 3 输出 x & y、x && y、x | y、x || y、!x、~x 六个值。",
+      "input_spec": "无",
+      "output_spec": "六行",
+      "constraints": [
+        "逐行标注每个结果是按位算还是按真假算；说明 ~x 的结果为什么是负数。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "4-07"
+    },
+    {
+      "id": "CG-M04-08",
+      "legacy_ids": [
+        "MD-4-08"
+      ],
+      "chapter": "M04",
+      "chapter_name": "运算符与表达式",
+      "title": "复合赋值与副作用",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "tracing"
+      ],
+      "knowledge": [
+        "算术与取余",
+        "优先级与结合性",
+        "自增自减副作用",
+        "短路求值",
+        "三目与逗号运算符",
+        "复合赋值"
+      ],
+      "prerequisites": [],
+      "stem": "从 int x = 10; 开始，依次执行 x += 5; x -= 3; x *= 2; x /= 4; x %= 4;，每步输出 x。",
+      "input_spec": "无",
+      "output_spec": "五行",
+      "constraints": [
+        "手算一遍再核对；说明 x /= 4 用的是整数除法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "4-08"
+    },
+    {
+      "id": "CG-M04-09",
+      "legacy_ids": [
+        "MD-4-09"
+      ],
+      "chapter": "M04",
+      "chapter_name": "运算符与表达式",
+      "title": "隐式转换与截断",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "tracing"
+      ],
+      "knowledge": [
+        "算术与取余",
+        "优先级与结合性",
+        "自增自减副作用",
+        "短路求值",
+        "三目与逗号运算符",
+        "复合赋值"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个 double，分别赋给 int、float、char 后输出，再输出原值。",
+      "input_spec": "3.99",
+      "output_spec": "3、3.990000、3（char 打印为不可见字符，用 %d 看码值）",
+      "constraints": [
+        "说明 double → int 是截断不是四舍五入；超出 char 范围时行为由实现定义。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "4-09"
+    },
+    {
+      "id": "CG-M04-10",
+      "legacy_ids": [
+        "MD-4-10"
+      ],
+      "chapter": "M04",
+      "chapter_name": "运算符与表达式",
+      "title": "闰年判断表达式",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "tracing"
+      ],
+      "knowledge": [
+        "算术与取余",
+        "优先级与结合性",
+        "自增自减副作用",
+        "短路求值",
+        "三目与逗号运算符",
+        "复合赋值"
+      ],
+      "prerequisites": [],
+      "stem": "读入年份，用一条逻辑表达式判断是否闰年（能被 4 整除且不能被 100 整除，或能被 400 整除），输出 leap 或 common。",
+      "input_spec": "2000",
+      "output_spec": "leap",
+      "constraints": [
+        "只能用一条 if；解释 && 优先级高于 ||，不加括号也正确的原因。"
+      ],
+      "examples": [
+        {
+          "input": "1900",
+          "output": "common；2024 → leap"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "4-10"
+    },
+    {
+      "id": "CG-M04-11",
+      "legacy_ids": [
+        "MD-4-11"
+      ],
+      "chapter": "M04",
+      "chapter_name": "运算符与表达式",
+      "title": "浮点数不能直接比相等",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "tracing"
+      ],
+      "knowledge": [
+        "算术与取余",
+        "优先级与结合性",
+        "自增自减副作用",
+        "短路求值",
+        "三目与逗号运算符",
+        "复合赋值"
+      ],
+      "prerequisites": [],
+      "stem": "读入两个 double，判断它们是否「足够接近」（差值绝对值小于 1e-9），输出 equal 或 different。",
+      "input_spec": "0.1 0.1000000001",
+      "output_spec": "different",
+      "constraints": [
+        "自己写绝对值，不引入 math.h；再用 0.1 + 0.2 与 0.3 直接 == 对比，说明结果并解释原因。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "4-11"
+    },
+    {
+      "id": "CG-M05-01",
+      "legacy_ids": [
+        "MD-5-01"
+      ],
+      "chapter": "M05",
+      "chapter_name": "分支结构",
+      "title": "成绩等级",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "tracing",
+        "implementation"
+      ],
+      "knowledge": [
+        "if/else if 链",
+        "switch 与贯穿",
+        "嵌套分支与悬空 else",
+        "字符分类",
+        "边界条件（0",
+        "1"
+      ],
+      "prerequisites": [],
+      "stem": "读入 0–100 的分数，输出等级：≥90 为 A，≥80 为 B，≥70 为 C，≥60 为 D，否则 F。",
+      "input_spec": "85",
+      "output_spec": "B",
+      "constraints": [
+        "输入小于 0 或大于 100 时输出 invalid；说明为什么从高到低判断可以省掉上界。"
+      ],
+      "examples": [
+        {
+          "input": "90",
+          "output": "A；59 → F"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "5-01"
+    },
+    {
+      "id": "CG-M05-02",
+      "legacy_ids": [
+        "MD-5-02"
+      ],
+      "chapter": "M05",
+      "chapter_name": "分支结构",
+      "title": "三个数的最大值",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "tracing",
+        "implementation"
+      ],
+      "knowledge": [
+        "if/else if 链",
+        "switch 与贯穿",
+        "嵌套分支与悬空 else",
+        "字符分类",
+        "边界条件（0",
+        "1"
+      ],
+      "prerequisites": [],
+      "stem": "读入三个整数，用 else if 输出最大值。",
+      "input_spec": "3 9 5",
+      "output_spec": "9",
+      "constraints": [
+        "不得使用数组与三目；三个数相等时也要输出正确结果。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "5-02"
+    },
+    {
+      "id": "CG-M05-03",
+      "legacy_ids": [
+        "MD-5-03"
+      ],
+      "chapter": "M05",
+      "chapter_name": "分支结构",
+      "title": "星期与 switch 贯穿",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "tracing",
+        "implementation"
+      ],
+      "knowledge": [
+        "if/else if 链",
+        "switch 与贯穿",
+        "嵌套分支与悬空 else",
+        "字符分类",
+        "边界条件（0",
+        "1"
+      ],
+      "prerequisites": [],
+      "stem": "读入 1–7 输出 今天是星期 N，其他值输出 输入错误。必须用 switch，每个分支正确结束。",
+      "input_spec": "3",
+      "output_spec": "今天是星期 3",
+      "constraints": [
+        "故意先写一个漏 break 的版本，说明贯穿（fall-through）会输出什么，再修正。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "5-03"
+    },
+    {
+      "id": "CG-M05-04",
+      "legacy_ids": [
+        "MD-5-04"
+      ],
+      "chapter": "M05",
+      "chapter_name": "分支结构",
+      "title": "四则运算器",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "tracing",
+        "implementation"
+      ],
+      "knowledge": [
+        "if/else if 链",
+        "switch 与贯穿",
+        "嵌套分支与悬空 else",
+        "字符分类",
+        "边界条件（0",
+        "1"
+      ],
+      "prerequisites": [],
+      "stem": "读入「整数 运算符 整数」（如 7 + 3），用 switch 输出结果；除数为 0 时输出 divide by zero。",
+      "input_spec": "7 + 3",
+      "output_spec": "10",
+      "constraints": [
+        "switch 的 default 必须处理未知运算符；除法分支先判零。"
+      ],
+      "examples": [
+        {
+          "input": "7 / 0",
+          "output": "divide by zero；7 x 3 → unknown operator"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "5-04"
+    },
+    {
+      "id": "CG-M05-05",
+      "legacy_ids": [
+        "MD-5-05"
+      ],
+      "chapter": "M05",
+      "chapter_name": "分支结构",
+      "title": "三数排序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "tracing",
+        "implementation"
+      ],
+      "knowledge": [
+        "if/else if 链",
+        "switch 与贯穿",
+        "嵌套分支与悬空 else",
+        "字符分类",
+        "边界条件（0",
+        "1"
+      ],
+      "prerequisites": [],
+      "stem": "读入三个整数，用交换把它们的值按从小到大排序后输出。",
+      "input_spec": "3 1 2",
+      "output_spec": "1 2 3",
+      "constraints": [
+        "只能定义三个变量，用 if 两两交换；说明为什么三次比较足以覆盖所有顺序。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "5-05"
+    },
+    {
+      "id": "CG-M05-06",
+      "legacy_ids": [
+        "MD-5-06"
+      ],
+      "chapter": "M05",
+      "chapter_name": "分支结构",
+      "title": "字符分类 switch",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "tracing",
+        "implementation"
+      ],
+      "knowledge": [
+        "if/else if 链",
+        "switch 与贯穿",
+        "嵌套分支与悬空 else",
+        "字符分类",
+        "边界条件（0",
+        "1"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个字符，用 switch 输出 digit（0–9）、upper（A–Z）、lower（a–z）或 other。",
+      "input_spec": "G",
+      "output_spec": "upper",
+      "constraints": [
+        "用 case '0' ... '9' 这种 GCC 范围扩展时要在注释里标明不可移植；另给一版标准写法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "5-06"
+    },
+    {
+      "id": "CG-M05-07",
+      "legacy_ids": [
+        "MD-5-07"
+      ],
+      "chapter": "M05",
+      "chapter_name": "分支结构",
+      "title": "悬空 else",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "tracing",
+        "implementation"
+      ],
+      "knowledge": [
+        "if/else if 链",
+        "switch 与贯穿",
+        "嵌套分支与悬空 else",
+        "字符分类",
+        "边界条件（0",
+        "1"
+      ],
+      "prerequisites": [],
+      "stem": "下面的代码缩进看起来是「x 大于 0 且 y 大于 0」，实际 else 绑到了内层 if。请说明 x=1, y=0 时的实际输出，并改写成真正想要的意思。",
+      "input_spec": "写死 x=1, y=0",
+      "output_spec": "先给出原代码输出，再给出修正后的输出",
+      "constraints": [
+        "用大括号修正；解释「else 与最近的未配对 if 结合」。"
+      ],
+      "examples": [],
+      "code_block": "if (x > 0)\n    if (y > 0)\n        printf(\"both positive\\n\");\nelse\n    printf(\"x not positive\\n\");",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "5-07"
+    },
+    {
+      "id": "CG-M05-08",
+      "legacy_ids": [
+        "MD-5-08"
+      ],
+      "chapter": "M05",
+      "chapter_name": "分支结构",
+      "title": "年月天数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "tracing",
+        "implementation"
+      ],
+      "knowledge": [
+        "if/else if 链",
+        "switch 与贯穿",
+        "嵌套分支与悬空 else",
+        "字符分类",
+        "边界条件（0",
+        "1"
+      ],
+      "prerequisites": [],
+      "stem": "读入「年,月」（逗号分隔），输出该月天数；2 月按闰年规则判断。",
+      "input_spec": "2024,2",
+      "output_spec": "29",
+      "constraints": [
+        "月份非法要报错；闰年条件写全，不得只判「能被 4 整除」。"
+      ],
+      "examples": [
+        {
+          "input": "1900,2",
+          "output": "28；2023,13 → invalid"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "5-08"
+    },
+    {
+      "id": "CG-M05-09",
+      "legacy_ids": [
+        "MD-5-09"
+      ],
+      "chapter": "M05",
+      "chapter_name": "分支结构",
+      "title": "阶梯计费",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "tracing",
+        "implementation"
+      ],
+      "knowledge": [
+        "if/else if 链",
+        "switch 与贯穿",
+        "嵌套分支与悬空 else",
+        "字符分类",
+        "边界条件（0",
+        "1"
+      ],
+      "prerequisites": [],
+      "stem": "实现 calculateFee(n)：第 1–100 单位每单位 1 元，第 101–200 单位每单位 2 元，超过 200 的部分每单位 3 元。读入用电量输出费用（整数）。",
+      "input_spec": "250",
+      "output_spec": "450",
+      "constraints": [
+        "n < 0 时输出 invalid；分段边界 100、200 各测一次。"
+      ],
+      "examples": [
+        {
+          "input": "100",
+          "output": "100；150 → 200"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "5-09"
+    },
+    {
+      "id": "CG-M05-10",
+      "legacy_ids": [
+        "MD-5-10"
+      ],
+      "chapter": "M05",
+      "chapter_name": "分支结构",
+      "title": "质数判断的完整边界",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "tracing",
+        "implementation"
+      ],
+      "knowledge": [
+        "if/else if 链",
+        "switch 与贯穿",
+        "嵌套分支与悬空 else",
+        "字符分类",
+        "边界条件（0",
+        "1"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个整数，输出 prime 或 not prime。",
+      "input_spec": "97",
+      "output_spec": "prime",
+      "constraints": [
+        "循环只试到 i * i <= n；说明为什么 0、1、负数和 2 都必须单独考虑。"
+      ],
+      "examples": [
+        {
+          "input": "1",
+          "output": "not prime；0 → not prime；-7 → not prime；2 → prime"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "5-10"
+    },
+    {
+      "id": "CG-M05-11",
+      "legacy_ids": [
+        "MD-5-11"
+      ],
+      "chapter": "M05",
+      "chapter_name": "分支结构",
+      "title": "三角形判定",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "tracing",
+        "implementation"
+      ],
+      "knowledge": [
+        "if/else if 链",
+        "switch 与贯穿",
+        "嵌套分支与悬空 else",
+        "字符分类",
+        "边界条件（0",
+        "1"
+      ],
+      "prerequisites": [],
+      "stem": "读入三条边长（可为浮点），判断能否构成三角形：任意两边之和大于第三边。能则再判断等边、等腰或普通。",
+      "input_spec": "3 4 5",
+      "output_spec": "scalene",
+      "constraints": [
+        "边长 ≤ 0 时输出 invalid；浮点比较要考虑精度误差。"
+      ],
+      "examples": [
+        {
+          "input": "2 2 2",
+          "output": "equilateral；2 2 3 → isosceles；1 2 3 → not a triangle"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "5-11"
+    },
+    {
+      "id": "CG-M06-01",
+      "legacy_ids": [
+        "MD-6-01"
+      ],
+      "chapter": "M06",
+      "chapter_name": "循环结构",
+      "title": "while 输出 1 到 5",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "while/for/do-while",
+        "循环三要素",
+        "累加与累乘",
+        "break/continue",
+        "EOF 驱动循环",
+        "迭代法求近似值"
+      ],
+      "prerequisites": [],
+      "stem": "用 while 输出 1 2 3 4 5，数字间一个空格，行末换行，循环变量从 1 开始。",
+      "input_spec": "无",
+      "output_spec": "1 2 3 4 5",
+      "constraints": [
+        "循环体内必须更新循环变量；再写一个故意漏掉 i++ 的版本（不要运行），说明它会怎样。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "6-01"
+    },
+    {
+      "id": "CG-M06-02",
+      "legacy_ids": [
+        "MD-6-02"
+      ],
+      "chapter": "M06",
+      "chapter_name": "循环结构",
+      "title": "for 版本与两种求和",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "while/for/do-while",
+        "循环三要素",
+        "累加与累乘",
+        "break/continue",
+        "EOF 驱动循环",
+        "迭代法求近似值"
+      ],
+      "prerequisites": [],
+      "stem": "用 for 输出 1 2 3 4 5；再用循环累加求 1+2+…+100，最后用公式 n*(n+1)/2 算一遍，两个结果都要输出。",
+      "input_spec": "无",
+      "output_spec": "1 2 3 4 5、5050、5050",
+      "constraints": [
+        "for 的初始化、条件、步进写在同一行；说明如果循环条件写成 i < 100 会少算哪一项。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "6-02"
+    },
+    {
+      "id": "CG-M06-03",
+      "legacy_ids": [
+        "MD-6-03"
+      ],
+      "chapter": "M06",
+      "chapter_name": "循环结构",
+      "title": "奇数与偶数的和",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "while/for/do-while",
+        "循环三要素",
+        "累加与累乘",
+        "break/continue",
+        "EOF 驱动循环",
+        "迭代法求近似值"
+      ],
+      "prerequisites": [],
+      "stem": "用 while 输出 1 到 10 的奇数（每行一个），再求 1 到 100 所有偶数的和并输出。",
+      "input_spec": "无",
+      "output_spec": "五行奇数，最后一行 2550",
+      "constraints": [
+        "奇数输出不得用数组；偶数和用 i += 2 与 if (i % 2 == 0) 两种写法各算一次并对比。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "6-03"
+    },
+    {
+      "id": "CG-M06-04",
+      "legacy_ids": [
+        "MD-6-04"
+      ],
+      "chapter": "M06",
+      "chapter_name": "循环结构",
+      "title": "阶乘和",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "while/for/do-while",
+        "循环三要素",
+        "累加与累乘",
+        "break/continue",
+        "EOF 驱动循环",
+        "迭代法求近似值"
+      ],
+      "prerequisites": [],
+      "stem": "计算 1! + 2! + 3! + 4! 并输出；再改写为读入 n（1 ≤ n ≤ 12）求 1!+…+n!。",
+      "input_spec": "4",
+      "output_spec": "33",
+      "constraints": [
+        "累乘器必须放在循环体内每轮重新初始化；说明把它放到循环外会算成什么。"
+      ],
+      "examples": [
+        {
+          "input": "5",
+          "output": "153"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "6-04"
+    },
+    {
+      "id": "CG-M06-05",
+      "legacy_ids": [
+        "MD-6-05"
+      ],
+      "chapter": "M06",
+      "chapter_name": "循环结构",
+      "title": "拆位与逆序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "while/for/do-while",
+        "循环三要素",
+        "累加与累乘",
+        "break/continue",
+        "EOF 驱动循环",
+        "迭代法求近似值"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个非负整数，输出它的位数，并把各位数字逆序输出（不转字符串）。",
+      "input_spec": "12345",
+      "output_spec": "5 与 54321",
+      "constraints": [
+        "用 % 10 与 / 10；输入为 0 时位数按 1 算。"
+      ],
+      "examples": [
+        {
+          "input": "0",
+          "output": "1 与 0"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "6-05"
+    },
+    {
+      "id": "CG-M06-06",
+      "legacy_ids": [
+        "MD-6-06"
+      ],
+      "chapter": "M06",
+      "chapter_name": "循环结构",
+      "title": "回文数判断",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "while/for/do-while",
+        "循环三要素",
+        "累加与累乘",
+        "break/continue",
+        "EOF 驱动循环",
+        "迭代法求近似值"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个整数，判断它正着读与倒着读是否相同，输出 yes 或 no。",
+      "input_spec": "12321",
+      "output_spec": "yes",
+      "constraints": [
+        "用整数反转实现，不转字符串；反转后的数要用 long long 防溢出。"
+      ],
+      "examples": [
+        {
+          "input": "-121",
+          "output": "no（负数不算回文）；10 → no"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "6-06"
+    },
+    {
+      "id": "CG-M06-07",
+      "legacy_ids": [
+        "MD-6-07"
+      ],
+      "chapter": "M06",
+      "chapter_name": "循环结构",
+      "title": "辗转相除求最大公约数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "while/for/do-while",
+        "循环三要素",
+        "累加与累乘",
+        "break/continue",
+        "EOF 驱动循环",
+        "迭代法求近似值"
+      ],
+      "prerequisites": [],
+      "stem": "读入两个正整数，用辗转相除法输出最大公约数与最小公倍数。",
+      "input_spec": "48 18",
+      "output_spec": "gcd=6 lcm=144",
+      "constraints": [
+        "循环版与递归版各写一个函数；输入含 0 时输出 invalid。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "6-07"
+    },
+    {
+      "id": "CG-M06-08",
+      "legacy_ids": [
+        "MD-6-08"
+      ],
+      "chapter": "M06",
+      "chapter_name": "循环结构",
+      "title": "斐波那契数列前 20 项",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "while/for/do-while",
+        "循环三要素",
+        "累加与累乘",
+        "break/continue",
+        "EOF 驱动循环",
+        "迭代法求近似值"
+      ],
+      "prerequisites": [],
+      "stem": "用循环输出斐波那契数列前 20 项，每行 5 个，用 %10lld 对齐。",
+      "input_spec": "无",
+      "output_spec": "4 行，前两项为 1",
+      "constraints": [
+        "不得用递归；用 long long；说明为什么递归版算到第 45 项会很慢。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "6-08"
+    },
+    {
+      "id": "CG-M06-09",
+      "legacy_ids": [
+        "MD-6-09"
+      ],
+      "chapter": "M06",
+      "chapter_name": "循环结构",
+      "title": "以 0 为终止条件的统计",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "while/for/do-while",
+        "循环三要素",
+        "累加与累乘",
+        "break/continue",
+        "EOF 驱动循环",
+        "迭代法求近似值"
+      ],
+      "prerequisites": [],
+      "stem": "循环读入整数，读到 0 停止（0 只作终止符，不参与统计），输出正数个数、负数个数与总和。",
+      "input_spec": "3 -1 5 -2 0",
+      "output_spec": "pos=2 neg=2 sum=5",
+      "constraints": [
+        "用 while (scanf(\"%d\", &x) == 1 && x != 0)；说明「0 既当数据又当终止符」为什么会把统计搞歧义，以及先读个数再读数据的设计怎么写。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "6-09"
+    },
+    {
+      "id": "CG-M06-10",
+      "legacy_ids": [
+        "MD-6-10"
+      ],
+      "chapter": "M06",
+      "chapter_name": "循环结构",
+      "title": "牛顿迭代开平方",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "while/for/do-while",
+        "循环三要素",
+        "累加与累乘",
+        "break/continue",
+        "EOF 驱动循环",
+        "迭代法求近似值"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个正数 x，用牛顿迭代 g = (g + x/g) / 2 求平方根，直到相邻两次结果之差小于 1e-6，输出 6 位小数与迭代次数。",
+      "input_spec": "2",
+      "output_spec": "1.414214 与迭代次数",
+      "constraints": [
+        "初值取 x/2；x <= 0 时输出 invalid；用 fabs 判断收敛。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "6-10"
+    },
+    {
+      "id": "CG-M06-11",
+      "legacy_ids": [
+        "MD-6-11"
+      ],
+      "chapter": "M06",
+      "chapter_name": "循环结构",
+      "title": "break 与 continue",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "while/for/do-while",
+        "循环三要素",
+        "累加与累乘",
+        "break/continue",
+        "EOF 驱动循环",
+        "迭代法求近似值"
+      ],
+      "prerequisites": [],
+      "stem": "输出 1 到 100 中第一个能同时被 7 和 11 整除的数；再输出 1 到 100 中所有不能被 3 整除的数的和。",
+      "input_spec": "无",
+      "output_spec": "77 与 3367",
+      "constraints": [
+        "第一问找到后必须 break；第二问用 continue 跳过 3 的倍数；两问分开写。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "6-11"
+    },
+    {
+      "id": "CG-M07-01",
+      "legacy_ids": [
+        "MD-7-01"
+      ],
+      "chapter": "M07",
+      "chapter_name": "嵌套循环",
+      "title": "星号方阵",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "双重循环的行列关系",
+        "图形打印的空格/星号公式",
+        "循环内 break 的作用范围",
+        "二维数组初始化",
+        "穷举法。"
+      ],
+      "prerequisites": [],
+      "stem": "用两层 for 输出 3 行 3 列的星号方阵，每个星号后跟一个空格。",
+      "input_spec": "无",
+      "output_spec": "三行 * * *",
+      "constraints": [
+        "外层控制行、内层控制列；行末换行只能在内层循环结束后执行。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "7-01"
+    },
+    {
+      "id": "CG-M07-02",
+      "legacy_ids": [
+        "MD-7-02"
+      ],
+      "chapter": "M07",
+      "chapter_name": "嵌套循环",
+      "title": "九九乘法表下三角",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "双重循环的行列关系",
+        "图形打印的空格/星号公式",
+        "循环内 break 的作用范围",
+        "二维数组初始化",
+        "穷举法。"
+      ],
+      "prerequisites": [],
+      "stem": "输出九九乘法表的下三角：第 1 行只有 1*1=1，第 2 行两项，……第 9 行 9 项，列间用制表符对齐。",
+      "input_spec": "无",
+      "output_spec": "9 行",
+      "constraints": [
+        "内层循环上界等于当前行号；每项格式 j*i=积；说明为什么不能写成固定的 9。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "7-02"
+    },
+    {
+      "id": "CG-M07-03",
+      "legacy_ids": [
+        "MD-7-03"
+      ],
+      "chapter": "M07",
+      "chapter_name": "嵌套循环",
+      "title": "右对齐星号三角",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "双重循环的行列关系",
+        "图形打印的空格/星号公式",
+        "循环内 break 的作用范围",
+        "二维数组初始化",
+        "穷举法。"
+      ],
+      "prerequisites": [],
+      "stem": "读入 n，输出右对齐三角：第 i 行有 n-i 个空格加 i 个星号。",
+      "input_spec": "4",
+      "output_spec": "四行，最后一行四个星号",
+      "constraints": [
+        "空格与星号分别用两个内层循环打印；n <= 0 时不输出任何内容。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "7-03"
+    },
+    {
+      "id": "CG-M07-04",
+      "legacy_ids": [
+        "MD-7-04"
+      ],
+      "chapter": "M07",
+      "chapter_name": "嵌套循环",
+      "title": "星号金字塔",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "双重循环的行列关系",
+        "图形打印的空格/星号公式",
+        "循环内 break 的作用范围",
+        "二维数组初始化",
+        "穷举法。"
+      ],
+      "prerequisites": [],
+      "stem": "读入 n，输出金字塔：第 i 行有 n-i 个空格与 2i-1 个星号。",
+      "input_spec": "3",
+      "output_spec": "三行，分别为 1、3、5 个星号且居中",
+      "constraints": [
+        "星号之间不加空格；n 最大按 20 处理。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "7-04"
+    },
+    {
+      "id": "CG-M07-05",
+      "legacy_ids": [
+        "MD-7-05"
+      ],
+      "chapter": "M07",
+      "chapter_name": "嵌套循环",
+      "title": "空心菱形",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "双重循环的行列关系",
+        "图形打印的空格/星号公式",
+        "循环内 break 的作用范围",
+        "二维数组初始化",
+        "穷举法。"
+      ],
+      "prerequisites": [],
+      "stem": "读入奇数 n（如 5），输出空心菱形：第一行与最后一行各 1 个星号居中，中间行两端各 1 个星号、中间留空。",
+      "input_spec": "5",
+      "output_spec": "5 行，菱形轮廓",
+      "constraints": [
+        "n 为偶数或负数时输出 invalid；上下两半用两个外层循环分别处理。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "7-05"
+    },
+    {
+      "id": "CG-M07-06",
+      "legacy_ids": [
+        "MD-7-06"
+      ],
+      "chapter": "M07",
+      "chapter_name": "嵌套循环",
+      "title": "数字金字塔",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "双重循环的行列关系",
+        "图形打印的空格/星号公式",
+        "循环内 break 的作用范围",
+        "二维数组初始化",
+        "穷举法。"
+      ],
+      "prerequisites": [],
+      "stem": "读入 n，第 i 行输出从 1 递增到 i 再递减回 1 的数字序列，居中排列。",
+      "input_spec": "4",
+      "output_spec": "1 / 1 2 1 / 1 2 3 2 1 / 1 2 3 4 3 2 1",
+      "constraints": [
+        "先打空格，再打升序，再打降序；不得用数组。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "7-06"
+    },
+    {
+      "id": "CG-M07-07",
+      "legacy_ids": [
+        "MD-7-07"
+      ],
+      "chapter": "M07",
+      "chapter_name": "嵌套循环",
+      "title": "筛出 2 到 100 的质数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "双重循环的行列关系",
+        "图形打印的空格/星号公式",
+        "循环内 break 的作用范围",
+        "二维数组初始化",
+        "穷举法。"
+      ],
+      "prerequisites": [],
+      "stem": "用嵌套循环输出 2–100 之间所有质数，每个一行；内层循环一旦发现因子立即 break。",
+      "input_spec": "无",
+      "output_spec": "25 个质数",
+      "constraints": [
+        "内层条件写 j * j <= i；说明 break 只跳出内层循环。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "7-07"
+    },
+    {
+      "id": "CG-M07-08",
+      "legacy_ids": [
+        "MD-7-08"
+      ],
+      "chapter": "M07",
+      "chapter_name": "嵌套循环",
+      "title": "杨辉三角前 8 行",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "双重循环的行列关系",
+        "图形打印的空格/星号公式",
+        "循环内 break 的作用范围",
+        "二维数组初始化",
+        "穷举法。"
+      ],
+      "prerequisites": [],
+      "stem": "用二维数组存杨辉三角前 8 行（每行首尾为 1，中间等于上一行相邻两数之和），再逐行打印。",
+      "input_spec": "无",
+      "output_spec": "8 行，数字间一个空格",
+      "constraints": [
+        "数组按 a[8][8] 定义；先算后打印；不得用阶乘公式硬算。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "7-08"
+    },
+    {
+      "id": "CG-M07-09",
+      "legacy_ids": [
+        "MD-7-09"
+      ],
+      "chapter": "M07",
+      "chapter_name": "嵌套循环",
+      "title": "螺旋矩阵",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "双重循环的行列关系",
+        "图形打印的空格/星号公式",
+        "循环内 break 的作用范围",
+        "二维数组初始化",
+        "穷举法。"
+      ],
+      "prerequisites": [],
+      "stem": "读入 n（1 ≤ n ≤ 10），生成 n×n 的螺旋矩阵：从左上角开始按右、下、左、上顺序填 1 到 n²，再逐行输出。",
+      "input_spec": "3",
+      "output_spec": "1 2 3 / 8 9 4 / 7 6 5",
+      "constraints": [
+        "用方向数组或四个边界变量控制；不得为每个 n 写死数据。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "7-09"
+    },
+    {
+      "id": "CG-M07-10",
+      "legacy_ids": [
+        "MD-7-10"
+      ],
+      "chapter": "M07",
+      "chapter_name": "嵌套循环",
+      "title": "百钱百鸡",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "双重循环的行列关系",
+        "图形打印的空格/星号公式",
+        "循环内 break 的作用范围",
+        "二维数组初始化",
+        "穷举法。"
+      ],
+      "prerequisites": [],
+      "stem": "公鸡 5 钱一只，母鸡 3 钱一只，小鸡 1 钱三只。100 钱买 100 只鸡，输出所有方案（公鸡、母鸡、小鸡数量）。",
+      "input_spec": "无",
+      "output_spec": "4 行方案",
+      "constraints": [
+        "用两重循环穷举公鸡与母鸡，小鸡由数量差算出；第三层循环能不用就不用，并说明理由。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "7-10"
+    },
+    {
+      "id": "CG-M07-11",
+      "legacy_ids": [
+        "MD-7-11"
+      ],
+      "chapter": "M07",
+      "chapter_name": "嵌套循环",
+      "title": "沙漏图形",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "tracing"
+      ],
+      "knowledge": [
+        "双重循环的行列关系",
+        "图形打印的空格/星号公式",
+        "循环内 break 的作用范围",
+        "二维数组初始化",
+        "穷举法。"
+      ],
+      "prerequisites": [],
+      "stem": "读入奇数 n，先输出一个倒三角再接一个正三角，形成沙漏；中间行只有 1 个星号。",
+      "input_spec": "5",
+      "output_spec": "9 行沙漏",
+      "constraints": [
+        "上下两部分共用同一套空格/星号公式；n <= 0 或偶数时输出 invalid。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "7-11"
+    },
+    {
+      "id": "CG-M08-01",
+      "legacy_ids": [
+        "MD-8-01"
+      ],
+      "chapter": "M08",
+      "chapter_name": "函数与递归",
+      "title": "两个最简单的函数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "algorithm"
+      ],
+      "knowledge": [
+        "函数定义/声明/调用",
+        "值传递与地址传递",
+        "数组作为参数",
+        "static 局部变量",
+        "递归出口与递归式",
+        "递归转迭代。"
+      ],
+      "prerequisites": [],
+      "stem": "写 int add(int a, int b) 返回两数之和，int sumto(int n) 用循环返回 1+…+n；main 中输出 add(3, 5) 与 sumto(100)。",
+      "input_spec": "无",
+      "output_spec": "8 与 5050",
+      "constraints": [
+        "每个函数只做一件事；sumto(0) 返回 0。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "8-01"
+    },
+    {
+      "id": "CG-M08-02",
+      "legacy_ids": [
+        "MD-8-02"
+      ],
+      "chapter": "M08",
+      "chapter_name": "函数与递归",
+      "title": "值传递与地址传递",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "algorithm"
+      ],
+      "knowledge": [
+        "函数定义/声明/调用",
+        "值传递与地址传递",
+        "数组作为参数",
+        "static 局部变量",
+        "递归出口与递归式",
+        "递归转迭代。"
+      ],
+      "prerequisites": [],
+      "stem": "写 void swap_bad(int a, int b) 与 void swap_ok(int *a, int *b)；main 中先调前者再调后者，各输出一次。",
+      "input_spec": "无（写死 x=1, y=2）",
+      "output_spec": "1 2（没换成）与 2 1（换成）",
+      "constraints": [
+        "解释形参是实参的副本；swap_ok 内部必须解引用。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "8-02"
+    },
+    {
+      "id": "CG-M08-03",
+      "legacy_ids": [
+        "MD-8-03"
+      ],
+      "chapter": "M08",
+      "chapter_name": "函数与递归",
+      "title": "数组传参",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "algorithm"
+      ],
+      "knowledge": [
+        "函数定义/声明/调用",
+        "值传递与地址传递",
+        "数组作为参数",
+        "static 局部变量",
+        "递归出口与递归式",
+        "递归转迭代。"
+      ],
+      "prerequisites": [],
+      "stem": "写 int maxarray(int a[], int n) 与 double average(int a[], int n)；对 {-3, -9, -1, -7} 输出最大值与平均值。",
+      "input_spec": "无",
+      "output_spec": "-1 与 -5.00",
+      "constraints": [
+        "数组长度必须单独传；解释函数内 sizeof(a) 为什么不是数组总字节数。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "8-03"
+    },
+    {
+      "id": "CG-M08-04",
+      "legacy_ids": [
+        "MD-8-04"
+      ],
+      "chapter": "M08",
+      "chapter_name": "函数与递归",
+      "title": "static 局部变量",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "algorithm"
+      ],
+      "knowledge": [
+        "函数定义/声明/调用",
+        "值传递与地址传递",
+        "数组作为参数",
+        "static 局部变量",
+        "递归出口与递归式",
+        "递归转迭代。"
+      ],
+      "prerequisites": [],
+      "stem": "写 int counter(void)，内部用 static int c = 0; 每次调用自增并返回；main 调用三次输出三个值。",
+      "input_spec": "无",
+      "output_spec": "1、2、3",
+      "constraints": [
+        "再写一个不用 static 的版本对比输出；说明静态局部变量的生命周期与作用域。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "8-04"
+    },
+    {
+      "id": "CG-M08-05",
+      "legacy_ids": [
+        "MD-8-05"
+      ],
+      "chapter": "M08",
+      "chapter_name": "函数与递归",
+      "title": "函数原型与定义顺序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "algorithm"
+      ],
+      "knowledge": [
+        "函数定义/声明/调用",
+        "值传递与地址传递",
+        "数组作为参数",
+        "static 局部变量",
+        "递归出口与递归式",
+        "递归转迭代。"
+      ],
+      "prerequisites": [],
+      "stem": "把函数定义写在 main 之后，通过函数原型让编译器提前知道签名；实现 int is_even(int) 与 int is_odd(int)，后者调用前者。",
+      "input_spec": "7",
+      "output_spec": "odd",
+      "constraints": [
+        "原型必须写在文件顶部；说明不写原型时 C99 之后会发生什么。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "8-05"
+    },
+    {
+      "id": "CG-M08-06",
+      "legacy_ids": [
+        "MD-8-06"
+      ],
+      "chapter": "M08",
+      "chapter_name": "函数与递归",
+      "title": "递归阶乘",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "algorithm"
+      ],
+      "knowledge": [
+        "函数定义/声明/调用",
+        "值传递与地址传递",
+        "数组作为参数",
+        "static 局部变量",
+        "递归出口与递归式",
+        "递归转迭代。"
+      ],
+      "prerequisites": [],
+      "stem": "用递归写 long long fact(int n) 计算 n!（n ≤ 20），输出 fact(5) 与 fact(20)。",
+      "input_spec": "无",
+      "output_spec": "120 与 2432902008176640000",
+      "constraints": [
+        "递归出口 n <= 1 返回 1；说明为什么 int 存不下 20!。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "8-06"
+    },
+    {
+      "id": "CG-M08-07",
+      "legacy_ids": [
+        "MD-8-07"
+      ],
+      "chapter": "M08",
+      "chapter_name": "函数与递归",
+      "title": "递归斐波那契与记忆化",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "algorithm"
+      ],
+      "knowledge": [
+        "函数定义/声明/调用",
+        "值传递与地址传递",
+        "数组作为参数",
+        "static 局部变量",
+        "递归出口与递归式",
+        "递归转迭代。"
+      ],
+      "prerequisites": [],
+      "stem": "用朴素递归写 fib(n) 输出 fib(10)；再改为带记忆化的版本，使 fib(40) 能在 1 秒内算出。",
+      "input_spec": "无",
+      "output_spec": "55 与 102334155",
+      "constraints": [
+        "记忆化用 static long long memo[41]，未算过标记为 -1；说明朴素递归的调用次数为什么是指数级。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "8-07"
+    },
+    {
+      "id": "CG-M08-08",
+      "legacy_ids": [
+        "MD-8-08"
+      ],
+      "chapter": "M08",
+      "chapter_name": "函数与递归",
+      "title": "递归求最大公约数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "algorithm"
+      ],
+      "knowledge": [
+        "函数定义/声明/调用",
+        "值传递与地址传递",
+        "数组作为参数",
+        "static 局部变量",
+        "递归出口与递归式",
+        "递归转迭代。"
+      ],
+      "prerequisites": [],
+      "stem": "用递归写 int gcd(int a, int b)，公式 gcd(a,b) = gcd(b, a%b)，出口 b == 0 返回 a。",
+      "input_spec": "48 18",
+      "output_spec": "6",
+      "constraints": [
+        "先处理负数与 0；再写一个非递归版本，两个结果一致。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "8-08"
+    },
+    {
+      "id": "CG-M08-09",
+      "legacy_ids": [
+        "MD-8-09"
+      ],
+      "chapter": "M08",
+      "chapter_name": "函数与递归",
+      "title": "汉诺塔",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "algorithm"
+      ],
+      "knowledge": [
+        "函数定义/声明/调用",
+        "值传递与地址传递",
+        "数组作为参数",
+        "static 局部变量",
+        "递归出口与递归式",
+        "递归转迭代。"
+      ],
+      "prerequisites": [],
+      "stem": "用递归写 void hanoi(int n, char from, char to, char via)，输出每一步移动与总步数；n = 3。",
+      "input_spec": "3",
+      "output_spec": "7 行移动步骤，最后一行 moves=7",
+      "constraints": [
+        "三根柱命名为 A、B、C；步数不得用计数器以外的公式凑；说明 n 增大一倍步数如何变化。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "8-09"
+    },
+    {
+      "id": "CG-M08-10",
+      "legacy_ids": [
+        "MD-8-10"
+      ],
+      "chapter": "M08",
+      "chapter_name": "函数与递归",
+      "title": "递归拆位与进制转换",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "algorithm"
+      ],
+      "knowledge": [
+        "函数定义/声明/调用",
+        "值传递与地址传递",
+        "数组作为参数",
+        "static 局部变量",
+        "递归出口与递归式",
+        "递归转迭代。"
+      ],
+      "prerequisites": [],
+      "stem": "用递归写 int digits(int n) 返回十进制位数，以及 void to_binary(unsigned n) 输出二进制。",
+      "input_spec": "1234",
+      "output_spec": "4 与 10011010010",
+      "constraints": [
+        "digits(0) 必须返回 1；to_binary(0) 输出 0；不得用数组存位。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "8-10"
+    },
+    {
+      "id": "CG-M08-11",
+      "legacy_ids": [
+        "MD-8-11"
+      ],
+      "chapter": "M08",
+      "chapter_name": "函数与递归",
+      "title": "递归全排列",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "algorithm"
+      ],
+      "knowledge": [
+        "函数定义/声明/调用",
+        "值传递与地址传递",
+        "数组作为参数",
+        "static 局部变量",
+        "递归出口与递归式",
+        "递归转迭代。"
+      ],
+      "prerequisites": [],
+      "stem": "用递归输出 1、2、3 的全排列，每个排列一行。",
+      "input_spec": "无",
+      "output_spec": "6 行",
+      "constraints": [
+        "用交换法回溯，交换后必须换回来；说明递归树有多少个叶子。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "8-11"
+    },
+    {
+      "id": "CG-M09-01",
+      "legacy_ids": [
+        "MD-9-01"
+      ],
+      "chapter": "M09",
+      "chapter_name": "数组（一维/二维）",
+      "title": "逆序输出",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "数组定义与初始化",
+        "下标越界",
+        "遍历与统计",
+        "前缀和",
+        "去重",
+        "二分查找"
+      ],
+      "prerequisites": [],
+      "stem": "读入 5 个整数存入数组，按逆序输出，数字间一个空格。",
+      "input_spec": "1 2 3 4 5",
+      "output_spec": "5 4 3 2 1",
+      "constraints": [
+        "必须先存后倒着遍历，不得边读边打。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "9-01"
+    },
+    {
+      "id": "CG-M09-02",
+      "legacy_ids": [
+        "MD-9-02"
+      ],
+      "chapter": "M09",
+      "chapter_name": "数组（一维/二维）",
+      "title": "和与平均值",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "数组定义与初始化",
+        "下标越界",
+        "遍历与统计",
+        "前缀和",
+        "去重",
+        "二分查找"
+      ],
+      "prerequisites": [],
+      "stem": "用数组 {3, 7, 1, 9, 5} 求元素之和与平均值（两位小数）。",
+      "input_spec": "无",
+      "output_spec": "sum=25、avg=5.00",
+      "constraints": [
+        "平均值必须转 double；再用 sizeof 算出元素个数，不硬编码 5。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "9-02"
+    },
+    {
+      "id": "CG-M09-03",
+      "legacy_ids": [
+        "MD-9-03"
+      ],
+      "chapter": "M09",
+      "chapter_name": "数组（一维/二维）",
+      "title": "最大值与下标",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "数组定义与初始化",
+        "下标越界",
+        "遍历与统计",
+        "前缀和",
+        "去重",
+        "二分查找"
+      ],
+      "prerequisites": [],
+      "stem": "找出 {4, 9, 2, 7, 9, 5} 中最大元素及其下标（有重复时输出第一个）。",
+      "input_spec": "无",
+      "output_spec": "max=9 index=1",
+      "constraints": [
+        "初始最大值取 a[0] 而不是 0；说明为什么取 0 在全是负数时会错。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "9-03"
+    },
+    {
+      "id": "CG-M09-04",
+      "legacy_ids": [
+        "MD-9-04"
+      ],
+      "chapter": "M09",
+      "chapter_name": "数组（一维/二维）",
+      "title": "前缀和",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "数组定义与初始化",
+        "下标越界",
+        "遍历与统计",
+        "前缀和",
+        "去重",
+        "二分查找"
+      ],
+      "prerequisites": [],
+      "stem": "对 {1, 2, 3, 4} 求前缀和数组（每个位置是它及之前所有元素之和），用一遍循环输出。",
+      "input_spec": "无",
+      "output_spec": "1 3 6 10",
+      "constraints": [
+        "时间 O(n)；说明前缀和能用来做什么（举一个区间求和例子）。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "9-04"
+    },
+    {
+      "id": "CG-M09-05",
+      "legacy_ids": [
+        "MD-9-05"
+      ],
+      "chapter": "M09",
+      "chapter_name": "数组（一维/二维）",
+      "title": "去重并保持顺序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "数组定义与初始化",
+        "下标越界",
+        "遍历与统计",
+        "前缀和",
+        "去重",
+        "二分查找"
+      ],
+      "prerequisites": [],
+      "stem": "读入 n（≤ 20）个整数，删除重复值，按首次出现的顺序输出。",
+      "input_spec": "5 换行 3 1 3 2 1",
+      "output_spec": "3 1 2",
+      "constraints": [
+        "用双循环判断是否出现过；不得先排序；说明时间复杂度。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "9-05"
+    },
+    {
+      "id": "CG-M09-06",
+      "legacy_ids": [
+        "MD-9-06"
+      ],
+      "chapter": "M09",
+      "chapter_name": "数组（一维/二维）",
+      "title": "二分查找",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "数组定义与初始化",
+        "下标越界",
+        "遍历与统计",
+        "前缀和",
+        "去重",
+        "二分查找"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个已升序的数组（长度 n ≤ 20）与目标 x，用二分查找返回下标，找不到输出 -1。",
+      "input_spec": "5 / 1 3 5 7 9 / 7",
+      "output_spec": "3",
+      "constraints": [
+        "用 lo <= hi 与 mid = lo + (hi - lo) / 2；说明为什么不用 (lo + hi) / 2。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "9-06"
+    },
+    {
+      "id": "CG-M09-07",
+      "legacy_ids": [
+        "MD-9-07"
+      ],
+      "chapter": "M09",
+      "chapter_name": "数组（一维/二维）",
+      "title": "冒泡排序与交换次数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "数组定义与初始化",
+        "下标越界",
+        "遍历与统计",
+        "前缀和",
+        "去重",
+        "二分查找"
+      ],
+      "prerequisites": [],
+      "stem": "对 {5, 2, 9, 1, 5, 6} 用冒泡排序从小到大排序，输出结果与总交换次数。",
+      "input_spec": "无",
+      "output_spec": "1 2 5 5 6 9 与交换次数",
+      "constraints": [
+        "外层循环可以加「本轮无交换则提前结束」的优化；说明排序是否稳定。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "9-07"
+    },
+    {
+      "id": "CG-M09-08",
+      "legacy_ids": [
+        "MD-9-08"
+      ],
+      "chapter": "M09",
+      "chapter_name": "数组（一维/二维）",
+      "title": "二维数组的行和与列和",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "数组定义与初始化",
+        "下标越界",
+        "遍历与统计",
+        "前缀和",
+        "去重",
+        "二分查找"
+      ],
+      "prerequisites": [],
+      "stem": "定义一个 3×4 的二维数组并自行初始化，输出每一行的和与每一列的和。",
+      "input_spec": "无",
+      "output_spec": "3 行行和、4 行列和",
+      "constraints": [
+        "行列和分别用两个循环计算；说明为什么列和不能在一次行遍历里直接输出。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "9-08"
+    },
+    {
+      "id": "CG-M09-09",
+      "legacy_ids": [
+        "MD-9-09"
+      ],
+      "chapter": "M09",
+      "chapter_name": "数组（一维/二维）",
+      "title": "矩阵转置",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "数组定义与初始化",
+        "下标越界",
+        "遍历与统计",
+        "前缀和",
+        "去重",
+        "二分查找"
+      ],
+      "prerequisites": [],
+      "stem": "把 3×2 的矩阵 {{1,2},{3,4},{5,6}} 转置成 2×3，按行输出。",
+      "input_spec": "无",
+      "output_spec": "1 3 5 与 2 4 6",
+      "constraints": [
+        "结果存到另一个数组；说明原地转置只对方阵可行。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "9-09"
+    },
+    {
+      "id": "CG-M09-10",
+      "legacy_ids": [
+        "MD-9-10"
+      ],
+      "chapter": "M09",
+      "chapter_name": "数组（一维/二维）",
+      "title": "井字棋判定",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "数组定义与初始化",
+        "下标越界",
+        "遍历与统计",
+        "前缀和",
+        "去重",
+        "二分查找"
+      ],
+      "prerequisites": [],
+      "stem": "读入 3×3 的 0/1 矩阵，判断行、列、两条对角线是否有三连，输出 1 wins、0 wins 或 draw。",
+      "input_spec": "3 行，每行 3 个 0/1",
+      "output_spec": "三种结果之一",
+      "constraints": [
+        "八条线的检查写成循环或独立判断均可；说明平局与「非法棋局」的区别。"
+      ],
+      "examples": [
+        {
+          "input": "1 1 1 / 0 0 1 / 0 1 0",
+          "output": "1 wins"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "9-10"
+    },
+    {
+      "id": "CG-M09-11",
+      "legacy_ids": [
+        "MD-9-11"
+      ],
+      "chapter": "M09",
+      "chapter_name": "数组（一维/二维）",
+      "title": "数组循环右移",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "数组定义与初始化",
+        "下标越界",
+        "遍历与统计",
+        "前缀和",
+        "去重",
+        "二分查找"
+      ],
+      "prerequisites": [],
+      "stem": "读入 n（≤ 20）与 k，把数组循环右移 k 位后输出。",
+      "input_spec": "5 / 1 2 3 4 5 / 2",
+      "output_spec": "4 5 1 2 3",
+      "constraints": [
+        "k 先对 n 取模；用额外数组实现，再挑战原地三次翻转的写法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "9-11"
+    },
+    {
+      "id": "CG-M10-01",
+      "legacy_ids": [
+        "MD-10-01"
+      ],
+      "chapter": "M10",
+      "chapter_name": "字符数组与字符串",
+      "title": "sizeof 与 strlen",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "'\\0' 结尾",
+        "sizeof 与 strlen",
+        "手写字符串函数",
+        "双指针",
+        "有界操作防越界",
+        "字符串与数值互转"
+      ],
+      "prerequisites": [],
+      "stem": "定义 char s[] = \"hello\";，输出 sizeof(s)、strlen(s)、s[0]、s[5]（用 %d 看结尾字符）。",
+      "input_spec": "无",
+      "output_spec": "6、5、104、0",
+      "constraints": [
+        "说明 sizeof 在编译期算、strlen 运行期数到 '\\0' 为止；char *p = \"hello\" 时 sizeof(p) 又是多少。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "10-01"
+    },
+    {
+      "id": "CG-M10-02",
+      "legacy_ids": [
+        "MD-10-02"
+      ],
+      "chapter": "M10",
+      "chapter_name": "字符数组与字符串",
+      "title": "手写 strlen 与原地反转",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "'\\0' 结尾",
+        "sizeof 与 strlen",
+        "手写字符串函数",
+        "双指针",
+        "有界操作防越界",
+        "字符串与数值互转"
+      ],
+      "prerequisites": [],
+      "stem": "不用 string.h，自己求字符串长度并把字符串原地反转。",
+      "input_spec": "hello",
+      "output_spec": "len=5 与 olleh",
+      "constraints": [
+        "反转用双指针交换；不得申请新数组；输入为空串时输出 len=0 且不崩。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "10-02"
+    },
+    {
+      "id": "CG-M10-03",
+      "legacy_ids": [
+        "MD-10-03"
+      ],
+      "chapter": "M10",
+      "chapter_name": "字符数组与字符串",
+      "title": "手写 strcmp",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "'\\0' 结尾",
+        "sizeof 与 strlen",
+        "手写字符串函数",
+        "双指针",
+        "有界操作防越界",
+        "字符串与数值互转"
+      ],
+      "prerequisites": [],
+      "stem": "不用 strcmp，自己实现字符串比较：输入两个单词，按字典序输出 less、equal 或 greater。",
+      "input_spec": "apple banana",
+      "output_spec": "less",
+      "constraints": [
+        "逐字符比较，遇到不同就返回差值符号；说明为什么不能直接比较两个数组名。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "10-03"
+    },
+    {
+      "id": "CG-M10-04",
+      "legacy_ids": [
+        "MD-10-04"
+      ],
+      "chapter": "M10",
+      "chapter_name": "字符数组与字符串",
+      "title": "大小写互换",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "'\\0' 结尾",
+        "sizeof 与 strlen",
+        "手写字符串函数",
+        "双指针",
+        "有界操作防越界",
+        "字符串与数值互转"
+      ],
+      "prerequisites": [],
+      "stem": "读入一行，把大写字母转小写、小写转大写，其他字符不变，输出结果。",
+      "input_spec": "Hello, World 2024!",
+      "output_spec": "hELLO, wORLD 2024!",
+      "constraints": [
+        "用 isupper/islower 或手写范围判断；不得用 strupr 这类非标准函数。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "10-04"
+    },
+    {
+      "id": "CG-M10-05",
+      "legacy_ids": [
+        "MD-10-05"
+      ],
+      "chapter": "M10",
+      "chapter_name": "字符数组与字符串",
+      "title": "回文判断",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "'\\0' 结尾",
+        "sizeof 与 strlen",
+        "手写字符串函数",
+        "双指针",
+        "有界操作防越界",
+        "字符串与数值互转"
+      ],
+      "prerequisites": [],
+      "stem": "判断输入的单词是否回文（忽略大小写），输出 yes 或 no；要求双指针从两端向中间比较。",
+      "input_spec": "Level",
+      "output_spec": "yes",
+      "constraints": [
+        "只用下标或指针，不申请新串；空串视为回文。"
+      ],
+      "examples": [
+        {
+          "input": "hello",
+          "output": "no；A → yes"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "10-05"
+    },
+    {
+      "id": "CG-M10-06",
+      "legacy_ids": [
+        "MD-10-06"
+      ],
+      "chapter": "M10",
+      "chapter_name": "字符数组与字符串",
+      "title": "统计单词个数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "'\\0' 结尾",
+        "sizeof 与 strlen",
+        "手写字符串函数",
+        "双指针",
+        "有界操作防越界",
+        "字符串与数值互转"
+      ],
+      "prerequisites": [],
+      "stem": "读入一行英文，统计单词个数：以空格分隔，连续空格算一个分隔符，首尾空格忽略。",
+      "input_spec": "hello   world  again",
+      "output_spec": "3",
+      "constraints": [
+        "用状态标记「当前是否在单词内」；不得用 strtok 之外的非标准函数，用不用 strtok 都可。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "10-06"
+    },
+    {
+      "id": "CG-M10-07",
+      "legacy_ids": [
+        "MD-10-07"
+      ],
+      "chapter": "M10",
+      "chapter_name": "字符数组与字符串",
+      "title": "有界拼接",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "'\\0' 结尾",
+        "sizeof 与 strlen",
+        "手写字符串函数",
+        "双指针",
+        "有界操作防越界",
+        "字符串与数值互转"
+      ],
+      "prerequisites": [],
+      "stem": "把两个字符串拼到只有 10 字节的目标缓冲区，超长时截断而不是越界崩溃。",
+      "input_spec": "hello 与 world!!!",
+      "output_spec": "截断后的 9 个字符加结尾符",
+      "constraints": [
+        "用 strncat 或手动限制长度；必须保证目标串以 '\\0' 结尾；说明 strcat 为什么会溢出。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "10-07"
+    },
+    {
+      "id": "CG-M10-08",
+      "legacy_ids": [
+        "MD-10-08"
+      ],
+      "chapter": "M10",
+      "chapter_name": "字符数组与字符串",
+      "title": "拆分 name,age",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "'\\0' 结尾",
+        "sizeof 与 strlen",
+        "手写字符串函数",
+        "双指针",
+        "有界操作防越界",
+        "字符串与数值互转"
+      ],
+      "prerequisites": [],
+      "stem": "读入 姓名,年龄 形式的一行（如 Tom,19），拆成两个字符串分别输出，再把年龄转整数加 1 输出。",
+      "input_spec": "Tom,19",
+      "output_spec": "name=Tom、age=20",
+      "constraints": [
+        "用 strchr 找逗号或自己遍历；用 strtol 或 atoi 转换；没有逗号时输出 bad record。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "10-08"
+    },
+    {
+      "id": "CG-M10-09",
+      "legacy_ids": [
+        "MD-10-09"
+      ],
+      "chapter": "M10",
+      "chapter_name": "字符数组与字符串",
+      "title": "删除指定字符",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "'\\0' 结尾",
+        "sizeof 与 strlen",
+        "手写字符串函数",
+        "双指针",
+        "有界操作防越界",
+        "字符串与数值互转"
+      ],
+      "prerequisites": [],
+      "stem": "读入一行与一个字符，删除行中所有该字符，输出结果。",
+      "input_spec": "banana 与 a",
+      "output_spec": "bnn",
+      "constraints": [
+        "原地覆盖，用读写两个下标；不得申请第二个数组。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "10-09"
+    },
+    {
+      "id": "CG-M10-10",
+      "legacy_ids": [
+        "MD-10-10"
+      ],
+      "chapter": "M10",
+      "chapter_name": "字符数组与字符串",
+      "title": "整数转字符串",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "'\\0' 结尾",
+        "sizeof 与 strlen",
+        "手写字符串函数",
+        "双指针",
+        "有界操作防越界",
+        "字符串与数值互转"
+      ],
+      "prerequisites": [],
+      "stem": "把整数 -1234 转成字符串输出，不用 sprintf，要支持负数与 0。",
+      "input_spec": "-1234",
+      "output_spec": "-1234",
+      "constraints": [
+        "先取绝对值逐位取模存入临时数组再反转；说明 INT_MIN 取绝对值会溢出，如何处理。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "10-10"
+    },
+    {
+      "id": "CG-M10-11",
+      "legacy_ids": [
+        "MD-10-11"
+      ],
+      "chapter": "M10",
+      "chapter_name": "字符数组与字符串",
+      "title": "统计子串出现次数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "'\\0' 结尾",
+        "sizeof 与 strlen",
+        "手写字符串函数",
+        "双指针",
+        "有界操作防越界",
+        "字符串与数值互转"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个主串与一个子串（都不含空格），输出子串出现的次数（可重叠）。",
+      "input_spec": "aaaa 与 aa",
+      "output_spec": "3",
+      "constraints": [
+        "可重叠计数时每次只前进 1 个字符；说明不重叠版本会输出几。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "10-11"
+    },
+    {
+      "id": "CG-M11-01",
+      "legacy_ids": [
+        "MD-11-01"
+      ],
+      "chapter": "M11",
+      "chapter_name": "指针",
+      "title": "指针基础",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "取地址与解引用",
+        "指针与数组",
+        "指针作为函数参数",
+        "指针算术与步长",
+        "多级指针",
+        "const 与指针"
+      ],
+      "prerequisites": [],
+      "stem": "定义 int x = 10;，用指针 p 指向它，分别输出 x、*p、&x（%p）与 sizeof(p)。",
+      "input_spec": "无",
+      "output_spec": "10、10、地址、8（64 位环境）",
+      "constraints": [
+        "说明 *p 与 &x 是互逆操作；sizeof(p) 是地址宽度不是 int 宽度。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "11-01"
+    },
+    {
+      "id": "CG-M11-02",
+      "legacy_ids": [
+        "MD-11-02"
+      ],
+      "chapter": "M11",
+      "chapter_name": "指针",
+      "title": "通过指针修改实参",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "取地址与解引用",
+        "指针与数组",
+        "指针作为函数参数",
+        "指针算术与步长",
+        "多级指针",
+        "const 与指针"
+      ],
+      "prerequisites": [],
+      "stem": "写 void change(int *x) { *x += 5; }，main 中 int a = 10; change(&a); 后输出 a。",
+      "input_spec": "无",
+      "output_spec": "15",
+      "constraints": [
+        "再写一个 void change_bad(int x) 对比；说明为什么必须传地址。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "11-02"
+    },
+    {
+      "id": "CG-M11-03",
+      "legacy_ids": [
+        "MD-11-03"
+      ],
+      "chapter": "M11",
+      "chapter_name": "指针",
+      "title": "指针遍历数组求和",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "取地址与解引用",
+        "指针与数组",
+        "指针作为函数参数",
+        "指针算术与步长",
+        "多级指针",
+        "const 与指针"
+      ],
+      "prerequisites": [],
+      "stem": "用指针遍历 {1, 2, 3, 4, 5} 求和，输出 15。",
+      "input_spec": "无",
+      "output_spec": "15",
+      "constraints": [
+        "用 int *p = a; for (; p < a + 5; ++p)；说明 a + 5 是尾后指针，不能解引用。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "11-03"
+    },
+    {
+      "id": "CG-M11-04",
+      "legacy_ids": [
+        "MD-11-04"
+      ],
+      "chapter": "M11",
+      "chapter_name": "指针",
+      "title": "四种等价写法",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "取地址与解引用",
+        "指针与数组",
+        "指针作为函数参数",
+        "指针算术与步长",
+        "多级指针",
+        "const 与指针"
+      ],
+      "prerequisites": [],
+      "stem": "int a[3] = {10, 20, 30}; int *p = a;，分别用 *p、p[0]、*a、a[0] 输出第一个元素，再输出 *(p+2) 与 p[2]。",
+      "input_spec": "无",
+      "output_spec": "四个 10 与两个 30",
+      "constraints": [
+        "说明 p[i] 等价于 *(p+i)；数组名在表达式中退化为首元素地址。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "11-04"
+    },
+    {
+      "id": "CG-M11-05",
+      "legacy_ids": [
+        "MD-11-05"
+      ],
+      "chapter": "M11",
+      "chapter_name": "指针",
+      "title": "指针返回多个结果",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "取地址与解引用",
+        "指针与数组",
+        "指针作为函数参数",
+        "指针算术与步长",
+        "多级指针",
+        "const 与指针"
+      ],
+      "prerequisites": [],
+      "stem": "写 void minmax(int a[], int n, int *min, int *max)，对 {4, 1, 9, 3} 输出最小值与最大值。",
+      "input_spec": "无",
+      "output_spec": "min=1 max=9",
+      "constraints": [
+        "调用方先定义两个变量取地址传入；n <= 0 时函数直接返回并不改动输出参数。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "11-05"
+    },
+    {
+      "id": "CG-M11-06",
+      "legacy_ids": [
+        "MD-11-06"
+      ],
+      "chapter": "M11",
+      "chapter_name": "指针",
+      "title": "商与余数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "取地址与解引用",
+        "指针与数组",
+        "指针作为函数参数",
+        "指针算术与步长",
+        "多级指针",
+        "const 与指针"
+      ],
+      "prerequisites": [],
+      "stem": "写 void divmod(int a, int b, int *q, int *r)，通过指针返回商和余数；divmod(17, 5, &q, &r) 后输出。",
+      "input_spec": "无",
+      "output_spec": "q=3 r=2",
+      "constraints": [
+        "b == 0 时不能除；说明负数的商与余数在 C99 之后的取整规则。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "11-06"
+    },
+    {
+      "id": "CG-M11-07",
+      "legacy_ids": [
+        "MD-11-07"
+      ],
+      "chapter": "M11",
+      "chapter_name": "指针",
+      "title": "指针算术的步长",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "取地址与解引用",
+        "指针与数组",
+        "指针作为函数参数",
+        "指针算术与步长",
+        "多级指针",
+        "const 与指针"
+      ],
+      "prerequisites": [],
+      "stem": "char *p 与 int *q 分别指向同类型数组首元素，输出 p+1 - p 与 (char *)(q+1) - (char *)q。",
+      "input_spec": "无",
+      "output_spec": "1 与 4",
+      "constraints": [
+        "说明指针减法先按元素个数折算；强转成 char * 后按字节算。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "11-07"
+    },
+    {
+      "id": "CG-M11-08",
+      "legacy_ids": [
+        "MD-11-08"
+      ],
+      "chapter": "M11",
+      "chapter_name": "指针",
+      "title": "三个地址是否相同",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "取地址与解引用",
+        "指针与数组",
+        "指针作为函数参数",
+        "指针算术与步长",
+        "多级指针",
+        "const 与指针"
+      ],
+      "prerequisites": [],
+      "stem": "int a[10]，用 %p 输出 &a、a、&a[0]，再输出 (char *)&a 与 (char *)(&a + 1) 的差。",
+      "input_spec": "无",
+      "output_spec": "前三个地址相同，最后一个差为 40",
+      "constraints": [
+        "说明 &a 的类型是「数组指针」，+1 跳过整个数组。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "11-08"
+    },
+    {
+      "id": "CG-M11-09",
+      "legacy_ids": [
+        "MD-11-09"
+      ],
+      "chapter": "M11",
+      "chapter_name": "指针",
+      "title": "指针数组与数组指针",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "取地址与解引用",
+        "指针与数组",
+        "指针作为函数参数",
+        "指针算术与步长",
+        "多级指针",
+        "const 与指针"
+      ],
+      "prerequisites": [],
+      "stem": "定义 const char *names[] = {\"Tom\", \"Jerry\", \"Lucy\"}; 遍历输出每个字符串与长度；再定义 int (*row)[4] 指向二维数组的一行并输出该行元素。",
+      "input_spec": "无",
+      "output_spec": "三行姓名与长度，一行四个整数",
+      "constraints": [
+        "说清 char *names[3] 与 char (*names)[3] 的区别；用 sizeof 验证。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "11-09"
+    },
+    {
+      "id": "CG-M11-10",
+      "legacy_ids": [
+        "MD-11-10"
+      ],
+      "chapter": "M11",
+      "chapter_name": "指针",
+      "title": "返回局部数组的地址",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "取地址与解引用",
+        "指针与数组",
+        "指针作为函数参数",
+        "指针算术与步长",
+        "多级指针",
+        "const 与指针"
+      ],
+      "prerequisites": [],
+      "stem": "下面的函数返回局部数组地址，调用后打印是未定义行为。请说明为什么危险，并给出两种正确写法（static 数组 / 调用者传缓冲区）。",
+      "input_spec": "无",
+      "output_spec": "两种正确写法各自能打印 Tom",
+      "constraints": [
+        "第一种用 static，第二种改成 void get_name(char *out, size_t n)；说明栈帧销毁后那块内存的状态。"
+      ],
+      "examples": [],
+      "code_block": "char *get_name(void) {\n    char buf[16] = \"Tom\";\n    return buf;\n}",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "11-10"
+    },
+    {
+      "id": "CG-M11-11",
+      "legacy_ids": [
+        "MD-11-11"
+      ],
+      "chapter": "M11",
+      "chapter_name": "指针",
+      "title": "二级指针与 const 三种写法",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "取地址与解引用",
+        "指针与数组",
+        "指针作为函数参数",
+        "指针算术与步长",
+        "多级指针",
+        "const 与指针"
+      ],
+      "prerequisites": [],
+      "stem": "写 void set_null(int **pp) 把调用者的指针置空；再写三种 const 指针声明并解释区别：const int *p、int *const p、const int *const p。",
+      "input_spec": "无",
+      "output_spec": "置空后打印 p is NULL；三种声明各配一行注释",
+      "constraints": [
+        "set_null 必须传 &p；说明哪种写法指针本身不能改、哪种指向的值不能改。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "11-11"
+    },
+    {
+      "id": "CG-M12-01",
+      "legacy_ids": [
+        "MD-12-01"
+      ],
+      "chapter": "M12",
+      "chapter_name": "位运算",
+      "title": "输出 8 位二进制",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "按位与/或/异或/取反",
+        "移位",
+        "掩码与置位清位",
+        "无符号回绕",
+        "位运算优先级",
+        "二进制输出"
+      ],
+      "prerequisites": [],
+      "stem": "读入 0–255 的整数，用位运算从高位到低位输出 8 位二进制。",
+      "input_spec": "5",
+      "output_spec": "00000101",
+      "constraints": [
+        "用 (x >> i) & 1 或左移掩码；不得用 itoa；输入越界输出 invalid。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "12-01"
+    },
+    {
+      "id": "CG-M12-02",
+      "legacy_ids": [
+        "MD-12-02"
+      ],
+      "chapter": "M12",
+      "chapter_name": "位运算",
+      "title": "四个位操作宏",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "按位与/或/异或/取反",
+        "移位",
+        "掩码与置位清位",
+        "无符号回绕",
+        "位运算优先级",
+        "二进制输出"
+      ],
+      "prerequisites": [],
+      "stem": "写四个宏 SET_BIT(x,n)、CLEAR_BIT(x,n)、FLIP_BIT(x,n)、TEST_BIT(x,n)，对 x = 0b1010 的 bit0 与 bit1 依次测试。",
+      "input_spec": "无",
+      "output_spec": "每步操作后的 4 位二进制",
+      "constraints": [
+        "宏参数必须整体加括号；TEST_BIT 返回 0 或 1，不能返回掩码本身。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "12-02"
+    },
+    {
+      "id": "CG-M12-03",
+      "legacy_ids": [
+        "MD-12-03"
+      ],
+      "chapter": "M12",
+      "chapter_name": "位运算",
+      "title": "统计 1 的个数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "按位与/或/异或/取反",
+        "移位",
+        "掩码与置位清位",
+        "无符号回绕",
+        "位运算优先级",
+        "二进制输出"
+      ],
+      "prerequisites": [],
+      "stem": "写 int count_bits(unsigned x) 统计二进制中 1 的个数，输出 count_bits(0xF0)。",
+      "input_spec": "无",
+      "output_spec": "4",
+      "constraints": [
+        "先写移位版，再写 x &= x - 1 的加速版；说明后者循环次数等于 1 的个数。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "12-03"
+    },
+    {
+      "id": "CG-M12-04",
+      "legacy_ids": [
+        "MD-12-04"
+      ],
+      "chapter": "M12",
+      "chapter_name": "位运算",
+      "title": "判断 2 的幂",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "按位与/或/异或/取反",
+        "移位",
+        "掩码与置位清位",
+        "无符号回绕",
+        "位运算优先级",
+        "二进制输出"
+      ],
+      "prerequisites": [],
+      "stem": "写 int is_pow2(unsigned x) 用 x && !(x & (x - 1)) 判断是否为 2 的幂。",
+      "input_spec": "8",
+      "output_spec": "yes",
+      "constraints": [
+        "必须排除 0；说明为什么 x & (x-1) 能清掉最低位的 1。"
+      ],
+      "examples": [
+        {
+          "input": "0",
+          "output": "no；1 → yes；6 → no"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "12-04"
+    },
+    {
+      "id": "CG-M12-05",
+      "legacy_ids": [
+        "MD-12-05"
+      ],
+      "chapter": "M12",
+      "chapter_name": "位运算",
+      "title": "异或交换两个数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "按位与/或/异或/取反",
+        "移位",
+        "掩码与置位清位",
+        "无符号回绕",
+        "位运算优先级",
+        "二进制输出"
+      ],
+      "prerequisites": [],
+      "stem": "不用临时变量，用异或交换两个整数，输入 3 5 输出 5 3。",
+      "input_spec": "3 5",
+      "output_spec": "5 3",
+      "constraints": [
+        "再说明两个风险：同一变量自交换会归零、可读性差；给出带临时变量的标准写法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "12-05"
+    },
+    {
+      "id": "CG-M12-06",
+      "legacy_ids": [
+        "MD-12-06"
+      ],
+      "chapter": "M12",
+      "chapter_name": "位运算",
+      "title": "取高低 16 位",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "按位与/或/异或/取反",
+        "移位",
+        "掩码与置位清位",
+        "无符号回绕",
+        "位运算优先级",
+        "二进制输出"
+      ],
+      "prerequisites": [],
+      "stem": "读入 0x12345678，用移位与掩码分别输出高 16 位与低 16 位（十六进制）。",
+      "input_spec": "12345678（用 %x 读）",
+      "output_spec": "high=1234 low=5678",
+      "constraints": [
+        "用 x >> 16 与 x & 0xFFFF；说明右移有符号数时的实现定义问题，改用 unsigned。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "12-06"
+    },
+    {
+      "id": "CG-M12-07",
+      "legacy_ids": [
+        "MD-12-07"
+      ],
+      "chapter": "M12",
+      "chapter_name": "位运算",
+      "title": "8 位循环左移",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "按位与/或/异或/取反",
+        "移位",
+        "掩码与置位清位",
+        "无符号回绕",
+        "位运算优先级",
+        "二进制输出"
+      ],
+      "prerequisites": [],
+      "stem": "写 unsigned rol8(unsigned x, int k) 把 8 位数循环左移 k 位。",
+      "input_spec": "129 1（即 0b10000001 左移 1）",
+      "output_spec": "3（0b00000011）",
+      "constraints": [
+        "k 先对 8 取模；只用 8 位有效位；说明普通左移与循环左移在最高位丢失时的差别。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "12-07"
+    },
+    {
+      "id": "CG-M12-08",
+      "legacy_ids": [
+        "MD-12-08"
+      ],
+      "chapter": "M12",
+      "chapter_name": "位运算",
+      "title": "位标志开关",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "按位与/或/异或/取反",
+        "移位",
+        "掩码与置位清位",
+        "无符号回绕",
+        "位运算优先级",
+        "二进制输出"
+      ],
+      "prerequisites": [],
+      "stem": "用 unsigned flags 的 bit0–bit3 表示四个开关，读入四个 0/1 设置它们，再用掩码输出十六进制值与每个开关状态。",
+      "input_spec": "1 0 1 1",
+      "output_spec": "flags=0x0b 与四行 sw0=1 之类",
+      "constraints": [
+        "设置用 |=、清除用 &= ~；不得用四个独立变量模拟。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "12-08"
+    },
+    {
+      "id": "CG-M12-09",
+      "legacy_ids": [
+        "MD-12-09"
+      ],
+      "chapter": "M12",
+      "chapter_name": "位运算",
+      "title": "无符号回绕与有符号溢出",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "按位与/或/异或/取反",
+        "移位",
+        "掩码与置位清位",
+        "无符号回绕",
+        "位运算优先级",
+        "二进制输出"
+      ],
+      "prerequisites": [],
+      "stem": "输出 ~0u、5u - 10u、(unsigned)-1 三个值。",
+      "input_spec": "无",
+      "output_spec": "4294967295、4294967291、4294967295",
+      "constraints": [
+        "说明无符号运算按模 2³² 回绕是标准行为；有符号溢出则是未定义行为，不能类比。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "12-09"
+    },
+    {
+      "id": "CG-M12-10",
+      "legacy_ids": [
+        "MD-12-10"
+      ],
+      "chapter": "M12",
+      "chapter_name": "位运算",
+      "title": "优先级陷阱",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "按位与/或/异或/取反",
+        "移位",
+        "掩码与置位清位",
+        "无符号回绕",
+        "位运算优先级",
+        "二进制输出"
+      ],
+      "prerequisites": [],
+      "stem": "下面代码本意是「若 x 是 2 的幂则打印 yes」，但 == 优先级高于 &，实际行为不对。请修正并对 x = 8 与 x = 7 各运行一次。",
+      "input_spec": "无（写死 8 与 7 各跑一次）",
+      "output_spec": "修正后 8 打 yes、7 不打",
+      "constraints": [
+        "给出加括号的修法；说明原表达式实际被解析成什么。"
+      ],
+      "examples": [],
+      "code_block": "if (x & (x - 1) == 0) printf(\"yes\\n\");",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "12-10"
+    },
+    {
+      "id": "CG-M12-11",
+      "legacy_ids": [
+        "MD-12-11"
+      ],
+      "chapter": "M12",
+      "chapter_name": "位运算",
+      "title": "判断字节序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "按位与/或/异或/取反",
+        "移位",
+        "掩码与置位清位",
+        "无符号回绕",
+        "位运算优先级",
+        "二进制输出"
+      ],
+      "prerequisites": [],
+      "stem": "用 union { unsigned int i; unsigned char c[4]; } 或 unsigned char * 判断本机是小端还是大端，输出 little 或 big。",
+      "input_spec": "无",
+      "output_spec": "一行 little（或 big，按实机）",
+      "constraints": [
+        "把 0x01020304 存入后逐字节按十六进制打印；说明为什么这个结果不可跨平台假设。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "12-11"
+    },
+    {
+      "id": "CG-M13-01",
+      "legacy_ids": [
+        "MD-13-01"
+      ],
+      "chapter": "M13",
+      "chapter_name": "结构体、共用体与枚举",
+      "title": "定义并输出一个学生",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "结构体定义与初始化",
+        "结构体指针",
+        "结构体数组与排序",
+        "内存对齐",
+        "typedef",
+        "枚举"
+      ],
+      "prerequisites": [],
+      "stem": "定义 struct Student { int id; char name[16]; double score; };，创建一个学生（1001, \"Tom\", 92.5）并输出三个字段。",
+      "input_spec": "无",
+      "output_spec": "1001 Tom 92.5",
+      "constraints": [
+        "分别用初始化列表与逐字段赋值各写一次；说明 name 为什么不能用 = 直接赋值字符串。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "13-01"
+    },
+    {
+      "id": "CG-M13-02",
+      "legacy_ids": [
+        "MD-13-02"
+      ],
+      "chapter": "M13",
+      "chapter_name": "结构体、共用体与枚举",
+      "title": "结构体指针传参",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "结构体定义与初始化",
+        "结构体指针",
+        "结构体数组与排序",
+        "内存对齐",
+        "typedef",
+        "枚举"
+      ],
+      "prerequisites": [],
+      "stem": "写 void raise_score(struct Student *s, double delta) 给学生加分，main 中调用后输出新分数。",
+      "input_spec": "无",
+      "output_spec": "加分前后的分数",
+      "constraints": [
+        "函数内用 s->score；说明传结构体本身与传指针在拷贝成本上的差别。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "13-02"
+    },
+    {
+      "id": "CG-M13-03",
+      "legacy_ids": [
+        "MD-13-03"
+      ],
+      "chapter": "M13",
+      "chapter_name": "结构体、共用体与枚举",
+      "title": "结构体数组排序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "结构体定义与初始化",
+        "结构体指针",
+        "结构体数组与排序",
+        "内存对齐",
+        "typedef",
+        "枚举"
+      ],
+      "prerequisites": [],
+      "stem": "定义 3 个学生的结构体数组，按分数从高到低排序（整体交换结构体），输出姓名与分数。",
+      "input_spec": "无（写死三个学生）",
+      "output_spec": "按分数降序三行",
+      "constraints": [
+        "交换用临时结构体变量；说明为什么不能只交换姓名指针。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "13-03"
+    },
+    {
+      "id": "CG-M13-04",
+      "legacy_ids": [
+        "MD-13-04"
+      ],
+      "chapter": "M13",
+      "chapter_name": "结构体、共用体与枚举",
+      "title": "内存对齐与 sizeof",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "结构体定义与初始化",
+        "结构体指针",
+        "结构体数组与排序",
+        "内存对齐",
+        "typedef",
+        "枚举"
+      ],
+      "prerequisites": [],
+      "stem": "分别定义 struct A { char c; int i; char d; }; 与 struct B { int i; char c; char d; };，输出两者 sizeof 与各成员偏移（用 offsetof）。",
+      "input_spec": "无",
+      "output_spec": "sizeof(A)=12、sizeof(B)=8 及偏移表",
+      "constraints": [
+        "解释填充字节从哪来；说明把 int 放前面为什么能省空间。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "13-04"
+    },
+    {
+      "id": "CG-M13-05",
+      "legacy_ids": [
+        "MD-13-05"
+      ],
+      "chapter": "M13",
+      "chapter_name": "结构体、共用体与枚举",
+      "title": "typedef 与点坐标",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "结构体定义与初始化",
+        "结构体指针",
+        "结构体数组与排序",
+        "内存对齐",
+        "typedef",
+        "枚举"
+      ],
+      "prerequisites": [],
+      "stem": "用 typedef struct { int x; int y; } Point; 定义点，写 void mid(const Point *a, const Point *b, Point *out) 求中点，输出结果。",
+      "input_spec": "无（(0,0) 与 (4,6)）",
+      "output_spec": "(2,3)",
+      "constraints": [
+        "out 用指针返回；const 修饰输入参数；说明 typedef 后为什么不用再写 struct。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "13-05"
+    },
+    {
+      "id": "CG-M13-06",
+      "legacy_ids": [
+        "MD-13-06"
+      ],
+      "chapter": "M13",
+      "chapter_name": "结构体、共用体与枚举",
+      "title": "枚举与星期",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "结构体定义与初始化",
+        "结构体指针",
+        "结构体数组与排序",
+        "内存对齐",
+        "typedef",
+        "枚举"
+      ],
+      "prerequisites": [],
+      "stem": "定义 enum Weekday { MON = 1, TUE, WED, THU, FRI, SAT, SUN };，写函数把枚举转成英文名，读入 1–7 输出对应名字。",
+      "input_spec": "3",
+      "output_spec": "WED",
+      "constraints": [
+        "用 switch 覆盖全部枚举值；说明枚举常量本质是 int，以及越界输入如何处理。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "13-06"
+    },
+    {
+      "id": "CG-M13-07",
+      "legacy_ids": [
+        "MD-13-07"
+      ],
+      "chapter": "M13",
+      "chapter_name": "结构体、共用体与枚举",
+      "title": "手工链表节点",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "结构体定义与初始化",
+        "结构体指针",
+        "结构体数组与排序",
+        "内存对齐",
+        "typedef",
+        "枚举"
+      ],
+      "prerequisites": [],
+      "stem": "定义自引用结构体 struct Node { int val; struct Node *next; };，手工创建三个节点（10→20→30），遍历输出并释放。",
+      "input_spec": "无",
+      "output_spec": "10 20 30",
+      "constraints": [
+        "节点可放栈上，但必须演示「遍历用指针、释放只对 malloc 的内存」；说明为什么栈节点不能 free。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "13-07"
+    },
+    {
+      "id": "CG-M13-08",
+      "legacy_ids": [
+        "MD-13-08"
+      ],
+      "chapter": "M13",
+      "chapter_name": "结构体、共用体与枚举",
+      "title": "union 的字节视图",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "结构体定义与初始化",
+        "结构体指针",
+        "结构体数组与排序",
+        "内存对齐",
+        "typedef",
+        "枚举"
+      ],
+      "prerequisites": [],
+      "stem": "定义 union U { unsigned int i; unsigned char c[4]; };，把 0x41424344 存入 i，逐字节输出 c 的十六进制与字符。",
+      "input_spec": "无",
+      "output_spec": "四个字节值（小端机器上为 44 43 42 41，字符 D C B A）",
+      "constraints": [
+        "明确写出结果依赖字节序；再说明 union 的大小为什么等于最大成员。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "13-08"
+    },
+    {
+      "id": "CG-M13-09",
+      "legacy_ids": [
+        "MD-13-09"
+      ],
+      "chapter": "M13",
+      "chapter_name": "结构体、共用体与枚举",
+      "title": "位域打包开关",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "结构体定义与初始化",
+        "结构体指针",
+        "结构体数组与排序",
+        "内存对齐",
+        "typedef",
+        "枚举"
+      ],
+      "prerequisites": [],
+      "stem": "用位域定义 struct Flags { unsigned a : 1; unsigned b : 1; unsigned c : 2; unsigned d : 4; };，赋值后输出各字段与 sizeof。",
+      "input_spec": "无",
+      "output_spec": "字段值与结构体大小",
+      "constraints": [
+        "说明位域布局由实现定义，不能用于跨平台二进制协议；给出用掩码的替代写法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "13-09"
+    },
+    {
+      "id": "CG-M13-10",
+      "legacy_ids": [
+        "MD-13-10"
+      ],
+      "chapter": "M13",
+      "chapter_name": "结构体、共用体与枚举",
+      "title": "嵌套结构体",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "结构体定义与初始化",
+        "结构体指针",
+        "结构体数组与排序",
+        "内存对齐",
+        "typedef",
+        "枚举"
+      ],
+      "prerequisites": [],
+      "stem": "定义 struct Date { int y, m, d; }; 与 struct Student { int id; char name[16]; struct Date birth; };，读入一个学生并输出 Tom 2005-03-08 形式。",
+      "input_spec": "1001 Tom 2005 3 8",
+      "output_spec": "1001 Tom 2005-03-08",
+      "constraints": [
+        "成员访问用两级点号；再写函数比较两个日期谁更早。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "13-10"
+    },
+    {
+      "id": "CG-M13-11",
+      "legacy_ids": [
+        "MD-13-11"
+      ],
+      "chapter": "M13",
+      "chapter_name": "结构体、共用体与枚举",
+      "title": "结构体的返回与比较",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "结构体定义与初始化",
+        "结构体指针",
+        "结构体数组与排序",
+        "内存对齐",
+        "typedef",
+        "枚举"
+      ],
+      "prerequisites": [],
+      "stem": "写 Point make_point(int x, int y) 返回结构体，写 int point_equal(Point a, Point b) 比较两点是否相同；输出 (1,2) 与比较结果。",
+      "input_spec": "无",
+      "output_spec": "(1,2) 与 equal",
+      "constraints": [
+        "说明结构体可以按值返回与传参，但大结构体应传 const 指针；不能用 memcmp 比较含填充字节的结构体。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "13-11"
+    },
+    {
+      "id": "CG-M14-01",
+      "legacy_ids": [
+        "MD-14-01"
+      ],
+      "chapter": "M14",
+      "chapter_name": "动态内存与链表",
+      "title": "malloc 分配数组求最大值",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "malloc/calloc/realloc/free",
+        "分配失败检查",
+        "越界与释放后使用",
+        "动态数组扩容",
+        "单链表增删改查",
+        "链表反转与合并"
+      ],
+      "prerequisites": [],
+      "stem": "读入 n，用 malloc 分配 n 个 int，读入 n 个数，输出最大值，最后 free。",
+      "input_spec": "5 换行 3 9 1 7 5",
+      "output_spec": "9",
+      "constraints": [
+        "检查 malloc 是否返回 NULL；n <= 0 时直接返回；只 free 一次。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "14-01"
+    },
+    {
+      "id": "CG-M14-02",
+      "legacy_ids": [
+        "MD-14-02"
+      ],
+      "chapter": "M14",
+      "chapter_name": "动态内存与链表",
+      "title": "calloc 与 malloc 的区别",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "malloc/calloc/realloc/free",
+        "分配失败检查",
+        "越界与释放后使用",
+        "动态数组扩容",
+        "单链表增删改查",
+        "链表反转与合并"
+      ],
+      "prerequisites": [],
+      "stem": "用 calloc 分配 10 个 int 直接输出全部元素；再用 malloc 做同样的事并输出，对比两者。",
+      "input_spec": "无",
+      "output_spec": "calloc 10 个 0；malloc 一行不确定值",
+      "constraints": [
+        "说明 calloc 会清零、malloc 不清零；两块内存都要 free。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "14-02"
+    },
+    {
+      "id": "CG-M14-03",
+      "legacy_ids": [
+        "MD-14-03"
+      ],
+      "chapter": "M14",
+      "chapter_name": "动态内存与链表",
+      "title": "动态数组翻倍扩容",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "malloc/calloc/realloc/free",
+        "分配失败检查",
+        "越界与释放后使用",
+        "动态数组扩容",
+        "单链表增删改查",
+        "链表反转与合并"
+      ],
+      "prerequisites": [],
+      "stem": "动态数组从容量 2 开始，循环读入整数直到输入 0，容量满就 realloc 翻倍；输出最终元素个数与全部元素。",
+      "input_spec": "1 2 3 4 5 0",
+      "output_spec": "count=5 与 1 2 3 4 5",
+      "constraints": [
+        "realloc 必须用临时指针接返回值，失败时保留原指针；说明为什么不能直接 p = realloc(p, ...)。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "14-03"
+    },
+    {
+      "id": "CG-M14-04",
+      "legacy_ids": [
+        "MD-14-04"
+      ],
+      "chapter": "M14",
+      "chapter_name": "动态内存与链表",
+      "title": "越界与释放后使用",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "malloc/calloc/realloc/free",
+        "分配失败检查",
+        "越界与释放后使用",
+        "动态数组扩容",
+        "单链表增删改查",
+        "链表反转与合并"
+      ],
+      "prerequisites": [],
+      "stem": "下面两段代码分别越界写和 use-after-free。请指出错在哪，给出正确写法，并用 ASan 各跑一次。",
+      "input_spec": "无",
+      "output_spec": "两段修正版各能正常结束",
+      "constraints": [
+        "编译加 -fsanitize=address -g；说明 ASan 分别报什么；修正版不得只是删掉出错行。"
+      ],
+      "examples": [],
+      "code_block": "int *a = malloc(5 * sizeof(int));\na[5] = 1;\n\n/* --- 下一段代码 --- */\n\nint *p = malloc(sizeof *p);\nfree(p);\n*p = 1;",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "14-04"
+    },
+    {
+      "id": "CG-M14-05",
+      "legacy_ids": [
+        "MD-14-05"
+      ],
+      "chapter": "M14",
+      "chapter_name": "动态内存与链表",
+      "title": "单链表尾插与释放",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "malloc/calloc/realloc/free",
+        "分配失败检查",
+        "越界与释放后使用",
+        "动态数组扩容",
+        "单链表增删改查",
+        "链表反转与合并"
+      ],
+      "prerequisites": [],
+      "stem": "实现 push_back（维护 tail 指针）插入 1、2、3，遍历输出，再 free_all 释放全部节点。",
+      "input_spec": "无",
+      "output_spec": "1 2 3",
+      "constraints": [
+        "空链表插入第一个节点时 head 与 tail 都要更新；释放后把 head 置 NULL。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "14-05"
+    },
+    {
+      "id": "CG-M14-06",
+      "legacy_ids": [
+        "MD-14-06"
+      ],
+      "chapter": "M14",
+      "chapter_name": "动态内存与链表",
+      "title": "链表头插",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "malloc/calloc/realloc/free",
+        "分配失败检查",
+        "越界与释放后使用",
+        "动态数组扩容",
+        "单链表增删改查",
+        "链表反转与合并"
+      ],
+      "prerequisites": [],
+      "stem": "实现 void push_front(struct Node **head, int v)，用 malloc 创建节点插到链表头部，依次插入 1、2、3 后遍历。",
+      "input_spec": "无",
+      "output_spec": "3 2 1",
+      "constraints": [
+        "必须传二级指针，否则头指针改动传不出去；说明为什么不能只传 head。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "14-06"
+    },
+    {
+      "id": "CG-M14-07",
+      "legacy_ids": [
+        "MD-14-07"
+      ],
+      "chapter": "M14",
+      "chapter_name": "动态内存与链表",
+      "title": "原地反转单链表",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "malloc/calloc/realloc/free",
+        "分配失败检查",
+        "越界与释放后使用",
+        "动态数组扩容",
+        "单链表增删改查",
+        "链表反转与合并"
+      ],
+      "prerequisites": [],
+      "stem": "实现 struct Node *reverse(struct Node *head) 原地反转，对 1→2→3 输出 3 2 1。",
+      "input_spec": "无",
+      "output_spec": "3 2 1",
+      "constraints": [
+        "用 prev/cur/next 三个指针；不得新建节点；说明返回的新头是谁。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "14-07"
+    },
+    {
+      "id": "CG-M14-08",
+      "legacy_ids": [
+        "MD-14-08"
+      ],
+      "chapter": "M14",
+      "chapter_name": "动态内存与链表",
+      "title": "删除所有指定值",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "malloc/calloc/realloc/free",
+        "分配失败检查",
+        "越界与释放后使用",
+        "动态数组扩容",
+        "单链表增删改查",
+        "链表反转与合并"
+      ],
+      "prerequisites": [],
+      "stem": "实现 void remove_value(struct Node **head, int v)，删除链表中所有值为 v 的节点（可能删头节点）。",
+      "input_spec": "1 2 1 3 1 与 1",
+      "output_spec": "2 3",
+      "constraints": [
+        "用二级指针或「哑节点」简化删头；每删一个节点只 free 一次；删空后输出 empty。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "14-08"
+    },
+    {
+      "id": "CG-M14-09",
+      "legacy_ids": [
+        "MD-14-09"
+      ],
+      "chapter": "M14",
+      "chapter_name": "动态内存与链表",
+      "title": "合并两个有序链表",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "malloc/calloc/realloc/free",
+        "分配失败检查",
+        "越界与释放后使用",
+        "动态数组扩容",
+        "单链表增删改查",
+        "链表反转与合并"
+      ],
+      "prerequisites": [],
+      "stem": "实现 struct Node *merge(struct Node *a, struct Node *b)，合并两个升序链表为一个升序链表（不新建节点，改指针）。",
+      "input_spec": "1 3 5 与 2 4 6",
+      "output_spec": "1 2 3 4 5 6",
+      "constraints": [
+        "用哑节点（dummy）简化边界；合并后原两条链表不再单独使用；最后统一释放。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "14-09"
+    },
+    {
+      "id": "CG-M14-10",
+      "legacy_ids": [
+        "MD-14-10"
+      ],
+      "chapter": "M14",
+      "chapter_name": "动态内存与链表",
+      "title": "动态二维数组两种写法",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "malloc/calloc/realloc/free",
+        "分配失败检查",
+        "越界与释放后使用",
+        "动态数组扩容",
+        "单链表增删改查",
+        "链表反转与合并"
+      ],
+      "prerequisites": [],
+      "stem": "用 malloc 创建 3×4 的二维数组，填 i*4+j 后打印，最后释放。分别实现「连续分配」与「逐行分配」。",
+      "input_spec": "无",
+      "output_spec": "三行，0 1 2 3 等",
+      "constraints": [
+        "两种写法的 free 方式不同，逐行分配要先释放每行再释放行指针数组；说明各自优缺点。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "14-10"
+    },
+    {
+      "id": "CG-M14-11",
+      "legacy_ids": [
+        "MD-14-11"
+      ],
+      "chapter": "M14",
+      "chapter_name": "动态内存与链表",
+      "title": "链表排序并释放",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "malloc/calloc/realloc/free",
+        "分配失败检查",
+        "越界与释放后使用",
+        "动态数组扩容",
+        "单链表增删改查",
+        "链表反转与合并"
+      ],
+      "prerequisites": [],
+      "stem": "读入 n 个整数建链表，用插入排序把链表按升序排好，输出后释放全部节点。",
+      "input_spec": "5 换行 4 2 5 1 3",
+      "output_spec": "1 2 3 4 5",
+      "constraints": [
+        "排序只能改指针，不许把值读进数组排完再写回；用 ASan 跑一次，确认无泄漏。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "14-11"
+    },
+    {
+      "id": "CG-M15-01",
+      "legacy_ids": [
+        "MD-15-01"
+      ],
+      "chapter": "M15",
+      "chapter_name": "文件操作",
+      "title": "写入再读出",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "fopen 模式与失败检查",
+        "文本读写",
+        "fgets/fprintf",
+        "二进制读写",
+        "fseek/ftell",
+        "feof 正确用法"
+      ],
+      "prerequisites": [],
+      "stem": "把 hello\\nworld\\n 写入 out.txt，关闭后以只读方式重新打开，逐字符读出打印到屏幕。",
+      "input_spec": "无",
+      "output_spec": "hello 与 world 两行",
+      "constraints": [
+        "两个 fopen 都要判 NULL；写完必须 fclose 再读；说明不关闭可能读到什么。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "15-01"
+    },
+    {
+      "id": "CG-M15-02",
+      "legacy_ids": [
+        "MD-15-02"
+      ],
+      "chapter": "M15",
+      "chapter_name": "文件操作",
+      "title": "统计行数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "fopen 模式与失败检查",
+        "文本读写",
+        "fgets/fprintf",
+        "二进制读写",
+        "fseek/ftell",
+        "feof 正确用法"
+      ],
+      "prerequisites": [],
+      "stem": "统计 out.txt 的行数并输出，要求兼容「最后一行没有换行符」的情况。",
+      "input_spec": "无（文件内容 hello\\nworld，末尾无换行）",
+      "output_spec": "lines=2",
+      "constraints": [
+        "用 fgets 逐行读计数；说明为什么不能只数 '\\n' 的个数。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "15-02"
+    },
+    {
+      "id": "CG-M15-03",
+      "legacy_ids": [
+        "MD-15-03"
+      ],
+      "chapter": "M15",
+      "chapter_name": "文件操作",
+      "title": "带行号输出",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "fopen 模式与失败检查",
+        "文本读写",
+        "fgets/fprintf",
+        "二进制读写",
+        "fseek/ftell",
+        "feof 正确用法"
+      ],
+      "prerequisites": [],
+      "stem": "逐行读 out.txt，每行前加行号输出到屏幕（1: hello），超长行截断但不崩。",
+      "input_spec": "无",
+      "output_spec": "带行号的两行",
+      "constraints": [
+        "缓冲区固定 128 字节；用 fgets 判断是否读满一行；说明超长行会被拆成多次读入。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "15-03"
+    },
+    {
+      "id": "CG-M15-04",
+      "legacy_ids": [
+        "MD-15-04"
+      ],
+      "chapter": "M15",
+      "chapter_name": "文件操作",
+      "title": "追加日志",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "fopen 模式与失败检查",
+        "文本读写",
+        "fgets/fprintf",
+        "二进制读写",
+        "fseek/ftell",
+        "feof 正确用法"
+      ],
+      "prerequisites": [],
+      "stem": "每次运行在 log.txt 末尾追加一行 [运行] 第 N 次（N 为当前行数 + 1）。连续运行三次。",
+      "input_spec": "无",
+      "output_spec": "文件内三行，N 依次为 1、2、3",
+      "constraints": [
+        "用 \"a\" 模式；先读一遍数行数再追加，或先以 \"r\" 打开计数；说明 \"w\" 模式会怎样。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "15-04"
+    },
+    {
+      "id": "CG-M15-05",
+      "legacy_ids": [
+        "MD-15-05"
+      ],
+      "chapter": "M15",
+      "chapter_name": "文件操作",
+      "title": "文件打不开的处理",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "fopen 模式与失败检查",
+        "文本读写",
+        "fgets/fprintf",
+        "二进制读写",
+        "fseek/ftell",
+        "feof 正确用法"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个文件名，打开并输出第一行；文件不存在时打印 cannot open 文件名 并返回非 0。",
+      "input_spec": "nope.txt",
+      "output_spec": "cannot open nope.txt，退出码 1",
+      "constraints": [
+        "用 perror 或 strerror(errno)；不得在 fopen 失败后继续 fgets。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "15-05"
+    },
+    {
+      "id": "CG-M15-06",
+      "legacy_ids": [
+        "MD-15-06"
+      ],
+      "chapter": "M15",
+      "chapter_name": "文件操作",
+      "title": "二进制读写结构体",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "fopen 模式与失败检查",
+        "文本读写",
+        "fgets/fprintf",
+        "二进制读写",
+        "fseek/ftell",
+        "feof 正确用法"
+      ],
+      "prerequisites": [],
+      "stem": "把 3 个学生结构体（id、name、score）以二进制写入 stu.dat，再读回来逐条打印。",
+      "input_spec": "无（写死三个学生）",
+      "output_spec": "三条记录",
+      "constraints": [
+        "用 \"wb\"/\"rb\" 与 fwrite/fread；检查读写条数；说明二进制文件为什么不能直接换平台或换编译器使用。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "15-06"
+    },
+    {
+      "id": "CG-M15-07",
+      "legacy_ids": [
+        "MD-15-07"
+      ],
+      "chapter": "M15",
+      "chapter_name": "文件操作",
+      "title": "按块复制文件",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "fopen 模式与失败检查",
+        "文本读写",
+        "fgets/fprintf",
+        "二进制读写",
+        "fseek/ftell",
+        "feof 正确用法"
+      ],
+      "prerequisites": [],
+      "stem": "把 out.txt 复制为 out2.txt，用 fread/fwrite 按块复制，并报告复制的字节数。",
+      "input_spec": "无",
+      "output_spec": "copied=N bytes",
+      "constraints": [
+        "块大小 512 字节；循环直到 fread 返回 0；两个文件都要关闭并检查错误。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "15-07"
+    },
+    {
+      "id": "CG-M15-08",
+      "legacy_ids": [
+        "MD-15-08"
+      ],
+      "chapter": "M15",
+      "chapter_name": "文件操作",
+      "title": "fseek 与 ftell 求大小",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "fopen 模式与失败检查",
+        "文本读写",
+        "fgets/fprintf",
+        "二进制读写",
+        "fseek/ftell",
+        "feof 正确用法"
+      ],
+      "prerequisites": [],
+      "stem": "用 fseek(fp, 0, SEEK_END) 与 ftell 求 out.txt 的字节数，再把读写位置移回开头读第一行。",
+      "input_spec": "无",
+      "output_spec": "字节数与第一行",
+      "constraints": [
+        "用 long 接 ftell 返回值；说明文本模式下 ftell 的值为什么不一定是字符数。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "15-08"
+    },
+    {
+      "id": "CG-M15-09",
+      "legacy_ids": [
+        "MD-15-09"
+      ],
+      "chapter": "M15",
+      "chapter_name": "文件操作",
+      "title": "读整数文件并跳过坏行",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "fopen 模式与失败检查",
+        "文本读写",
+        "fgets/fprintf",
+        "二进制读写",
+        "fseek/ftell",
+        "feof 正确用法"
+      ],
+      "prerequisites": [],
+      "stem": "读取 nums.txt（每行一个整数），输出总和、个数与平均值；跳过无法解析的行并报告跳过了几行。",
+      "input_spec": "文件内容 10\\nabc\\n20\\n\\n30\\n",
+      "output_spec": "sum=60 count=3 avg=20.00 skipped=2",
+      "constraints": [
+        "用 fgets + strtol 判断整行是否合法；不得用 scanf 直接读导致卡住。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "15-09"
+    },
+    {
+      "id": "CG-M15-10",
+      "legacy_ids": [
+        "MD-15-10"
+      ],
+      "chapter": "M15",
+      "chapter_name": "文件操作",
+      "title": "feof 误用",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "fopen 模式与失败检查",
+        "文本读写",
+        "fgets/fprintf",
+        "二进制读写",
+        "fseek/ftell",
+        "feof 正确用法"
+      ],
+      "prerequisites": [],
+      "stem": "下面的循环会多输出一行（最后一行重复）。请说明原因并改成正确写法。",
+      "input_spec": "无（文件两行）",
+      "output_spec": "修正后只输出两行",
+      "constraints": [
+        "改成判断 fgets 返回值；说明 feof 只在「读失败之后」才为真。"
+      ],
+      "examples": [],
+      "code_block": "while (!feof(fp)) {\n    fgets(buf, sizeof buf, fp);\n    printf(\"%s\", buf);\n}",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "15-10"
+    },
+    {
+      "id": "CG-M15-11",
+      "legacy_ids": [
+        "MD-15-11"
+      ],
+      "chapter": "M15",
+      "chapter_name": "文件操作",
+      "title": "学生记录文件查询",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "fopen 模式与失败检查",
+        "文本读写",
+        "fgets/fprintf",
+        "二进制读写",
+        "fseek/ftell",
+        "feof 正确用法"
+      ],
+      "prerequisites": [],
+      "stem": "把学生记录（每行 学号 姓名 分数）写入 students.txt，再读回并按学号查询，找到输出姓名与分数，找不到输出 not found。",
+      "input_spec": "查询学号 1002",
+      "output_spec": "Tom 92.5",
+      "constraints": [
+        "写与读分成两个函数；逐行解析用 sscanf 并检查返回 3；文件不存在时给出提示。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "15-11"
+    },
+    {
+      "id": "CG-M16-01",
+      "legacy_ids": [
+        "MD-16-01"
+      ],
+      "chapter": "M16",
+      "chapter_name": "预处理指令与宏",
+      "title": "#define 与 const",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "#define 常量与带参宏",
+        "括号陷阱",
+        "头文件卫士",
+        "多文件编译",
+        "extern",
+        "条件编译"
+      ],
+      "prerequisites": [],
+      "stem": "用 #define PI 3.14159 与 const double PI2 = 3.14159; 各定义圆周率，输出两者值与 sizeof。",
+      "input_spec": "无",
+      "output_spec": "两行",
+      "constraints": [
+        "说明宏没有类型、不占存储、不做类型检查；const 有类型、受作用域限制。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "16-01"
+    },
+    {
+      "id": "CG-M16-02",
+      "legacy_ids": [
+        "MD-16-02"
+      ],
+      "chapter": "M16",
+      "chapter_name": "预处理指令与宏",
+      "title": "带参宏的括号陷阱",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "#define 常量与带参宏",
+        "括号陷阱",
+        "头文件卫士",
+        "多文件编译",
+        "extern",
+        "条件编译"
+      ],
+      "prerequisites": [],
+      "stem": "写 #define SQUARE(x) x * x，对 SQUARE(3 + 1) 输出结果；再改成正确版本。",
+      "input_spec": "无",
+      "output_spec": "错误版 7，正确版 16",
+      "constraints": [
+        "给出 ((x) * (x)) 的修法；说明带副作用的参数（如 SQUARE(i++)）为什么即使加括号也危险。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "16-02"
+    },
+    {
+      "id": "CG-M16-03",
+      "legacy_ids": [
+        "MD-16-03"
+      ],
+      "chapter": "M16",
+      "chapter_name": "预处理指令与宏",
+      "title": "头文件卫士与多文件编译",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "#define 常量与带参宏",
+        "括号陷阱",
+        "头文件卫士",
+        "多文件编译",
+        "extern",
+        "条件编译"
+      ],
+      "prerequisites": [],
+      "stem": "写 util.h（声明 int add(int, int);，带头文件卫士）、util.c、main.c，用一条 gcc 命令编译。",
+      "input_spec": "无",
+      "output_spec": "8",
+      "constraints": [
+        "卫士用 #ifndef/#define/#endif；再故意去掉卫士并在 main.c 里包含两次，观察报错。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "16-03"
+    },
+    {
+      "id": "CG-M16-04",
+      "legacy_ids": [
+        "MD-16-04"
+      ],
+      "chapter": "M16",
+      "chapter_name": "预处理指令与宏",
+      "title": "extern 跨文件共享变量",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "#define 常量与带参宏",
+        "括号陷阱",
+        "头文件卫士",
+        "多文件编译",
+        "extern",
+        "条件编译"
+      ],
+      "prerequisites": [],
+      "stem": "在 util.c 定义 int g_count = 0; 并在函数里累加，main.c 用 extern 声明后读取。",
+      "input_spec": "无",
+      "output_spec": "累加后的值",
+      "constraints": [
+        "区分「声明」与「定义」；说明在头文件里写 int g_count; 会被多个 .c 包含时发生什么。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "16-04"
+    },
+    {
+      "id": "CG-M16-05",
+      "legacy_ids": [
+        "MD-16-05"
+      ],
+      "chapter": "M16",
+      "chapter_name": "预处理指令与宏",
+      "title": "#ifdef DEBUG 控制日志",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "#define 常量与带参宏",
+        "括号陷阱",
+        "头文件卫士",
+        "多文件编译",
+        "extern",
+        "条件编译"
+      ],
+      "prerequisites": [],
+      "stem": "用 #ifdef DEBUG 控制是否打印调试信息。同一份源码，加 -DDEBUG 与不加，运行输出不同。",
+      "input_spec": "无",
+      "output_spec": "加宏时多一行 debug: ...",
+      "constraints": [
+        "给出编译命令；说明 #ifdef 与 #if defined(...) 的等价写法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "16-05"
+    },
+    {
+      "id": "CG-M16-06",
+      "legacy_ids": [
+        "MD-16-06"
+      ],
+      "chapter": "M16",
+      "chapter_name": "预处理指令与宏",
+      "title": "static 的文件私有函数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "#define 常量与带参宏",
+        "括号陷阱",
+        "头文件卫士",
+        "多文件编译",
+        "extern",
+        "条件编译"
+      ],
+      "prerequisites": [],
+      "stem": "用 static 定义文件内私有函数 next_id()，main 中调用三次输出 1、2、3。",
+      "input_spec": "无",
+      "output_spec": "1 2 3",
+      "constraints": [
+        "再在另一个 .c 里定义同名函数，验证不冲突；说明 static 在函数与全局变量上的链接含义。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "16-06"
+    },
+    {
+      "id": "CG-M16-07",
+      "legacy_ids": [
+        "MD-16-07"
+      ],
+      "chapter": "M16",
+      "chapter_name": "预处理指令与宏",
+      "title": "# 与 ## 运算符",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "#define 常量与带参宏",
+        "括号陷阱",
+        "头文件卫士",
+        "多文件编译",
+        "extern",
+        "条件编译"
+      ],
+      "prerequisites": [],
+      "stem": "用 # 与 ## 实现 STR(x)（转字符串）与 CAT(a, b)（拼接标识符），输出 STR(hello) 的结果与 CAT(var, 1) 变量的值。",
+      "input_spec": "无",
+      "output_spec": "hello 与变量的值",
+      "constraints": [
+        "说明这两步发生在预处理阶段；CAT 常用于生成批量变量名或函数名。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "16-07"
+    },
+    {
+      "id": "CG-M16-08",
+      "legacy_ids": [
+        "MD-16-08"
+      ],
+      "chapter": "M16",
+      "chapter_name": "预处理指令与宏",
+      "title": "条件编译适配平台",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "#define 常量与带参宏",
+        "括号陷阱",
+        "头文件卫士",
+        "多文件编译",
+        "extern",
+        "条件编译"
+      ],
+      "prerequisites": [],
+      "stem": "用 #if defined(_WIN32) / #elif defined(__linux__) / #else 输出当前平台名，并给出一个跨平台的换行或路径分隔符宏。",
+      "input_spec": "无",
+      "output_spec": "platform=windows（按实机）",
+      "constraints": [
+        "说明为什么不能用运行期 if 代替；给出 #error 处理未知平台的写法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "16-08"
+    },
+    {
+      "id": "CG-M16-09",
+      "legacy_ids": [
+        "MD-16-09"
+      ],
+      "chapter": "M16",
+      "chapter_name": "预处理指令与宏",
+      "title": "宏与 inline 函数",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "#define 常量与带参宏",
+        "括号陷阱",
+        "头文件卫士",
+        "多文件编译",
+        "extern",
+        "条件编译"
+      ],
+      "prerequisites": [],
+      "stem": "用宏与 static inline 分别实现 min，对 -1 与 0u 两种参数调用，输出结果并解释差异。",
+      "input_spec": "无",
+      "output_spec": "两组结果",
+      "constraints": [
+        "说明宏在混合有符号/无符号比较时的隐式转换陷阱；inline 版本为什么能靠类型检查避开。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "16-09"
+    },
+    {
+      "id": "CG-M16-10",
+      "legacy_ids": [
+        "MD-16-10"
+      ],
+      "chapter": "M16",
+      "chapter_name": "预处理指令与宏",
+      "title": "引号与尖括号包含",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "#define 常量与带参宏",
+        "括号陷阱",
+        "头文件卫士",
+        "多文件编译",
+        "extern",
+        "条件编译"
+      ],
+      "prerequisites": [],
+      "stem": "分别用 #include \"local.h\" 与 #include <stdio.h>，说明搜索路径差异；再写 #include \"sub/local.h\" 的目录结构。",
+      "input_spec": "无",
+      "output_spec": "能编译运行",
+      "constraints": [
+        "给出 -I 指定头文件目录的编译命令；说明双引号找不到时是否会回退到系统路径。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "16-10"
+    },
+    {
+      "id": "CG-M16-11",
+      "legacy_ids": [
+        "MD-16-11"
+      ],
+      "chapter": "M16",
+      "chapter_name": "预处理指令与宏",
+      "title": "预定义宏做日志",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "concept",
+        "implementation"
+      ],
+      "knowledge": [
+        "#define 常量与带参宏",
+        "括号陷阱",
+        "头文件卫士",
+        "多文件编译",
+        "extern",
+        "条件编译"
+      ],
+      "prerequisites": [],
+      "stem": "用 __FILE__、__LINE__、__func__ 写一个 LOG(fmt, ...) 宏，输出 文件:行:函数: 消息。",
+      "input_spec": "无",
+      "output_spec": "至少三行日志，行号与实际一致",
+      "constraints": [
+        "用 fprintf(stderr, ...)；说明 __LINE__ 展开的是宏调用处还是宏定义处。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "16-11"
+    },
+    {
+      "id": "CG-M17-01",
+      "legacy_ids": [
+        "MD-17-01"
+      ],
+      "chapter": "M17",
+      "chapter_name": "算法：排序、查找与复杂度",
+      "title": "冒泡排序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation"
+      ],
+      "knowledge": [
+        "冒泡/选择/插入/快速/归并排序",
+        "二分查找与边界",
+        "筛法",
+        "Kadane",
+        "复杂度分析与实测",
+        "稳定性。"
+      ],
+      "prerequisites": [],
+      "stem": "实现 void bubble(int a[], int n)，对 {5, 2, 9, 1, 5, 6} 排序后输出，并在注释里写时间复杂度。",
+      "input_spec": "无",
+      "output_spec": "1 2 5 5 6 9",
+      "constraints": [
+        "加「本轮无交换则提前结束」的优化；说明最好与最坏情况各是多少。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "17-01"
+    },
+    {
+      "id": "CG-M17-02",
+      "legacy_ids": [
+        "MD-17-02"
+      ],
+      "chapter": "M17",
+      "chapter_name": "算法：排序、查找与复杂度",
+      "title": "选择排序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation"
+      ],
+      "knowledge": [
+        "冒泡/选择/插入/快速/归并排序",
+        "二分查找与边界",
+        "筛法",
+        "Kadane",
+        "复杂度分析与实测",
+        "稳定性。"
+      ],
+      "prerequisites": [],
+      "stem": "实现 void selection(int a[], int n)，对同一组数据排序；统计交换次数并与冒泡对比。",
+      "input_spec": "无",
+      "output_spec": "排序结果与交换次数",
+      "constraints": [
+        "每轮只交换一次；说明选择排序为什么不稳定。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "17-02"
+    },
+    {
+      "id": "CG-M17-03",
+      "legacy_ids": [
+        "MD-17-03"
+      ],
+      "chapter": "M17",
+      "chapter_name": "算法：排序、查找与复杂度",
+      "title": "插入排序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation"
+      ],
+      "knowledge": [
+        "冒泡/选择/插入/快速/归并排序",
+        "二分查找与边界",
+        "筛法",
+        "Kadane",
+        "复杂度分析与实测",
+        "稳定性。"
+      ],
+      "prerequisites": [],
+      "stem": "实现 void insertion(int a[], int n)，并说明为什么它对「基本有序」的数据接近 O(n)。",
+      "input_spec": "5 换行 1 2 4 3 5",
+      "output_spec": "1 2 3 4 5",
+      "constraints": [
+        "用「挪位」而不是反复交换；统计比较次数。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "17-03"
+    },
+    {
+      "id": "CG-M17-04",
+      "legacy_ids": [
+        "MD-17-04"
+      ],
+      "chapter": "M17",
+      "chapter_name": "算法：排序、查找与复杂度",
+      "title": "二分查找",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation"
+      ],
+      "knowledge": [
+        "冒泡/选择/插入/快速/归并排序",
+        "二分查找与边界",
+        "筛法",
+        "Kadane",
+        "复杂度分析与实测",
+        "稳定性。"
+      ],
+      "prerequisites": [],
+      "stem": "实现 int bsearch_int(const int a[], int n, int key)，返回下标或 -1；对 {1, 3, 5, 7, 9} 查 7 与 4。",
+      "input_spec": "无",
+      "output_spec": "3 与 -1",
+      "constraints": [
+        "必须写循环版；说明数组必须先有序；mid 用 lo + (hi - lo) / 2。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "17-04"
+    },
+    {
+      "id": "CG-M17-05",
+      "legacy_ids": [
+        "MD-17-05"
+      ],
+      "chapter": "M17",
+      "chapter_name": "算法：排序、查找与复杂度",
+      "title": "埃拉托斯特尼筛法",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation"
+      ],
+      "knowledge": [
+        "冒泡/选择/插入/快速/归并排序",
+        "二分查找与边界",
+        "筛法",
+        "Kadane",
+        "复杂度分析与实测",
+        "稳定性。"
+      ],
+      "prerequisites": [],
+      "stem": "用筛法输出 2–100 的所有质数，并说明复杂度。",
+      "input_spec": "无",
+      "output_spec": "25 个质数",
+      "constraints": [
+        "用 char is_composite[101] 标记；从 i*i 开始划；给出时间复杂度 O(n log log n) 的理由。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "17-05"
+    },
+    {
+      "id": "CG-M17-06",
+      "legacy_ids": [
+        "MD-17-06"
+      ],
+      "chapter": "M17",
+      "chapter_name": "算法：排序、查找与复杂度",
+      "title": "快速排序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation"
+      ],
+      "knowledge": [
+        "冒泡/选择/插入/快速/归并排序",
+        "二分查找与边界",
+        "筛法",
+        "Kadane",
+        "复杂度分析与实测",
+        "稳定性。"
+      ],
+      "prerequisites": [],
+      "stem": "实现 void quick(int a[], int lo, int hi)（Lomuto 分区），对 10 个整数排序；说明最坏情况。",
+      "input_spec": "10 个整数",
+      "output_spec": "升序结果",
+      "constraints": [
+        "递归写左右两段；说明已有序数组会退化到 O(n²)，以及随机选主元/三数取中的缓解办法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "17-06"
+    },
+    {
+      "id": "CG-M17-07",
+      "legacy_ids": [
+        "MD-17-07"
+      ],
+      "chapter": "M17",
+      "chapter_name": "算法：排序、查找与复杂度",
+      "title": "归并排序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation"
+      ],
+      "knowledge": [
+        "冒泡/选择/插入/快速/归并排序",
+        "二分查找与边界",
+        "筛法",
+        "Kadane",
+        "复杂度分析与实测",
+        "稳定性。"
+      ],
+      "prerequisites": [],
+      "stem": "实现 void merge_sort(int a[], int n)（需要临时数组），说明它为什么稳定、空间复杂度是多少。",
+      "input_spec": "8 个整数",
+      "output_spec": "升序结果",
+      "constraints": [
+        "合并时相等元素取左边；临时数组只申请一次；给出 O(n log n) 的推导。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "17-07"
+    },
+    {
+      "id": "CG-M17-08",
+      "legacy_ids": [
+        "MD-17-08"
+      ],
+      "chapter": "M17",
+      "chapter_name": "算法：排序、查找与复杂度",
+      "title": "最大子段和",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation"
+      ],
+      "knowledge": [
+        "冒泡/选择/插入/快速/归并排序",
+        "二分查找与边界",
+        "筛法",
+        "Kadane",
+        "复杂度分析与实测",
+        "稳定性。"
+      ],
+      "prerequisites": [],
+      "stem": "实现 int max_subarray(const int a[], int n)，用 Kadane 算法 O(n) 求解；对 {-2, 1, -3, 4, -1, 2, 1, -5, 4} 输出 6。",
+      "input_spec": "无",
+      "output_spec": "6",
+      "constraints": [
+        "处理全负数数组（返回最大单元素）；说明 cur = max(x, cur + x) 的含义。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "17-08"
+    },
+    {
+      "id": "CG-M17-09",
+      "legacy_ids": [
+        "MD-17-09"
+      ],
+      "chapter": "M17",
+      "chapter_name": "算法：排序、查找与复杂度",
+      "title": "lower_bound",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation"
+      ],
+      "knowledge": [
+        "冒泡/选择/插入/快速/归并排序",
+        "二分查找与边界",
+        "筛法",
+        "Kadane",
+        "复杂度分析与实测",
+        "稳定性。"
+      ],
+      "prerequisites": [],
+      "stem": "实现 int lower_bound(const int a[], int n, int x)：返回第一个 >= x 的元素下标（不存在返回 n）。",
+      "input_spec": "{1, 3, 3, 5, 7} 查 3 与 4",
+      "output_spec": "1 与 3",
+      "constraints": [
+        "用左闭右开区间 [lo, hi)；说明它与「找到任意一个 3」的区别。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "17-09"
+    },
+    {
+      "id": "CG-M17-10",
+      "legacy_ids": [
+        "MD-17-10"
+      ],
+      "chapter": "M17",
+      "chapter_name": "算法：排序、查找与复杂度",
+      "title": "复杂度实测",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation"
+      ],
+      "knowledge": [
+        "冒泡/选择/插入/快速/归并排序",
+        "二分查找与边界",
+        "筛法",
+        "Kadane",
+        "复杂度分析与实测",
+        "稳定性。"
+      ],
+      "prerequisites": [],
+      "stem": "对 n = 1000、5000、10000 分别用冒泡排序与 qsort 排序同一组随机数据，用 clock() 输出耗时，验证增长趋势。",
+      "input_spec": "无（程序内生成随机数）",
+      "output_spec": "两列耗时",
+      "constraints": [
+        "同一份数据复制两份再分别排序；用 srand 固定种子；说明 clock() 测的是 CPU 时间。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "17-10"
+    },
+    {
+      "id": "CG-M17-11",
+      "legacy_ids": [
+        "MD-17-11"
+      ],
+      "chapter": "M17",
+      "chapter_name": "算法：排序、查找与复杂度",
+      "title": "计数排序与去重",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation"
+      ],
+      "knowledge": [
+        "冒泡/选择/插入/快速/归并排序",
+        "二分查找与边界",
+        "筛法",
+        "Kadane",
+        "复杂度分析与实测",
+        "稳定性。"
+      ],
+      "prerequisites": [],
+      "stem": "读入 n（≤ 1000）个 0–100 的整数，用计数排序输出升序结果，并输出去重后的序列。",
+      "input_spec": "6 换行 3 1 3 0 100 1",
+      "output_spec": "0 1 1 3 3 100 与 0 1 3 100",
+      "constraints": [
+        "计数数组大小 101；说明计数排序的适用条件与空间换时间。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "17-11"
+    },
+    {
+      "id": "CG-M18-01",
+      "legacy_ids": [
+        "MD-18-01"
+      ],
+      "chapter": "M18",
+      "chapter_name": "调试、未定义行为与常见陷阱",
+      "title": "数组越界（off-by-one）",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "repair",
+        "robustness"
+      ],
+      "knowledge": [
+        "越界",
+        "未初始化",
+        "空指针与野指针",
+        "有符号溢出",
+        "浮点比较",
+        "scanf 返回值"
+      ],
+      "prerequisites": [],
+      "stem": "下面代码本意读 10 个数并输出，但循环多写一个元素。找出错误、修正，并用 ASan 验证修正前后。",
+      "input_spec": "1 2 3 4 5 6 7 8 9 10",
+      "output_spec": "1 2 3 4 5 6 7 8 9 10",
+      "constraints": [
+        "改成 i < 10；说明越界写可能覆盖什么、为什么有时「看起来正常」；给 ASan 报错原文。"
+      ],
+      "examples": [],
+      "code_block": "int a[10];\nfor (int i = 0; i <= 10; i++) scanf(\"%d\", &a[i]);",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "18-01"
+    },
+    {
+      "id": "CG-M18-02",
+      "legacy_ids": [
+        "MD-18-02"
+      ],
+      "chapter": "M18",
+      "chapter_name": "调试、未定义行为与常见陷阱",
+      "title": "未初始化变量",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "repair",
+        "robustness"
+      ],
+      "knowledge": [
+        "越界",
+        "未初始化",
+        "空指针与野指针",
+        "有符号溢出",
+        "浮点比较",
+        "scanf 返回值"
+      ],
+      "prerequisites": [],
+      "stem": "下面代码在某些编译器下输出随机值。说明原因并改成确定行为。",
+      "input_spec": "无",
+      "output_spec": "15",
+      "constraints": [
+        "给 sum 初始化为 0；说明自动变量不初始化时其值不确定（不是 0）；用 -Wall -Wextra 看警告。"
+      ],
+      "examples": [],
+      "code_block": "int sum;\nfor (int i = 1; i <= 5; i++) sum += i;\nprintf(\"%d\\n\", sum);",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "18-02"
+    },
+    {
+      "id": "CG-M18-03",
+      "legacy_ids": [
+        "MD-18-03"
+      ],
+      "chapter": "M18",
+      "chapter_name": "调试、未定义行为与常见陷阱",
+      "title": "空指针与野指针",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "repair",
+        "robustness"
+      ],
+      "knowledge": [
+        "越界",
+        "未初始化",
+        "空指针与野指针",
+        "有符号溢出",
+        "浮点比较",
+        "scanf 返回值"
+      ],
+      "prerequisites": [],
+      "stem": "写两个函数：一个对 NULL 解引用，一个使用已 free 的指针。分别用 assert/判断修复，并用 ASan 复现原始崩溃信息。",
+      "input_spec": "无",
+      "output_spec": "修复后两段都正常结束",
+      "constraints": [
+        "解引用前判空；free 后立即置 NULL；说明野指针（未初始化）与悬空指针的区别。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "18-03"
+    },
+    {
+      "id": "CG-M18-04",
+      "legacy_ids": [
+        "MD-18-04"
+      ],
+      "chapter": "M18",
+      "chapter_name": "调试、未定义行为与常见陷阱",
+      "title": "整数溢出",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "repair",
+        "robustness"
+      ],
+      "knowledge": [
+        "越界",
+        "未初始化",
+        "空指针与野指针",
+        "有符号溢出",
+        "浮点比较",
+        "scanf 返回值"
+      ],
+      "prerequisites": [],
+      "stem": "输出 INT_MAX + 1 与 2147483647 * 2 的结果，解释为什么是未定义行为；再用 unsigned 与 long long 各写一版对照。",
+      "input_spec": "无",
+      "output_spec": "三组结果",
+      "constraints": [
+        "说明有符号溢出 UB、无符号按模回绕；用 -ftrapv 或 UBSan 观察；给出「运算前判断」的写法。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "18-04"
+    },
+    {
+      "id": "CG-M18-05",
+      "legacy_ids": [
+        "MD-18-05"
+      ],
+      "chapter": "M18",
+      "chapter_name": "调试、未定义行为与常见陷阱",
+      "title": "浮点数不能用 == 比较",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "repair",
+        "robustness"
+      ],
+      "knowledge": [
+        "越界",
+        "未初始化",
+        "空指针与野指针",
+        "有符号溢出",
+        "浮点比较",
+        "scanf 返回值"
+      ],
+      "prerequisites": [],
+      "stem": "读入两个 double（0.1 + 0.2 与 0.3），用 == 比较输出 equal/not equal，再用误差比较修正。",
+      "input_spec": "无（程序内算 0.1 + 0.2）",
+      "output_spec": "not equal 与修正后的 equal（误差 1e-9）",
+      "constraints": [
+        "用 fabs(a - b) < 1e-9；说明为什么二进制浮点无法精确表示 0.1；给出比较整数化（放大 1e6 取整）的替代。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "18-05"
+    },
+    {
+      "id": "CG-M18-06",
+      "legacy_ids": [
+        "MD-18-06"
+      ],
+      "chapter": "M18",
+      "chapter_name": "调试、未定义行为与常见陷阱",
+      "title": "scanf 的返回值与死循环",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "repair",
+        "robustness"
+      ],
+      "knowledge": [
+        "越界",
+        "未初始化",
+        "空指针与野指针",
+        "有符号溢出",
+        "浮点比较",
+        "scanf 返回值"
+      ],
+      "prerequisites": [],
+      "stem": "下面代码输入字母时会无限循环。说明原因并修复。",
+      "input_spec": "abc 然后 5",
+      "output_spec": "提示一次后读到 5 并结束",
+      "constraints": [
+        "失败后清空输入缓冲（scanf(\"%*s\") 或读字符丢弃）；说明 scanf 返回成功赋值个数，EOF 时返回 -1。"
+      ],
+      "examples": [],
+      "code_block": "int x;\nwhile (scanf(\"%d\", &x) != 1) {\n    printf(\"retry\\n\");\n}",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "18-06"
+    },
+    {
+      "id": "CG-M18-07",
+      "legacy_ids": [
+        "MD-18-07"
+      ],
+      "chapter": "M18",
+      "chapter_name": "调试、未定义行为与常见陷阱",
+      "title": "作用域遮蔽",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "repair",
+        "robustness"
+      ],
+      "knowledge": [
+        "越界",
+        "未初始化",
+        "空指针与野指针",
+        "有符号溢出",
+        "浮点比较",
+        "scanf 返回值"
+      ],
+      "prerequisites": [],
+      "stem": "下面代码内层 x 遮蔽外层，main 最后输出的不是 20。请说明输出并改成预期行为。",
+      "input_spec": "无",
+      "output_spec": "30 与 20，并说明全局 x 始终没被用到",
+      "constraints": [
+        "改成三个不同变量名；说明块作用域从声明处开始、到 } 结束。"
+      ],
+      "examples": [],
+      "code_block": "int x = 10;\nint main(void) {\n    int x = 20;\n    { int x = 30; printf(\"%d\\n\", x); }\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "18-07"
+    },
+    {
+      "id": "CG-M18-08",
+      "legacy_ids": [
+        "MD-18-08"
+      ],
+      "chapter": "M18",
+      "chapter_name": "调试、未定义行为与常见陷阱",
+      "title": "用断言与调试打印定位",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "repair",
+        "robustness"
+      ],
+      "knowledge": [
+        "越界",
+        "未初始化",
+        "空指针与野指针",
+        "有符号溢出",
+        "浮点比较",
+        "scanf 返回值"
+      ],
+      "prerequisites": [],
+      "stem": "写一个求数组平均值的函数，要求：n <= 0 时用 assert 拦下，调试模式下打印数组内容与前缀和，NDEBUG 时断言不生效。",
+      "input_spec": "5 换行 1 2 3 4 5",
+      "output_spec": "avg=3.00",
+      "constraints": [
+        "用 assert(n > 0)；用 #ifndef NDEBUG 包住调试打印；分别用带/不带 -DNDEBUG 编译运行。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "18-08"
+    },
+    {
+      "id": "CG-M18-09",
+      "legacy_ids": [
+        "MD-18-09"
+      ],
+      "chapter": "M18",
+      "chapter_name": "调试、未定义行为与常见陷阱",
+      "title": "短路求值与副作用",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "repair",
+        "robustness"
+      ],
+      "knowledge": [
+        "越界",
+        "未初始化",
+        "空指针与野指针",
+        "有符号溢出",
+        "浮点比较",
+        "scanf 返回值"
+      ],
+      "prerequisites": [],
+      "stem": "下面这段代码很多人以为打印 1，实际打印 2。请先手推 i 的每一步变化，解释这些变化从哪来，再改写成不依赖自增副作用的版本。",
+      "input_spec": "无",
+      "output_spec": "2",
+      "constraints": [
+        "说清 i++ 返回旧值、|| 左侧为 0（假）时才会求值右侧；改写成先自增再判断，或直接写 i = 2; 之类不含副作用的清晰代码。"
+      ],
+      "examples": [],
+      "code_block": "int i = 0;\nif (i++ || i++) printf(\"%d\\n\", i);",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "18-09"
+    },
+    {
+      "id": "CG-M18-10",
+      "legacy_ids": [
+        "MD-18-10"
+      ],
+      "chapter": "M18",
+      "chapter_name": "调试、未定义行为与常见陷阱",
+      "title": "printf 格式与参数不匹配",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "repair",
+        "robustness"
+      ],
+      "knowledge": [
+        "越界",
+        "未初始化",
+        "空指针与野指针",
+        "有符号溢出",
+        "浮点比较",
+        "scanf 返回值"
+      ],
+      "prerequisites": [],
+      "stem": "下面代码在 64 位下输出错误。说明原因并修正，再用编译器警告验证。",
+      "input_spec": "无",
+      "output_spec": "正确值 1234567890123",
+      "constraints": [
+        "用 %lld；说明 %d 只读 4 字节导致后续参数错位；开启 -Wall -Wformat 观察警告。"
+      ],
+      "examples": [],
+      "code_block": "long long v = 1234567890123LL;\nprintf(\"%d\\n\", v);",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "18-10"
+    },
+    {
+      "id": "CG-M18-11",
+      "legacy_ids": [
+        "MD-18-11"
+      ],
+      "chapter": "M18",
+      "chapter_name": "调试、未定义行为与常见陷阱",
+      "title": "安全的整数加法",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "repair",
+        "robustness"
+      ],
+      "knowledge": [
+        "越界",
+        "未初始化",
+        "空指针与野指针",
+        "有符号溢出",
+        "浮点比较",
+        "scanf 返回值"
+      ],
+      "prerequisites": [],
+      "stem": "实现 int safe_add(int a, int b, int *out)：不溢出时写入结果返回 0，溢出返回 -1 且不改 *out。",
+      "input_spec": "2147483647 1",
+      "output_spec": "overflow",
+      "constraints": [
+        "不依赖 UB 的溢出检测（用 __builtin_add_overflow 或做边界判断）；再写一个 safe_mul。"
+      ],
+      "examples": [
+        {
+          "input": "2 3",
+          "output": "5"
+        }
+      ],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "18-11"
+    },
+    {
+      "id": "CG-M19-01",
+      "legacy_ids": [
+        "MD-19-01"
+      ],
+      "chapter": "M19",
+      "chapter_name": "综合项目：学生成绩管理系统",
+      "title": "定义数据结构与菜单骨架",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "把结构体",
+        "数组",
+        "函数",
+        "文件",
+        "菜单循环",
+        "输入校验组合成一个可运行的小系统"
+      ],
+      "prerequisites": [],
+      "stem": "定义上述结构体与全局数组，打印菜单并循环读入命令（1 添加 2 列表 3 查询 4 修改 5 删除 6 排序 7 统计 8 保存 9 加载 0 退出），未知命令提示 unknown command。",
+      "input_spec": "1 之后依次录入学生，0 退出",
+      "output_spec": "每次操作后有反馈，退出打印 bye",
+      "constraints": [
+        "菜单用 switch；scanf 返回值不为 1 时清空缓冲；数组满时提示 full。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "19-01"
+    },
+    {
+      "id": "CG-M19-02",
+      "legacy_ids": [
+        "MD-19-02"
+      ],
+      "chapter": "M19",
+      "chapter_name": "综合项目：学生成绩管理系统",
+      "title": "添加与列表",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "把结构体",
+        "数组",
+        "函数",
+        "文件",
+        "菜单循环",
+        "输入校验组合成一个可运行的小系统"
+      ],
+      "prerequisites": [],
+      "stem": "实现添加学生（校验学号不重复、分数 0–100）与列表输出（表头 + 每行 id name score）。",
+      "input_spec": "1 1001 Tom 92、1 1002 Jerry 78、2",
+      "output_spec": "两行学生记录",
+      "constraints": [
+        "学号重复输出 duplicate id；分数越界输出 bad score；姓名超长截断。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "19-02"
+    },
+    {
+      "id": "CG-M19-03",
+      "legacy_ids": [
+        "MD-19-03"
+      ],
+      "chapter": "M19",
+      "chapter_name": "综合项目：学生成绩管理系统",
+      "title": "按学号与姓名查询",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "把结构体",
+        "数组",
+        "函数",
+        "文件",
+        "菜单循环",
+        "输入校验组合成一个可运行的小系统"
+      ],
+      "prerequisites": [],
+      "stem": "实现按学号精确查询与按姓名子串查询（不区分大小写），各输出匹配记录数。",
+      "input_spec": "3 1002 与 3 Tom",
+      "output_spec": "匹配记录",
+      "constraints": [
+        "姓名子串查询用 strstr 或手写；未找到输出 not found；查询不修改数据。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "19-03"
+    },
+    {
+      "id": "CG-M19-04",
+      "legacy_ids": [
+        "MD-19-04"
+      ],
+      "chapter": "M19",
+      "chapter_name": "综合项目：学生成绩管理系统",
+      "title": "修改记录",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "把结构体",
+        "数组",
+        "函数",
+        "文件",
+        "菜单循环",
+        "输入校验组合成一个可运行的小系统"
+      ],
+      "prerequisites": [],
+      "stem": "按学号找到学生，允许修改姓名与分数，修改前打印旧记录。",
+      "input_spec": "4 1002 后输入新姓名与新分数",
+      "output_spec": "old: ... 与 new: ...",
+      "constraints": [
+        "学号不可改；分数校验；未找到输出 not found 且不改任何数据。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "19-04"
+    },
+    {
+      "id": "CG-M19-05",
+      "legacy_ids": [
+        "MD-19-05"
+      ],
+      "chapter": "M19",
+      "chapter_name": "综合项目：学生成绩管理系统",
+      "title": "删除记录",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "把结构体",
+        "数组",
+        "函数",
+        "文件",
+        "菜单循环",
+        "输入校验组合成一个可运行的小系统"
+      ],
+      "prerequisites": [],
+      "stem": "按学号删除，后面的元素前移一位，n 减一，并输出被删记录。",
+      "input_spec": "5 1001",
+      "output_spec": "deleted 1001 Tom 92，再列表只剩另一条",
+      "constraints": [
+        "数组删除用挪位而不是置 0；未找到输出 not found；删除后 n 正确。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "19-05"
+    },
+    {
+      "id": "CG-M19-06",
+      "legacy_ids": [
+        "MD-19-06"
+      ],
+      "chapter": "M19",
+      "chapter_name": "综合项目：学生成绩管理系统",
+      "title": "排序",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "把结构体",
+        "数组",
+        "函数",
+        "文件",
+        "菜单循环",
+        "输入校验组合成一个可运行的小系统"
+      ],
+      "prerequisites": [],
+      "stem": "实现按分数降序排序，分数相同时按学号升序；用整体结构体交换。",
+      "input_spec": "若干学生后执行 6",
+      "output_spec": "排序后的列表",
+      "constraints": [
+        "给出排序前后对比；说明为什么不能只交换姓名。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "19-06"
+    },
+    {
+      "id": "CG-M19-07",
+      "legacy_ids": [
+        "MD-19-07"
+      ],
+      "chapter": "M19",
+      "chapter_name": "综合项目：学生成绩管理系统",
+      "title": "统计报表",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "把结构体",
+        "数组",
+        "函数",
+        "文件",
+        "菜单循环",
+        "输入校验组合成一个可运行的小系统"
+      ],
+      "prerequisites": [],
+      "stem": "输出人数、平均分、最高分与最低分（含学生）、及格率（≥60）、以及 60 以下/60–79/80–89/90–100 四档人数。",
+      "input_spec": "若干学生后执行 7",
+      "output_spec": "完整报表",
+      "constraints": [
+        "空数组时输出 no students；平均分保留两位小数；给出与手算一致的样例。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "19-07"
+    },
+    {
+      "id": "CG-M19-08",
+      "legacy_ids": [
+        "MD-19-08"
+      ],
+      "chapter": "M19",
+      "chapter_name": "综合项目：学生成绩管理系统",
+      "title": "文本文件保存与加载",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "把结构体",
+        "数组",
+        "函数",
+        "文件",
+        "菜单循环",
+        "输入校验组合成一个可运行的小系统"
+      ],
+      "prerequisites": [],
+      "stem": "把全部记录保存到 students.txt（每行 id name score），启动时能从该文件加载；加载失败不崩。",
+      "input_spec": "先录入两条，8 保存，退出；再启动 9 加载，2 列表",
+      "output_spec": "两条记录原样恢复",
+      "constraints": [
+        "保存用 \"w\"、加载用 \"r\"；用 fscanf 或 fgets+sscanf 并检查返回 3；文件不存在输出 no file。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "19-08"
+    },
+    {
+      "id": "CG-M19-09",
+      "legacy_ids": [
+        "MD-19-09"
+      ],
+      "chapter": "M19",
+      "chapter_name": "综合项目：学生成绩管理系统",
+      "title": "二进制文件保存与加载",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "把结构体",
+        "数组",
+        "函数",
+        "文件",
+        "菜单循环",
+        "输入校验组合成一个可运行的小系统"
+      ],
+      "prerequisites": [],
+      "stem": "把整个数组与 n 以二进制写入 students.dat，再读回；对比文本方案的优缺点。",
+      "input_spec": "录入后 8 保存，重启后 9 加载",
+      "output_spec": "两条记录恢复且 n 正确",
+      "constraints": [
+        "用 fwrite(&n, sizeof n, 1, fp) 与 fwrite(stu, sizeof(struct Student), n, fp)；读回时校验 n 不超过 MAX_STU；说明结构体含填充字节的移植风险。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "19-09"
+    },
+    {
+      "id": "CG-M19-10",
+      "legacy_ids": [
+        "MD-19-10"
+      ],
+      "chapter": "M19",
+      "chapter_name": "综合项目：学生成绩管理系统",
+      "title": "输入校验与菜单循环的健壮性",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "把结构体",
+        "数组",
+        "函数",
+        "文件",
+        "菜单循环",
+        "输入校验组合成一个可运行的小系统"
+      ],
+      "prerequisites": [],
+      "stem": "让整个系统在任何输入下都不崩：非数字菜单、学号 0、分数 101、超长姓名、EOF 退出。",
+      "input_spec": "依次输入 abc、1、1001、Tom、101、0",
+      "output_spec": "每次非法输入都有提示，最后正常 bye",
+      "constraints": [
+        "所有读入都检查返回值；姓名用 %19s 限制宽度；EOF 时退出循环；用 ASan 跑一遍无越界。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "19-10"
+    },
+    {
+      "id": "CG-M19-11",
+      "legacy_ids": [
+        "MD-19-11"
+      ],
+      "chapter": "M19",
+      "chapter_name": "综合项目：学生成绩管理系统",
+      "title": "完整验收与错误处理清单",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "把结构体",
+        "数组",
+        "函数",
+        "文件",
+        "菜单循环",
+        "输入校验组合成一个可运行的小系统"
+      ],
+      "prerequisites": [],
+      "stem": "把 19-01～19-10 合并为单文件程序，按验收清单逐项自测并记录结果：增删改查、排序、统计、两种保存方式、非法输入、满容量、空列表。",
+      "input_spec": "一份覆盖全部功能的操作序列",
+      "output_spec": "每步输出正确、无崩溃、无泄漏",
+      "constraints": [
+        "提交前用 -Wall -Wextra -fsanitize=address,undefined 编译；验收表逐行写「通过/不通过/原因」；不通过项必须修完再交。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "19-11"
+    },
+    {
+      "id": "CG-M20-01",
+      "legacy_ids": [
+        "MD-20-01"
+      ],
+      "chapter": "M20",
+      "chapter_name": "综合复习编程题",
+      "title": "通讯录",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "跨章节综合——数据结构 + 算法 + 文件 + 字符串 + 位运算",
+        "每题都要求完整可运行",
+        "边界清楚",
+        "有样例自测。"
+      ],
+      "prerequisites": [],
+      "stem": "实现通讯录：联系人（姓名、电话、备注）的增删改查 + 文本文件持久化 + 按姓名排序输出。",
+      "input_spec": "一组菜单操作",
+      "output_spec": "每次操作的结果，重启后数据仍在",
+      "constraints": [
+        "用结构体数组；姓名唯一；文件每行 name phone memo；非法输入不崩。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "20-01"
+    },
+    {
+      "id": "CG-M20-02",
+      "legacy_ids": [
+        "MD-20-02"
+      ],
+      "chapter": "M20",
+      "chapter_name": "综合复习编程题",
+      "title": "矩阵运算库",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "跨章节综合——数据结构 + 算法 + 文件 + 字符串 + 位运算",
+        "每题都要求完整可运行",
+        "边界清楚",
+        "有样例自测。"
+      ],
+      "prerequisites": [],
+      "stem": "实现 n×n 矩阵（n ≤ 8）的加法、乘法、转置、求迹与行列式（用高斯消元），用函数指针数组分发命令。",
+      "input_spec": "2 阶两个矩阵，命令 add、mul、tr、det",
+      "output_spec": "对应结果矩阵或标量",
+      "constraints": [
+        "乘法的三重循环；消元时主元为 0 要换行；行列式输出保留两位小数。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "20-02"
+    },
+    {
+      "id": "CG-M20-03",
+      "legacy_ids": [
+        "MD-20-03"
+      ],
+      "chapter": "M20",
+      "chapter_name": "综合复习编程题",
+      "title": "成绩统计与排名",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "跨章节综合——数据结构 + 算法 + 文件 + 字符串 + 位运算",
+        "每题都要求完整可运行",
+        "边界清楚",
+        "有样例自测。"
+      ],
+      "prerequisites": [],
+      "stem": "从文件读入若干学生的多科成绩（id name c math en），计算总分与均分，按总分降序排名，输出名次、各科与总分，并写回 rank.txt。",
+      "input_spec": "文件 scores.txt",
+      "output_spec": "控制台排名表与 rank.txt",
+      "constraints": [
+        "总分相同按学号升序；缺考（分数 -1）不计入均分；输出居中对齐或至少列对齐。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "20-03"
+    },
+    {
+      "id": "CG-M20-04",
+      "legacy_ids": [
+        "MD-20-04"
+      ],
+      "chapter": "M20",
+      "chapter_name": "综合复习编程题",
+      "title": "文本词频统计",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "跨章节综合——数据结构 + 算法 + 文件 + 字符串 + 位运算",
+        "每题都要求完整可运行",
+        "边界清楚",
+        "有样例自测。"
+      ],
+      "prerequisites": [],
+      "stem": "读入一个文本文件，统计每个单词出现次数（只算字母，统一转小写），输出出现次数最多的前 10 个单词及其次数。",
+      "input_spec": "文件 text.txt",
+      "output_spec": "the 12 等十行",
+      "constraints": [
+        "用结构体数组存词与次数（或排序后统计）；按次数降序、次数相同按字典序；说明为什么不能简单用 26 个桶。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "20-04"
+    },
+    {
+      "id": "CG-M20-05",
+      "legacy_ids": [
+        "MD-20-05"
+      ],
+      "chapter": "M20",
+      "chapter_name": "综合复习编程题",
+      "title": "用链表实现栈与队列",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "跨章节综合——数据结构 + 算法 + 文件 + 字符串 + 位运算",
+        "每题都要求完整可运行",
+        "边界清楚",
+        "有样例自测。"
+      ],
+      "prerequisites": [],
+      "stem": "用单链表分别实现栈（push/pop/peek）与队列（enqueue/dequeue/front），完成「括号匹配」与「模拟银行排队」两个小应用。",
+      "input_spec": "([]{()}) 与一组到达/服务时间",
+      "output_spec": "balanced 与平均等待时间",
+      "constraints": [
+        "栈与队列复用节点结构但操作不同；所有节点都要释放；空结构上的操作要返回错误而不是崩溃。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "20-05"
+    },
+    {
+      "id": "CG-M20-06",
+      "legacy_ids": [
+        "MD-20-06"
+      ],
+      "chapter": "M20",
+      "chapter_name": "综合复习编程题",
+      "title": "二叉搜索树",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "跨章节综合——数据结构 + 算法 + 文件 + 字符串 + 位运算",
+        "每题都要求完整可运行",
+        "边界清楚",
+        "有样例自测。"
+      ],
+      "prerequisites": [],
+      "stem": "实现 BST 的插入、中序遍历、查找、求高度与释放，读入一组数建树后输出中序序列与高度。",
+      "input_spec": "5 3 8 1 4 7 9",
+      "output_spec": "1 3 4 5 7 8 9 与 height=3",
+      "constraints": [
+        "中序有序可验证 BST 正确；高度按「根为 1、空为 0」定义；释放用后序遍历。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "20-06"
+    },
+    {
+      "id": "CG-M20-07",
+      "legacy_ids": [
+        "MD-20-07"
+      ],
+      "chapter": "M20",
+      "chapter_name": "综合复习编程题",
+      "title": "位打包与解包",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "跨章节综合——数据结构 + 算法 + 文件 + 字符串 + 位运算",
+        "每题都要求完整可运行",
+        "边界清楚",
+        "有样例自测。"
+      ],
+      "prerequisites": [],
+      "stem": "读入 8 个 0/1，按「第一位为最高位」打包成一个字节输出十六进制；再把该字节解包回 8 个位。",
+      "input_spec": "1 0 1 0 0 1 1 1",
+      "output_spec": "0xa7 与 1 0 1 0 0 1 1 1",
+      "constraints": [
+        "只用移位与或；解包用 (byte >> i) & 1 从高到低；说明与 unsigned char 的取值范围关系。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "20-07"
+    },
+    {
+      "id": "CG-M20-08",
+      "legacy_ids": [
+        "MD-20-08"
+      ],
+      "chapter": "M20",
+      "chapter_name": "综合复习编程题",
+      "title": "日期计算",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "跨章节综合——数据结构 + 算法 + 文件 + 字符串 + 位运算",
+        "每题都要求完整可运行",
+        "边界清楚",
+        "有样例自测。"
+      ],
+      "prerequisites": [],
+      "stem": "实现：判断闰年、给定年月日算星期几（Zeller 或基姆拉尔森公式）、算两个日期相差天数。",
+      "input_spec": "2024 2 28 与 2024 3 1",
+      "output_spec": "2024-02-28 is Wednesday（按公式实际结果）、diff=2",
+      "constraints": [
+        "闰年规则含百年与四百年；日期合法性校验（2 月 30 日非法）；差值用「转成自公元 1 年的天数再相减」。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "20-08"
+    },
+    {
+      "id": "CG-M20-09",
+      "legacy_ids": [
+        "MD-20-09"
+      ],
+      "chapter": "M20",
+      "chapter_name": "综合复习编程题",
+      "title": "大整数加法",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "跨章节综合——数据结构 + 算法 + 文件 + 字符串 + 位运算",
+        "每题都要求完整可运行",
+        "边界清楚",
+        "有样例自测。"
+      ],
+      "prerequisites": [],
+      "stem": "读入两个不超过 100 位的非负整数（字符串形式），实现加法并输出结果。",
+      "input_spec": "123 与 456789",
+      "output_spec": "456912",
+      "constraints": [
+        "倒序逐位相加、处理进位与不等长；前导零输入要正确；不能转成 long long。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "20-09"
+    },
+    {
+      "id": "CG-M20-10",
+      "legacy_ids": [
+        "MD-20-10"
+      ],
+      "chapter": "M20",
+      "chapter_name": "综合复习编程题",
+      "title": "简易表达式求值",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "跨章节综合——数据结构 + 算法 + 文件 + 字符串 + 位运算",
+        "每题都要求完整可运行",
+        "边界清楚",
+        "有样例自测。"
+      ],
+      "prerequisites": [],
+      "stem": "读入只含非负整数、+ - * / ( ) 与空格的表达式，按整数除法求值并输出；除零输出 error。",
+      "input_spec": "3 + 4 * (2 - 1)",
+      "output_spec": "7",
+      "constraints": [
+        "用双栈（操作数栈 + 运算符栈）或递归下降；运算符优先级与括号；除零与非法表达式要报错。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "20-10"
+    },
+    {
+      "id": "CG-M20-11",
+      "legacy_ids": [
+        "MD-20-11"
+      ],
+      "chapter": "M20",
+      "chapter_name": "综合复习编程题",
+      "title": "迷宫最短路",
+      "type": "coding",
+      "difficulty": "练习",
+      "dimensions": [
+        "algorithm",
+        "implementation",
+        "robustness"
+      ],
+      "knowledge": [
+        "跨章节综合——数据结构 + 算法 + 文件 + 字符串 + 位运算",
+        "每题都要求完整可运行",
+        "边界清楚",
+        "有样例自测。"
+      ],
+      "prerequisites": [],
+      "stem": "读入 n×m 迷宫（# 墙、. 通路、S 起点、E 终点），输出从起点到终点的最短步数，不可达输出 no path。",
+      "input_spec": "5 5 与迷宫",
+      "output_spec": "最短步数",
+      "constraints": [
+        "BFS 用数组模拟队列；记录 dist 数组；四个方向；起点等于终点输出 0。"
+      ],
+      "examples": [],
+      "code_block": "",
+      "estimated_minutes": 15,
+      "level_name": "分章练习",
+      "source": "chapter_bank",
+      "source_number": "20-11"
     }
   ],
   "demoReviews": {
